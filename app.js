@@ -1,4 +1,4 @@
-/* Lusi Voice 0.10.1 - Binance Seller Tiers, 12-Tier Agency Pyramid, 6d Task/Crown Seat, Square Mini & Glassy Room Fx */
+/* Lusi Voice 0.10.2 - Instant Boot, Cloudinary Auto-Optimize, 14 Colored Icons, Day-1 Host Recruiting & 100% Gift Split */
 'use strict';
 
 const firebaseConfig = {
@@ -11,7 +11,7 @@ const firebaseConfig = {
   measurementId: "G-BXVPENR7GZ"
 };
 
-const APP_VERSION = '0.10.1';
+const APP_VERSION = '0.10.2';
 const ADMIN_UID = 'BHNzOCZ3bEdyHGgtRPjtyHK28Td';
 const ADMIN_EMAIL = 'fuadreshad83@gmail.com';
 const CLOUDINARY_CLOUD = 'ticeqh1h';
@@ -21,36 +21,61 @@ const AGORA_TOKEN_URL = '/api/token';
 const SUPPORT_TG = 'https://t.me/maxvip78';
 const SUPPORT_WA = 'https://wa.me/251977006155';
 
+/* Auto-Capture Referral Link (?ref=10000 / ?inv=10000) before Login */
+try {
+  const qp = new URLSearchParams(location.search);
+  const ref = (qp.get('ref') || qp.get('inv') || qp.get('invite') || '').replace(/\D/g, '');
+  if (ref && Number(ref) >= 10000) localStorage.setItem('lv_ref_code', ref);
+} catch {}
+
+/* Cloudinary Auto-Shrink Helpers (Zero Extra Upload Needed — 5x to 15x Faster!) */
+function optImg(url, w = 240) {
+  if (!url || typeof url !== 'string') return url || '';
+  if (!url.includes('res.cloudinary.com/') || url.includes('/f_auto') || !url.includes('/image/upload/')) return url;
+  return url.replace('/image/upload/', `/image/upload/f_auto,q_auto:eco,w_${w},c_limit/`);
+}
+function optVid(url, w = 480) {
+  if (!url || typeof url !== 'string') return url || '';
+  if (!url.includes('res.cloudinary.com/') || url.includes('/vc_auto') || !url.includes('/video/upload/')) return url;
+  return url.replace('/video/upload/', `/video/upload/vc_auto,q_auto:eco,w_${w},c_limit/`);
+}
+
 const BINANCE_UID = '1189512161';
 const USDT_TRC20 = 'TGAcfxEtssf8qRJt85xEf4o7BQbxMe85Bk';
-const BINANCE_QR_URL = 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796327616/pg8yjsj1aj1clocymvcz.png';
-const TELEGRAM_LOGO = 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796327136/xrzxvomb69r77ghxb40b.jpg';
-const WHATSAPP_LOGO = 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796327136/lm2pczriztvw2dxyxjhj.jpg';
+const BINANCE_QR_URL = optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796327616/pg8yjsj1aj1clocymvcz.png', 320);
+const TELEGRAM_LOGO = optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078606/i7czh5zwyc10z37rnomn.png', 128);
+const WHATSAPP_LOGO = optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796327136/lm2pczriztvw2dxyxjhj.jpg', 128);
+
+const DIAMOND_ICON_URL = optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078606/imqjvg4jhlcv7lwyzinc.png', 96);
+const GIFT_BTN_URL = optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078606/vxvnp6ftmtqxmdw4o3ju.png', 128);
+const GAME_BTN_URL = optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078606/nnyuk3i3t9hhwxmeg8kf.png', 128);
+const MSG_BTN_URL = optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797079460/t5m8j3brdz7uganctsqh.png', 128);
+const DMND_HTML = `<img class="dmnd-inline" src="${DIAMOND_ICON_URL}" alt="💎">`;
 
 const PAY_LOGOS = {
-  CBE: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796320176/bzjnir4d33izhdpikagw.jpg',
-  TELEBIRR: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796320175/taiheovbx72gxyduyo0d.jpg',
-  DASHEN: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796320175/mu9kwks8tok17dc2ujdo.jpg',
-  COOP: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796320174/f3uziw2lxdcwmevqducn.jpg',
-  ABYSSINIA: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796320173/g16n57pt4k42oxb3acym.png',
-  EBIRR: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796320173/vk27mkvhh5eygfv59hi4.png',
-  AWASH: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796320173/x0wnki8hksqwezki0rwo.jpg',
-  BINANCE: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796320173/iqezri4xmiujwerhbffj.jpg',
-  USDT: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796320175/mtfvy3tjgtropohojk3t.png',
-  EPAY: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796320175/yn8hki23rxkps72a4gum.jpg'
+  CBE: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796320176/bzjnir4d33izhdpikagw.jpg', 120),
+  TELEBIRR: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796320175/taiheovbx72gxyduyo0d.jpg', 120),
+  DASHEN: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796320175/mu9kwks8tok17dc2ujdo.jpg', 120),
+  COOP: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796320174/f3uziw2lxdcwmevqducn.jpg', 120),
+  ABYSSINIA: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796320173/g16n57pt4k42oxb3acym.png', 120),
+  EBIRR: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796320173/vk27mkvhh5eygfv59hi4.png', 120),
+  AWASH: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796320173/x0wnki8hksqwezki0rwo.jpg', 120),
+  BINANCE: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796320173/iqezri4xmiujwerhbffj.jpg', 120),
+  USDT: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796320175/mtfvy3tjgtropohojk3t.png', 120),
+  EPAY: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796320175/yn8hki23rxkps72a4gum.jpg', 120)
 };
 
-const MIC_LOGO_URL = 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796289047/mfloiaaqwxm8x5nmi2uu.jpg';
+const MIC_LOGO_URL = optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796289047/mfloiaaqwxm8x5nmi2uu.jpg', 128);
 const PROFILE_ICONS = {
-  recharge: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796282802/s2llz8bi9gdziamtyhhh.jpg',
-  store: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796282822/ytf0l2nf0iulvgwjqx63.jpg',
-  invite: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796282822/ewi2nfqxrfnfmrnjnyhe.jpg',
-  level: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796282800/dhlvfv4j0kae1h9booj9.jpg',
-  task: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796282822/n9zqf3g5n3eoqkexj0tk.jpg',
-  support: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796286445/chaftpyi8iuvdxt30iaz.jpg',
-  agency: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796282802/ysvdrghrvm8fpia87xmi.jpg',
-  coinSeller: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796282819/ghdewiel8ysx94givux3.jpg',
-  setting: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796287835/lwbqrt8sgostkhaf8hh3.jpg'
+  recharge: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078596/josruublvyneneam6wyg.png', 128),
+  store: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078597/iy0hhedakfezvjlh6we2.png', 128),
+  invite: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078597/ezcohql5f5xksstvdnyf.png', 128),
+  level: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078597/lwvfjbnfhkaimuci4xua.png', 128),
+  task: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078597/vsjjplaypv5mr5cg2x67.png', 128),
+  agency: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078597/ptwavsuwedfleuhfs8jn.png', 128),
+  coinSeller: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078597/iqgv90rfuggrt09dv4lg.png', 128),
+  support: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078597/kwpzgpmj5uapxndtvrwg.png', 128),
+  setting: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078598/owqclagqqbbwmhv8it4j.png', 128)
 };
 
 const GAME_SOUNDS = {
@@ -60,34 +85,34 @@ const GAME_SOUNDS = {
 };
 
 const BANNER_URLS = [
-  'https://res.cloudinary.com/ticeqh1h/image/upload/v1795213403/buarcqi67n9jna1pbimt.jpg',
-  'https://res.cloudinary.com/ticeqh1h/image/upload/v1795213403/trezmn0qwvgsz5pa78nt.jpg'
+  optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795213403/buarcqi67n9jna1pbimt.jpg', 720),
+  optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795213403/trezmn0qwvgsz5pa78nt.jpg', 720)
 ];
 
 const VIP_TAG_IMAGES = {
-  VIP1: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1795690825/lwxufangucjbbpmbm9ue.jpg',
-  VIP2: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1795690825/qywdaydoq2mdwx5musgf.jpg',
-  VIP3: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1795690825/rtxnjuwv04abdawrhsqq.jpg',
-  VIP4: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1795690826/aeqox3gg7sp4v92l9ktg.jpg',
-  VIP5: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1795690834/haoz2zzfejvcqwz1jzce.jpg',
-  VIP6: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1795690835/ybvsv98vfrc0417jantl.jpg',
-  VIP7: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1795690836/tl5sehw5z7zbjdkndqiq.jpg'
+  VIP1: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690825/lwxufangucjbbpmbm9ue.jpg', 96),
+  VIP2: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690825/qywdaydoq2mdwx5musgf.jpg', 96),
+  VIP3: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690825/rtxnjuwv04abdawrhsqq.jpg', 96),
+  VIP4: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690826/aeqox3gg7sp4v92l9ktg.jpg', 96),
+  VIP5: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690834/haoz2zzfejvcqwz1jzce.jpg', 96),
+  VIP6: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690835/ybvsv98vfrc0417jantl.jpg', 96),
+  VIP7: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690836/tl5sehw5z7zbjdkndqiq.jpg', 96)
 };
 
 const GAMES = [
   {
     n: 'Garo Gems',
-    img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423066/dknds5bgw6jzjjpb65ra.jpg',
-    loadImg: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1795690847/kjd9msg0t24nxwmcsaba.jpg',
-    bgImg: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1795693941/ecylyqol9ixpv4appa0m.jpg',
-    tableImg: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1795690858/nmokdzjlshlzghl8iulw.jpg'
+    img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795423066/dknds5bgw6jzjjpb65ra.jpg', 320),
+    loadImg: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690847/kjd9msg0t24nxwmcsaba.jpg', 540),
+    bgImg: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795693941/ecylyqol9ixpv4appa0m.jpg', 540),
+    tableImg: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690858/nmokdzjlshlzghl8iulw.jpg', 640)
   },
   {
     n: 'Jungle Delight',
-    img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423069/uvxn3qi1dbgy83hhfvko.jpg',
-    loadImg: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1795690849/rvxkry9hz38jji4qnkeb.jpg',
-    bgImg: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1795693940/i8rqcgphdqdzeyuxr1ix.jpg',
-    tableImg: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1795690854/v1rneymmigb0qbwfjini.jpg'
+    img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795423069/uvxn3qi1dbgy83hhfvko.jpg', 320),
+    loadImg: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690849/rvxkry9hz38jji4qnkeb.jpg', 540),
+    bgImg: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795693940/i8rqcgphdqdzeyuxr1ix.jpg', 540),
+    tableImg: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690854/v1rneymmigb0qbwfjini.jpg', 640)
   }
 ];
 
@@ -97,7 +122,8 @@ const JUNGLE_FRUITS = [
   'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423064/rnmcdjogcsjapwlkazbt.jpg',
   'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423061/vwhsfefkukasxfaw4hcz.jpg',
   'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423058/vphukc0v00lksw1flokj.jpg'
-];
+].map(u => optImg(u, 140));
+
 const GARO_SYMBOLS = [
   'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423056/ui6kw0fblhwd84yiykk3.jpg',
   'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423056/o5ts0zkzerpvhpaequch.jpg',
@@ -112,25 +138,25 @@ const GARO_SYMBOLS = [
   'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423046/fihuhmof9ngglcwljg4y.jpg',
   'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423046/bdhwmczvlbxgy9mvmjhz.jpg',
   'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423045/bkigwsq4at2anc262xvt.jpg'
-];
+].map(u => optImg(u, 140));
 
 const STORE_ITEMS = [
-  { id: 'bg_n1', cat: 'Theme', name: 'Royal Gold Hall', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796282771/nojognczjzionsae0ddi.jpg', p7: 5000, p15: 9000, p30: 15000 },
-  { id: 'bg_n2', cat: 'Theme', name: 'Velvet Starlight', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796282771/clmr1b36gsimkt7nbzvh.jpg', p7: 5000, p15: 9000, p30: 15000 },
-  { id: 'bg_n3', cat: 'Theme', name: 'Neon Horizon', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796282771/mvaiazlmzghpbch4qlxv.jpg', p7: 5000, p15: 9000, p30: 15000 },
-  { id: 'bg_n4', cat: 'Theme', name: 'Imperial Lounge', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796282771/rqqk10one5rlmxmbpi0k.jpg', p7: 5000, p15: 9000, p30: 15000 },
-  { id: 'bg_n5', cat: 'Theme', name: 'Aurora Palace', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796282771/hguu4fhreqq7fs6ynbhk.jpg', p7: 5000, p15: 9000, p30: 15000 },
-  { id: 'bg_n6', cat: 'Theme', name: 'Midnight Majesty', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796282771/zhbbpoq9fsvixduct1gt.jpg', p7: 5000, p15: 9000, p30: 15000 },
+  { id: 'bg_n1', cat: 'Theme', name: 'Royal Gold Hall', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282771/nojognczjzionsae0ddi.jpg', 640), p7: 5000, p15: 9000, p30: 15000 },
+  { id: 'bg_n2', cat: 'Theme', name: 'Velvet Starlight', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282771/clmr1b36gsimkt7nbzvh.jpg', 640), p7: 5000, p15: 9000, p30: 15000 },
+  { id: 'bg_n3', cat: 'Theme', name: 'Neon Horizon', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282771/mvaiazlmzghpbch4qlxv.jpg', 640), p7: 5000, p15: 9000, p30: 15000 },
+  { id: 'bg_n4', cat: 'Theme', name: 'Imperial Lounge', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282771/rqqk10one5rlmxmbpi0k.jpg', 640), p7: 5000, p15: 9000, p30: 15000 },
+  { id: 'bg_n5', cat: 'Theme', name: 'Aurora Palace', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282771/hguu4fhreqq7fs6ynbhk.jpg', 640), p7: 5000, p15: 9000, p30: 15000 },
+  { id: 'bg_n6', cat: 'Theme', name: 'Midnight Majesty', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282771/zhbbpoq9fsvixduct1gt.jpg', 640), p7: 5000, p15: 9000, p30: 15000 },
 
-  { id: 'ent_1', cat: 'Entry', name: 'Phantom Ride', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796282841/d0rur8yeepn62oyxew0a.jpg', video: 'https://res.cloudinary.com/ticeqh1h/video/upload/v1796283436/cppxosuehmhx6enpwiky.mp4', p7: 30000, p15: 60000, p30: 120000 },
-  { id: 'ent_2', cat: 'Entry', name: 'Royal Beast', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796282795/gyb6eldmahbafp158ajn.jpg', video: 'https://res.cloudinary.com/ticeqh1h/video/upload/v1796283436/y2qeuafvvzer3m5ltm8f.mp4', p7: 30000, p15: 60000, p30: 120000 },
-  { id: 'ent_3', cat: 'Entry', name: 'Celestial Arrival', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796282797/tfikq8pqux3pwdwneavw.jpg', video: 'https://res.cloudinary.com/ticeqh1h/video/upload/v1796283436/rzxlhzsafytxhjgzir43.mp4', p7: 30000, p15: 60000, p30: 120000 },
+  { id: 'ent_1', cat: 'Entry', name: 'Phantom Ride', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282841/d0rur8yeepn62oyxew0a.jpg', 240), video: optVid('https://res.cloudinary.com/ticeqh1h/video/upload/v1796283436/cppxosuehmhx6enpwiky.mp4', 480), p7: 30000, p15: 60000, p30: 120000 },
+  { id: 'ent_2', cat: 'Entry', name: 'Royal Beast', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282795/gyb6eldmahbafp158ajn.jpg', 240), video: optVid('https://res.cloudinary.com/ticeqh1h/video/upload/v1796283436/y2qeuafvvzer3m5ltm8f.mp4', 480), p7: 30000, p15: 60000, p30: 120000 },
+  { id: 'ent_3', cat: 'Entry', name: 'Celestial Arrival', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282797/tfikq8pqux3pwdwneavw.jpg', 240), video: optVid('https://res.cloudinary.com/ticeqh1h/video/upload/v1796283436/rzxlhzsafytxhjgzir43.mp4', 480), p7: 30000, p15: 60000, p30: 120000 },
 
-  { id: 'sid_1133', cat: 'Special ID', name: '1133', val: 1133, img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796285422/q0ff8txljjdtkikl0cwu.jpg', p7: 800000, p15: 800000, p30: 800000, sidStyle: { bg: 'linear-gradient(90deg,#06b6d4,#2563eb)', bd: '#67e8f9', sh: 'rgba(6,182,212,.45)', isGold: false } },
-  { id: 'sid_1188', cat: 'Special ID', name: '1188', val: 1188, img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796285422/hr8boqwvrmgkhrkwksqq.jpg', p7: 800000, p15: 800000, p30: 800000, sidStyle: { bg: 'linear-gradient(90deg,#a855f7,#ec4899)', bd: '#f0abfc', sh: 'rgba(168,85,247,.45)', isGold: false } },
-  { id: 'sid_5566', cat: 'Special ID', name: '5566', val: 5566, img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796285422/xsohnfsvwyhm4ejed34d.jpg', p7: 800000, p15: 800000, p30: 800000, sidStyle: { bg: 'linear-gradient(90deg,#ef4444,#b91c1c)', bd: '#fca5a5', sh: 'rgba(239,68,68,.45)', isGold: false } },
-  { id: 'sid_2211', cat: 'Special ID', name: '2211', val: 2211, img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796285422/cwuxuctj2trbwcx1pqas.jpg', p7: 800000, p15: 800000, p30: 800000, sidStyle: { bg: 'linear-gradient(90deg,#10b981,#047857)', bd: '#6ee7b7', sh: 'rgba(16,185,129,.45)', isGold: false } },
-  { id: 'sid_3333', cat: 'Special ID', name: '3333', val: 3333, img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796285422/aqqkbp3eahwuvp26xqqj.jpg', p7: 1200000, p15: 1200000, p30: 1200000, sidStyle: { bg: 'linear-gradient(90deg,#fde047,#f59e0b)', bd: '#fef08a', sh: 'rgba(250,204,21,.6)', isGold: true } }
+  { id: 'sid_1133', cat: 'Special ID', name: '1133', val: 1133, img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796285422/q0ff8txljjdtkikl0cwu.jpg', 200), p7: 800000, p15: 800000, p30: 800000, sidStyle: { bg: 'linear-gradient(90deg,#06b6d4,#2563eb)', bd: '#67e8f9', sh: 'rgba(6,182,212,.45)', isGold: false } },
+  { id: 'sid_1188', cat: 'Special ID', name: '1188', val: 1188, img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796285422/hr8boqwvrmgkhrkwksqq.jpg', 200), p7: 800000, p15: 800000, p30: 800000, sidStyle: { bg: 'linear-gradient(90deg,#a855f7,#ec4899)', bd: '#f0abfc', sh: 'rgba(168,85,247,.45)', isGold: false } },
+  { id: 'sid_5566', cat: 'Special ID', name: '5566', val: 5566, img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796285422/xsohnfsvwyhm4ejed34d.jpg', 200), p7: 800000, p15: 800000, p30: 800000, sidStyle: { bg: 'linear-gradient(90deg,#ef4444,#b91c1c)', bd: '#fca5a5', sh: 'rgba(239,68,68,.45)', isGold: false } },
+  { id: 'sid_2211', cat: 'Special ID', name: '2211', val: 2211, img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796285422/cwuxuctj2trbwcx1pqas.jpg', 200), p7: 800000, p15: 800000, p30: 800000, sidStyle: { bg: 'linear-gradient(90deg,#10b981,#047857)', bd: '#6ee7b7', sh: 'rgba(16,185,129,.45)', isGold: false } },
+  { id: 'sid_3333', cat: 'Special ID', name: '3333', val: 3333, img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796285422/aqqkbp3eahwuvp26xqqj.jpg', 200), p7: 1200000, p15: 1200000, p30: 1200000, sidStyle: { bg: 'linear-gradient(90deg,#fde047,#f59e0b)', bd: '#fef08a', sh: 'rgba(250,204,21,.6)', isGold: true } }
 ];
 
 const COIN_PACKAGES = [['1k', '25 ETB'], ['2k', '50 ETB'], ['5k', '100 ETB'], ['10k', '200 ETB'], ['20k', '400 ETB'], ['30k', '600 ETB'], ['50k', '1,000 ETB'], ['100k', '2,000 ETB']];
@@ -148,11 +174,11 @@ const VIP_LEVELS = [
 ];
 const VIP_PRIV_ICONS = [['🪙', 'Daily Coins'], ['💬', 'Room Bullet'], ['👮', 'More Admin'], ['👋', 'Greeting Limit'], ['➕', 'Following+'], ['🏅', 'VIP Badge'], ['🟢', 'Online User'], ['👑', 'Entry Tag'], ['✨', 'Entrance FX'], ['🫧', 'Chat Bubble'], ['🪽', 'Profile Wings'], ['🪪', 'Profile Card'], ['🖼️', 'Profile Frame'], ['🛡️', 'Anti-Kick'], ['🎭', 'Mystery Man'], ['🎧', 'Support'], ['🌍', 'Global Tag'], ['📢', 'Global Bullet'], ['🎁', 'VIP Gift']];
 const BADGE_LIST = [
-  { id: 'rising', ico: '🌟', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1795690840/vrcvoq6syd665bqyaub7.jpg', name: 'Rising Star' },
-  { id: 'star_host', ico: '🎙️', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1795690843/fgzv9uiic0fpgyj1pas2.jpg', name: 'Star Host' },
-  { id: 'bronze_ag', ico: '🥉', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1795690845/xt906cqnrzhzfvnsv8el.jpg', name: 'Bronze Agent' },
-  { id: 'silver_ag', ico: '🥈', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1795690846/pvgeostkn8oyzgax4sr2.jpg', name: 'Silver Agent' },
-  { id: 'gold_ag', ico: '🥇', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1795690847/xylaeqjum7mykoivx8ne.jpg', name: 'Gold Agent' },
+  { id: 'rising', ico: '🌟', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690840/vrcvoq6syd665bqyaub7.jpg', 120), name: 'Rising Star' },
+  { id: 'star_host', ico: '🎙️', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690843/fgzv9uiic0fpgyj1pas2.jpg', 120), name: 'Star Host' },
+  { id: 'bronze_ag', ico: '🥉', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690845/xt906cqnrzhzfvnsv8el.jpg', 120), name: 'Bronze Agent' },
+  { id: 'silver_ag', ico: '🥈', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690846/pvgeostkn8oyzgax4sr2.jpg', 120), name: 'Silver Agent' },
+  { id: 'gold_ag', ico: '🥇', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690847/xylaeqjum7mykoivx8ne.jpg', 120), name: 'Gold Agent' },
   { id: 'pk', ico: '⚔️', name: 'PK Conqueror' }, { id: 'cp', ico: '💖', name: 'CP Love' }, { id: 'gvip', ico: '🎰', name: 'G-VIP' }, { id: 'wc26', ico: '⚽', name: 'WorldCup 2026' }
 ];
 const SEAT_4D_EMOJIS = ['😂', '😭', '😍', '😘', '😁', '🤣', '😡', '☺️', '😋', '🥳', '😎', '🤪', '😜', '🥸', '🤩', '🥰', '🥺', '🤯', '🤫', '🫠', '😈', '🤠'];
@@ -179,20 +205,20 @@ function applyLanguage() {
   const nl = $('#curLineLabel'); if (nl) nl.textContent = netLine;
 }
 
-/* Instant Image Preloader + Login Video Helper */
-(function preloadAssets() {
-  [...Object.values(PROFILE_ICONS), ...Object.values(PAY_LOGOS), TELEGRAM_LOGO, WHATSAPP_LOGO, BINANCE_QR_URL, MIC_LOGO_URL].forEach(u => {
-    const i = new Image(); i.src = u;
-  });
-})();
 function ensureLoginVideo() {
   const v = $('#lgBgVideo');
-  if (v) { v.muted = true; v.playsInline = true; v.play().catch(() => {}); }
+  if (v) { v.muted = true; v.playsInline = true; if (v.paused) v.play().catch(() => {}); }
 }
-document.addEventListener('DOMContentLoaded', ensureLoginVideo);
+document.addEventListener('DOMContentLoaded', () => {
+  ensureLoginVideo();
+  if (localStorage.getItem('lv_has_uid') !== '1') {
+    const n = document.getElementById('nameScreen');
+    if (n && !document.querySelector('.screen.active')) { n.classList.add('active'); window.__hideSplash?.(); }
+  }
+});
 document.addEventListener('pointerdown', ensureLoginVideo, { once: true });
 
-/* Auto-Detect Real IP Country (Normal Data OR VPN Exit Country) */
+/* Non-Blocking IP Country Detection (Never Delays App Boot!) */
 async function detectNetworkCountry() {
   const endpoints = [
     async () => { const r = await fetch('https://ipwho.is/', { cache: 'no-store' }); const d = await r.json(); return d?.success !== false && d?.country_code ? { code: d.country_code, name: d.country } : null; },
@@ -213,34 +239,7 @@ async function detectNetworkCountry() {
     } catch {}
   }
 }
-detectNetworkCountry();
-
-function inspectSpecialIdColors() {
-  STORE_ITEMS.filter(it => it.cat === 'Special ID' && it.img).forEach(it => {
-    const img = new Image(); img.crossOrigin = 'anonymous';
-    img.onload = () => {
-      try {
-        const c = document.createElement('canvas'); c.width = 24; c.height = 24;
-        const ctx = c.getContext('2d'); ctx.drawImage(img, 0, 0, 24, 24);
-        const px = ctx.getImageData(0, 0, 24, 24).data;
-        let rS = 0, gS = 0, bS = 0, cnt = 0, yScore = 0;
-        for (let i = 0; i < px.length; i += 4) {
-          const r = px[i], g = px[i + 1], b = px[i + 2];
-          if (r + g + b < 700 && r + g + b > 90) { rS += r; gS += g; bS += b; cnt++; }
-          if (r > 180 && g > 140 && b < 110) yScore++;
-        }
-        if (cnt > 0) {
-          const ar = Math.round(rS / cnt), ag = Math.round(gS / cnt), ab = Math.round(bS / cnt), isY = yScore > 38;
-          it.sidStyle = { bg: `linear-gradient(90deg,rgb(${Math.min(255, ar + 30)},${Math.min(255, ag + 20)},${Math.min(255, ab + 10)}),rgb(${Math.max(0, ar - 35)},${Math.max(0, ag - 35)},${Math.max(0, ab - 35)}))`, bd: `rgb(${Math.min(255, ar + 60)},${Math.min(255, ag + 60)},${Math.min(255, ab + 60)})`, sh: `rgba(${ar},${ag},${ab},.55)`, isGold: isY };
-          const pr = isY ? 1200000 : 800000; it.p7 = pr; it.p15 = pr; it.p30 = pr;
-          if (screen === 'store' && stTab === 'Special ID') renderStore();
-        }
-      } catch {}
-    };
-    img.src = it.img;
-  });
-}
-inspectSpecialIdColors();
+setTimeout(detectNetworkCountry, 900);
 
 let audioCtx = null;
 function playSFX(type = 'msg') {
@@ -257,6 +256,22 @@ function playSFX(type = 'msg') {
 firebase.initializeApp(firebaseConfig);
 const auth = firebase.auth(), db = firebase.firestore();
 const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+/* Lazy-Load Agora SDK so Boot is Instant */
+let agoraLoadPromise = null;
+function ensureAgoraSDK() {
+  if (typeof AgoraRTC !== 'undefined') return Promise.resolve(true);
+  if (agoraLoadPromise) return agoraLoadPromise;
+  agoraLoadPromise = new Promise(res => {
+    const sc = document.createElement('script');
+    sc.src = 'https://download.agora.io/sdk/release/AgoraRTC_N-4.24.8.js';
+    sc.async = true;
+    sc.onload = () => res(true);
+    sc.onerror = () => { agoraLoadPromise = null; res(false); };
+    document.head.appendChild(sc);
+  });
+  return agoraLoadPromise;
+}
 
 const LAYOUTS = { 9: [1, 4, 4], 12: [6, 6], 16: [1, 5, 5, 5], 18: [6, 6, 6], 20: [2, 6, 6, 6], 24: [6, 6, 6, 6], 25: [1, 6, 6, 6, 6], 30: [6, 6, 6, 6, 6] };
 const COUNTRIES = [{ code: 'ALL', name: 'All', flag: '🌍' }, { code: 'ET', name: 'Ethiopia', flag: '🇪🇹' }, { code: 'US', name: 'USA', flag: '🇺🇸' }, { code: 'SA', name: 'Saudi Arabia', flag: '🇸🇦' }, { code: 'AE', name: 'UAE', flag: '🇦🇪' }, { code: 'GH', name: 'Ghana', flag: '🇬🇭' }, { code: 'KE', name: 'Kenya', flag: '🇰🇪' }, { code: 'NG', name: 'Nigeria', flag: '🇳🇬' }, { code: 'GB', name: 'UK', flag: '🇬🇧' }, { code: 'PH', name: 'Philippines', flag: '🇵🇭' }, { code: 'IN', name: 'India', flag: '🇮🇳' }, { code: 'ZW', name: 'Zimbabwe', flag: '🇿🇼' }, { code: 'RW', name: 'Rwanda', flag: '🇷🇼' }, { code: 'ZA', name: 'South Africa', flag: '🇿🇦' }];
@@ -282,10 +297,10 @@ const DAILY_HOST_TASKS = [{ id: 'g_elephant', ico: '🐘', title: 'Receive a Lus
 const TOPICS = [{ id: 'wc2026', title: 'World Cup 2026', desc: 'Live match chat & predictions', ico: '⚽', bg: 'linear-gradient(135deg,#f97316,#facc15)' }, { id: 'friends', title: 'Make new friends', desc: 'Meet cool people by voice', ico: '🎤', bg: 'linear-gradient(135deg,#ff7a00,#fb7185)' }, { id: 'newbie', title: 'Newbie seeking help', desc: 'Get answers and tips', ico: '💖', bg: 'linear-gradient(135deg,#ec4899,#fb923c)' }, { id: 'ethiopia', title: 'Ethiopian Vibe', desc: 'Music, coffee talk & chill', ico: '☕', bg: 'linear-gradient(135deg,#b45309,#f59e0b)' }];
 
 const VIDEO_GIFTS = [
-  ['Imperial Dragon', 50000, '🐉', 'NEW', 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796282798/zmwyroylifhfvarwzvt9.jpg', 'https://res.cloudinary.com/ticeqh1h/video/upload/v1796288374/rbbjjt1jsrpai78f56ok.mp4'],
-  ['Golden Phoenix', 100000, '🦅', 'NEW', 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796282791/nkaddv7irkw3zaony2fo.jpg', 'https://res.cloudinary.com/ticeqh1h/video/upload/v1796288375/ecpbsjabd4ozoogbgdym.mp4'],
-  ['Royal Supercar', 250000, '🏎️', 'HOT', 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796282787/xuajzhep7psvw75gvvhw.jpg', 'https://res.cloudinary.com/ticeqh1h/video/upload/v1796288372/krelr2ciiiw46fdzwyqt.mp4'],
-  ['Grand Palace', 500000, '🏰', 'VIP', 'https://res.cloudinary.com/ticeqh1h/image/upload/v1796282791/nrlkxidw4vtjsyxmtvpw.jpg', 'https://res.cloudinary.com/ticeqh1h/video/upload/v1796288371/zjs0sptnfletpmcdamlw.mp4']
+  ['Imperial Dragon', 50000, '🐉', 'NEW', optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282798/zmwyroylifhfvarwzvt9.jpg', 140), optVid('https://res.cloudinary.com/ticeqh1h/video/upload/v1796288374/rbbjjt1jsrpai78f56ok.mp4', 480)],
+  ['Golden Phoenix', 100000, '🦅', 'NEW', optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282791/nkaddv7irkw3zaony2fo.jpg', 140), optVid('https://res.cloudinary.com/ticeqh1h/video/upload/v1796288375/ecpbsjabd4ozoogbgdym.mp4', 480)],
+  ['Royal Supercar', 250000, '🏎️', 'HOT', optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282787/xuajzhep7psvw75gvvhw.jpg', 140), optVid('https://res.cloudinary.com/ticeqh1h/video/upload/v1796288372/krelr2ciiiw46fdzwyqt.mp4', 480)],
+  ['Grand Palace', 500000, '🏰', 'VIP', optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282791/nrlkxidw4vtjsyxmtvpw.jpg', 140), optVid('https://res.cloudinary.com/ticeqh1h/video/upload/v1796288371/zjs0sptnfletpmcdamlw.mp4', 480)]
 ];
 const GIFTS = {
   Anniversary: [['Light Stick', 10, '🎆', '2nd'], ['Party Balloon', 20, '🎈', '2nd'], ['Party eggs', 500, '🥚', '2nd'], ['Birthday Cake', 20000, '🎂', '2nd']],
@@ -316,9 +331,9 @@ let draft = { cover: '', tag: 'Emotion', mic: 'free', seats: 9 };
 let selCurCode = 'ETB', selMethodId = '', hideFrozen = false, activePeerUid = null, activeTopicId = 'wc2026', viewingProfileUid = null, connTargetUid = null;
 let dmRecTimer = null, dmRecSecs = 0, dmRecRecorder = null, dmRecChunks = [];
 let lastGiftSend = null, comboTimer = null, comboCount = 0, inflightCoinDelta = 0;
-let seenGiftIds = new Set(), seenEntryIds = new Set(), seenMsgTimes = new Set(), lastCleanRoomAt = 0, dismissedHostInvTs = 0;
+let seenGiftIds = new Set(), seenEntryIds = new Set(), seenMsgTimes = new Set(), seenWithdrawIds = new Set(), lastCleanRoomAt = 0, dismissedHostInvTs = 0;
 let pendingJoinRoomId = null, activeGameName = 'Garo Gems', activeBet = 100, garoEx = false, jungleFreeSpins = 0, gameAuto = false, gameTurbo = false, gameAutoTimer = null, storeBuyItemObj = null, storeBuyDays = 7;
-let faceStream = null, faceStep = 0, faceCb = null, fxVideoTimer = null;
+let faceStream = null, faceStep = 0, faceCb = null, fxVideoTimer = null, deferredInstallPrompt = null, updateTimer = null;
 
 let unsubMe = null, unsubUsers = null, unsubRooms = null, unsubSpecialIds = null, unsubWithdraws = null, unsubMoments = null, unsubTopic = null, unsubThreads = null, unsubDmMsgs = null, unsubWins = null, unsubAgReqs = null;
 let agoraClient = null, localAudioTrack = null, localMusicTrack = null, agoraJoinedRoom = null;
@@ -335,7 +350,6 @@ const cfmt = n => {
   if (v >= 1e4) return (v / 1e3).toFixed(1) + 'K';
   return fmt(v);
 };
-const kfmt = n => (n >= 1000 ? (n / 1000).toFixed(2) + 'k' : String(n));
 const k1 = n => (n >= 1000 ? (n / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : String(n || 0));
 const two = n => String(n).padStart(2, '0');
 const dayKey = (ts = Date.now()) => { const d = new Date(ts); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`; };
@@ -375,7 +389,7 @@ function calcLevel(xp = 0) { let lv = 1; for (let l = 2; l <= 105; l++) { if (xp
 function charmCrownSlots(lv) { return lv >= 40 ? 9 : lv >= 30 ? 6 : lv >= 20 ? 4 : lv >= 15 ? 3 : lv >= 10 ? 2 : 1; }
 function agentTierOf(p = 0) { return AGENCY_TIERS.find(x => p >= x.req) || AGENCY_TIERS[4]; }
 
-/* Rolling 30-Day Agency Stats (Automatically drops older than 30 days!) */
+/* Rolling 30-Day Agency Stats */
 function getAgencyStats(u) {
   const dm = u?.agencyDailyMap || {}, today = dayKey(), cutoff = Date.now() - 30 * 86400000;
   let hostToday = 0, host30d = 0, subToday = 0, sub30d = 0;
@@ -431,9 +445,12 @@ function ensureTaskData() {
   return td;
 }
 
-function avatarHTML(url, name, cls = '') { return url ? `<div class="avatar ${cls}" style="background-image:url('${esc(url)}')"></div>` : `<div class="avatar ${cls}">${esc((name || '?')[0].toUpperCase())}</div>`; }
+function avatarHTML(url, name, cls = '') {
+  const opt = optImg(url, cls === 'big' ? 240 : 128);
+  return opt ? `<div class="avatar ${cls}" style="background-image:url('${esc(opt)}')"></div>` : `<div class="avatar ${cls}">${esc((name || '?')[0].toUpperCase())}</div>`;
+}
 function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2500); }
-function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id)); }
+function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id)); window.__hideSplash?.(); }
 function goScreen(next) { if (screen !== next) backStack.push(screen); screen = next; render(); }
 function goBack() { screen = backStack.length ? backStack.pop() : 'lobby'; if (screen === 'room' && cur) mini = false; else if (screen === 'room' && !cur) screen = 'lobby'; render(); }
 function toDataURL(file, max) { return new Promise((res, rej) => { const img = new Image(); img.onload = () => { const s = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(img.src); res(c.toDataURL('image/jpeg', 0.85)); }; img.onerror = rej; img.src = URL.createObjectURL(file); }); }
@@ -450,14 +467,15 @@ async function uploadToCloudinary(fileOrBlob, resourceType = 'image') {
 }
 
 async function ensureFirebaseUser(fbUser, customName = '', invCode = '', gender = '♂', age = 20) {
-  await detectNetworkCountry();
+  detectNetworkCountry();
   const userRef = db.collection('users').doc(fbUser.uid), counterRef = db.collection('counters').doc('users');
   const snap = await userRef.get();
   if (!snap.exists) {
+    const effectiveInv = String(invCode || localStorage.getItem('lv_ref_code') || '').trim();
     let assignedAgent = ADMIN_UID, inviterDoc = null;
-    if (invCode && Number(invCode) >= 10000) {
-      const s = await db.collection('users').where('num', '==', Number(invCode)).limit(1).get();
-      if (!s.empty) { inviterDoc = s.docs[0]; assignedAgent = inviterDoc.data().role === 'agent' ? inviterDoc.id : ADMIN_UID; }
+    if (effectiveInv && Number(effectiveInv) >= 10000) {
+      const s = await db.collection('users').where('num', '==', Number(effectiveInv)).limit(1).get();
+      if (!s.empty) { inviterDoc = s.docs[0]; assignedAgent = inviterDoc.id; }
     }
     const newNum = await db.runTransaction(async tx => {
       const uCheck = await tx.get(userRef); if (uCheck.exists) return uCheck.data().num;
@@ -484,7 +502,10 @@ async function ensureFirebaseUser(fbUser, customName = '', invCode = '', gender 
       });
       return next;
     });
-    if (inviterDoc) await inviterDoc.ref.update({ coins: firebase.firestore.FieldValue.increment(1000), inviteCount: firebase.firestore.FieldValue.increment(1), inviteCoins: firebase.firestore.FieldValue.increment(1000) }).catch(() => {});
+    if (inviterDoc) {
+      localStorage.removeItem('lv_ref_code');
+      await inviterDoc.ref.update({ coins: firebase.firestore.FieldValue.increment(1000), inviteCount: firebase.firestore.FieldValue.increment(1), inviteCoins: firebase.firestore.FieldValue.increment(1000) }).catch(() => {});
+    }
     toast(`✓ Welcome! ID: ${newNum} (+500 🪙)`);
   } else {
     const d = snap.data(), upd = { online: navigator.onLine, lastSeen: Date.now() };
@@ -498,9 +519,9 @@ async function ensureFirebaseUser(fbUser, customName = '', invCode = '', gender 
 async function applyInviteCode(newUid, codeNum) {
   const s = await db.collection('users').where('num', '==', Number(codeNum)).limit(1).get();
   if (s.empty || s.docs[0].id === newUid) return false;
-  const invDoc = s.docs[0], assignedAgent = invDoc.data().role === 'agent' ? invDoc.id : ADMIN_UID;
+  const invDoc = s.docs[0];
   await invDoc.ref.update({ coins: firebase.firestore.FieldValue.increment(1000), inviteCount: firebase.firestore.FieldValue.increment(1), inviteCoins: firebase.firestore.FieldValue.increment(1000) });
-  await db.collection('users').doc(newUid).update({ invitedBy: String(codeNum), agentId: assignedAgent });
+  await db.collection('users').doc(newUid).update({ invitedBy: String(codeNum), agentId: invDoc.id });
   return true;
 }
 
@@ -516,6 +537,20 @@ function cleanOfflineFromRoom(r) {
   db.collection('rooms').doc(r.id).update({ seats: nxSeats, viewerMap: nxMap }).catch(() => {});
 }
 
+function showAppUpdatePopup(ver, notes, sec = 4) {
+  clearInterval(updateTimer);
+  $('#updTitle').textContent = `🚀 Update v${ver} Ready!`;
+  $('#updNotes').textContent = notes || 'New features & faster performance!';
+  let left = Math.max(2, Number(sec) || 4);
+  $('#updCountdown').textContent = `Refreshing in ${left}s...`;
+  $('#appUpdateModal').classList.add('show');
+  updateTimer = setInterval(() => {
+    left--;
+    if (left <= 0) { clearInterval(updateTimer); location.reload(); }
+    else $('#updCountdown').textContent = `Refreshing in ${left}s...`;
+  }, 1000);
+}
+
 function detachListeners() { [unsubMe, unsubUsers, unsubRooms, unsubSpecialIds, unsubWithdraws, unsubMoments, unsubTopic, unsubThreads, unsubDmMsgs, unsubWins, unsubAgReqs].forEach(u => { if (typeof u === 'function') u(); }); unsubMe = unsubUsers = unsubRooms = unsubSpecialIds = unsubWithdraws = unsubMoments = unsubTopic = unsubThreads = unsubDmMsgs = unsubWins = unsubAgReqs = null; }
 function attachListeners(uid) {
   detachListeners();
@@ -529,7 +564,9 @@ function attachListeners(uid) {
     if (!isAdmin() && me.role !== 'agent' && calcLevel(me.wealthXP || 0).lv >= 5) {
       db.collection('users').doc(me.uid).update({ role: 'agent', agencyName: me.agencyName || me.name, badges: firebase.firestore.FieldValue.arrayUnion('bronze_ag') }).catch(() => {});
     }
-    if (me.pendingAgencyInvite && me.pendingAgencyInvite.time !== dismissedHostInvTs) openHostInvitePopup(me.pendingAgencyInvite);
+    if (me.pendingAgencyInvite && me.pendingAgencyInvite.time !== dismissedHostInvTs && !$('#hostInviteModal').classList.contains('show')) {
+      openHostInvitePopup(me.pendingAgencyInvite);
+    }
     render();
   });
   unsubUsers = db.collection('users').limit(350).onSnapshot(snap => {
@@ -563,16 +600,27 @@ function attachListeners(uid) {
   unsubThreads = db.collection('dms').where('participants', 'array-contains', uid).onSnapshot(snap => { dmThreads = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.lastTime || 0) - (a.lastTime || 0)); const lt = dmThreads[0]; if (lt && lt.unread?.[uid] > 0 && lt.lastTime && !seenMsgTimes.has(lt.lastTime) && Date.now() - lt.lastTime < 10000) { seenMsgTimes.add(lt.lastTime); playSFX('msg'); } if (screen === 'lobby' && tab === 'inbox') renderInbox(); });
   unsubWins = db.collection('gameWins').orderBy('time', 'desc').limit(15).onSnapshot(snap => { gameWins = snap.docs.map(d => ({ id: d.id, ...d.data() })); if (screen === 'lobby' && tab === 'game') renderGame(); });
   const wRef = isAdmin() ? db.collection('withdrawals').orderBy('createdAt', 'desc').limit(100) : db.collection('withdrawals').where('uid', '==', uid);
-  unsubWithdraws = wRef.onSnapshot(snap => { withdrawals = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); if (['admin', 'points', 'pointsDetail', 'settings'].includes(screen) || tab === 'inbox') render(); });
-  if (isAdmin()) unsubAgReqs = db.collection('agencyRequests').orderBy('time', 'desc').limit(50).onSnapshot(snap => { agencyRequests = snap.docs.map(d => ({ id: d.id, ...d.data() })); if (screen === 'admin') renderAdmin(); });
-  db.collection('config').doc('app').onSnapshot(d => {
-    if (d.exists && d.data().ver && d.data().ver !== APP_VERSION) checkAppUpdate(d.data());
+  unsubWithdraws = wRef.onSnapshot(snap => {
+    withdrawals = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    if (isAdmin()) {
+      const newly = withdrawals.find(w => w.status === 'processing' && !seenWithdrawIds.has(w.id) && Date.now() - (w.createdAt || 0) < 12000);
+      withdrawals.forEach(w => seenWithdrawIds.add(w.id));
+      if (newly) { playSFX('coin'); toast(`🧾 New Withdraw: ${newly.fullName} (${fmt(newly.points)} 💎)`); }
+    }
+    if (['admin', 'points', 'pointsDetail', 'settings'].includes(screen) || tab === 'inbox') render();
   });
+  if (isAdmin()) unsubAgReqs = db.collection('agencyRequests').orderBy('time', 'desc').limit(50).onSnapshot(snap => { agencyRequests = snap.docs.map(d => ({ id: d.id, ...d.data() })); if (screen === 'admin') renderAdmin(); });
+  db.collection('config').doc('app').onSnapshot(d => { if (d.exists && d.data().ver && d.data().ver !== APP_VERSION) showAppUpdatePopup(d.data().ver, d.data().notes, d.data().autoSec); });
 }
 
 auth.onAuthStateChanged(async fbUser => {
-  if (!fbUser) { await leaveAgora(); detachListeners(); me = null; cur = null; mini = false; screen = 'lobby'; return render(); }
-  try { await ensureFirebaseUser(fbUser); attachListeners(fbUser.uid); } catch (e) { toast('Firebase error: ' + (e.message || e)); }
+  if (!fbUser) {
+    localStorage.removeItem('lv_has_uid');
+    await leaveAgora(); detachListeners(); me = null; cur = null; mini = false; screen = 'lobby';
+    return render();
+  }
+  localStorage.setItem('lv_has_uid', '1');
+  try { await ensureFirebaseUser(fbUser); attachListeners(fbUser.uid); setTimeout(() => ensureAgoraSDK(), 1500); } catch (e) { toast('Firebase error: ' + (e.message || e)); window.__hideSplash?.(); }
 });
 auth.getRedirectResult().catch(() => {});
 
@@ -596,6 +644,7 @@ window.addEventListener('beforeunload', markOfflineOnExit);
 
 async function fetchAgoraToken(channel, uidNum) { try { const r = await fetch(`${AGORA_TOKEN_URL}?channel=${encodeURIComponent(channel)}&uid=${uidNum}`); if (r.ok) { const d = await r.json(); if (d?.token) return d.token; } } catch {} return null; }
 async function joinAgoraChannel(roomId) {
+  await ensureAgoraSDK();
   if (typeof AgoraRTC === 'undefined' || !AGORA_APP_ID) return;
   if (agoraJoinedRoom === roomId && agoraClient) return;
   await leaveAgora();
@@ -607,7 +656,7 @@ async function joinAgoraChannel(roomId) {
     agoraJoinedRoom = roomId;
   } catch (e) { console.warn('Agora:', e); }
 }
-async function publishAgoraMic() { if (location.protocol !== 'https:' && !['localhost', '127.0.0.1'].includes(location.hostname)) throw new Error('HTTPS required'); if (!agoraClient || !agoraJoinedRoom) await joinAgoraChannel(cur); if (!agoraClient) throw new Error('Agora unavailable'); if (!localAudioTrack) localAudioTrack = await AgoraRTC.createMicrophoneAudioTrack(); await agoraClient.publish([localAudioTrack]); }
+async function publishAgoraMic() { if (location.protocol !== 'https:' && !['localhost', '127.0.0.1'].includes(location.hostname)) throw new Error('HTTPS required'); await ensureAgoraSDK(); if (!agoraClient || !agoraJoinedRoom) await joinAgoraChannel(cur); if (!agoraClient) throw new Error('Agora unavailable'); if (!localAudioTrack) localAudioTrack = await AgoraRTC.createMicrophoneAudioTrack(); await agoraClient.publish([localAudioTrack]); }
 async function unpublishAgoraMic() { try { if (localAudioTrack) { if (agoraClient && agoraJoinedRoom) await agoraClient.unpublish([localAudioTrack]).catch(() => {}); localAudioTrack.stop(); localAudioTrack.close(); localAudioTrack = null; } } catch {} }
 async function leaveAgora() { await unpublishAgoraMic(); try { if (localMusicTrack) { localMusicTrack.stopProcessAudioBuffer(); localMusicTrack.close(); localMusicTrack = null; } } catch {} try { if (agoraClient && agoraJoinedRoom) await agoraClient.leave(); } catch {} agoraClient = null; agoraJoinedRoom = null; }
 
@@ -699,7 +748,7 @@ function renderHome() {
 }
 
 function roomCard(r) {
-  const seated = (r.seats || []).filter(Boolean), ppl = activePeopleCount(r), isMe = r.host === me.uid, f = follows.includes(r.host), tag = TAGS.includes(r.tag) ? r.tag : 'Chatting', img = r.cover || r.bg;
+  const seated = (r.seats || []).filter(Boolean), ppl = activePeopleCount(r), isMe = r.host === me.uid, f = follows.includes(r.host), tag = TAGS.includes(r.tag) ? r.tag : 'Chatting', img = optImg(r.cover || r.bg, 200);
   return `<div class="rc tg-${tag}" data-join="${r.id}" role="button"><div class="rcov" style="${img ? `background-image:url('${esc(img)}')` : ''}">${img ? '' : esc((r.name || '?')[0].toUpperCase())}</div><div class="rmid2"><b class="rtt">${r.pass ? '🔒 ' : ''}${flagOf(r.country)} ${esc(r.name)}</b><div class="rmeta"><span class="rtag">${tag}</span><span class="rav">${seated.slice(0, 6).map(s => avatarHTML(s.avatar, s.name)).join('')}<i class="cnt">${ppl}</i></span></div></div><span class="rhot"><span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span> ${ppl}</span>${isMe ? '' : `<button class="rfol ${f ? 'on' : ''}" data-follow="${esc(r.host)}">${f ? '✓' : '+'}</button>`}</div>`;
 }
 
@@ -708,8 +757,8 @@ function renderMoment() {
   $$('#momentSeg button').forEach(b => b.classList.toggle('on', b.dataset.ms === momentTab)); $('#mTopics').innerHTML = topicStripHTML();
   const list = moments.filter(m => momentTab === 'all' || follows.includes(m.uid));
   $('#momentList').innerHTML = list.length ? list.map(m => {
-    const tp = TOPICS.find(x => x.id === m.topicId) || TOPICS[1], liked = (m.likes || []).includes(me.uid);
-    return `<div class="mcard"><div class="mhd">${avatarHTML(m.avatar, m.name, 'sm')}<div class="grow" data-open-up="${esc(m.uid)}" style="cursor:pointer"><b>${esc(m.name)}</b><small>${flagOf(m.country || 'ET')} ${chatTime(m.time)}</small></div>${m.uid === me.uid ? '' : `<button class="mini ${follows.includes(m.uid) ? 'on' : ''}" data-follow="${esc(m.uid)}">${follows.includes(m.uid) ? '✓' : '+ Follow'}</button>`}</div><span class="mtag" data-topic-enter="${tp.id}"># ${esc(tp.title)} ›</span><p class="mtxt">${esc(m.text)}</p>${m.img ? `<img class="mimg" data-mm-full="${esc(m.img)}" src="${esc(m.img)}">` : ''}<div class="mft"><span>${stamp(m.time).slice(5, 16)}</span><div class="macts"><button class="${liked ? 'liked' : ''}" data-like-moment="${m.id}">${liked ? '❤️' : '🤍'} ${(m.likes || []).length}</button><button data-dm-open="${esc(m.uid)}">💬 Chat</button></div></div></div>`;
+    const tp = TOPICS.find(x => x.id === m.topicId) || TOPICS[1], liked = (m.likes || []).includes(me.uid), mImg = optImg(m.img, 640);
+    return `<div class="mcard"><div class="mhd">${avatarHTML(m.avatar, m.name, 'sm')}<div class="grow" data-open-up="${esc(m.uid)}" style="cursor:pointer"><b>${esc(m.name)}</b><small>${flagOf(m.country || 'ET')} ${chatTime(m.time)}</small></div>${m.uid === me.uid ? '' : `<button class="mini ${follows.includes(m.uid) ? 'on' : ''}" data-follow="${esc(m.uid)}">${follows.includes(m.uid) ? '✓' : '+ Follow'}</button>`}</div><span class="mtag" data-topic-enter="${tp.id}"># ${esc(tp.title)} ›</span><p class="mtxt">${esc(m.text)}</p>${mImg ? `<img class="mimg" data-mm-full="${esc(m.img)}" src="${esc(mImg)}">` : ''}<div class="mft"><span>${stamp(m.time).slice(5, 16)}</span><div class="macts"><button class="${liked ? 'liked' : ''}" data-like-moment="${m.id}">${liked ? '❤️' : '🤍'} ${(m.likes || []).length}</button><button data-dm-open="${esc(m.uid)}">💬 Chat</button></div></div></div>`;
   }).join('') : '<p class="hint">No Moments yet — Tap ✏️ to post!</p>';
 }
 function renderTopicsPage() { $('#topicsList').innerHTML = TOPICS.map(tp => `<div class="tprow-card"><div class="tprow-ico" style="background:${tp.bg}">${tp.ico}</div><div class="tprow-mid"><b>${esc(tp.title)}</b><p>${esc(tp.desc)}</p></div><button class="tp-ent" data-topic-enter="${tp.id}">Enter</button></div>`).join(''); }
@@ -717,7 +766,7 @@ function openTopicRoom(id) { activeTopicId = id; if (unsubTopic) { unsubTopic();
 function renderTopicRoom() { const tp = TOPICS.find(x => x.id === activeTopicId) || TOPICS[0], posts = topicPostsMap[tp.id] || []; $('#trTitle').textContent = tp.title; $('#trDesc').innerHTML = `<b>${tp.ico} # ${esc(tp.title)}</b><small>${esc(tp.desc)}</small>`; $('#trFeed').innerHTML = posts.length ? posts.map(p => `<div class="mcard"><div class="mhd">${avatarHTML(p.avatar, p.name, 'sm')}<div class="grow"><b>${esc(p.name)}</b><small>${chatTime(p.time)}</small></div></div><p class="mtxt">${esc(p.text)}</p></div>`).join('') : '<p class="hint">Be the first to share!</p>'; }
 
 /* ---------- Inbox & Fast DM ---------- */
-function openSupportSheet() { $('#msgList').innerHTML = `<div class="card center" style="display:flex;flex-direction:column;gap:10px"><h3>🎧 Lusi Customer Service</h3>${me ? `<button class="btn" id="supChatAdminBtn">💬 Chat Admin Support (In-App)</button>` : ''}<a class="btn teal-btn" href="${SUPPORT_TG}" target="_blank" style="text-decoration:none">✈️ Telegram (@maxvip78)</a><a class="btn pink-btn" href="${SUPPORT_WA}" target="_blank" style="text-decoration:none">📱 WhatsApp (+251 977006155)</a></div>`; $('#msgSheet').classList.add('show'); }
+function openSupportSheet() { $('#msgList').innerHTML = `<div class="card center" style="display:flex;flex-direction:column;gap:10px"><h3>🎧 Lusi Customer Service</h3>${me ? `<button class="btn" id="supChatAdminBtn">💬 Chat Admin Support (In-App)</button>` : ''}<a class="btn teal-btn" href="${SUPPORT_TG}" target="_blank" style="text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px"><img class="ico-sm" src="${TELEGRAM_LOGO}" alt=""> Telegram (@maxvip78)</a><a class="btn pink-btn" href="${SUPPORT_WA}" target="_blank" style="text-decoration:none">📱 WhatsApp (+251 977006155)</a></div>`; $('#msgSheet').classList.add('show'); }
 function renderInbox() {
   $$('#inPills button').forEach(b => b.classList.toggle('on', b.dataset.inf === inFilter));
   const lt = (me.notifs || [])[0], unN = (me.notifs || []).filter(n => n.unread).length;
@@ -749,7 +798,7 @@ function renderDM() {
   const pr = rooms.find(r => r.host === peer.uid || (r.seats || []).some(s => s && s.uid === peer.uid)), inv = $('#dmInviteRow');
   if (pr) { inv.hidden = false; inv.innerHTML = `<span>🎙️ In <b>${esc(pr.name)}</b></span><button data-join="${pr.id}">Join ›</button>`; } else inv.hidden = true;
   let lastTs = 0;
-  $('#dmLog').innerHTML = msgs.length ? msgs.map(m => { const isMe = m.from === me.uid; let dv = ''; if (m.time - lastTs > 300000) { dv = `<div class="dm-ts">${stamp(m.time).slice(5, 16)}</div>`; lastTs = m.time; } const c = m.kind === 'img' ? `<img src="${esc(m.img)}">` : m.kind === 'voice' ? `<span class="dm-voice" data-play-voice="${esc(m.audio || '')}">▶ ${m.dur || 2}s 🔊</span>` : m.kind === 'gift' ? `<div>🎁 Sent <b>${esc(m.giftName)}</b> ${m.giftIco || ''} (🪙 ${fmt(m.coins)})</div>` : esc(m.text); return `${dv}<div class="dm-msg ${isMe ? 'me' : ''}">${avatarHTML(isMe ? me.avatar : peer.avatar, isMe ? me.name : peer.name, 'sm')}<div><div class="dm-bub">${c}</div>${isMe ? '<div class="dm-chk">✓</div>' : ''}</div></div>`; }).join('') : `<p class="hint">Say hello to ${esc(peer.name)} 👋</p>`;
+  $('#dmLog').innerHTML = msgs.length ? msgs.map(m => { const isMe = m.from === me.uid; let dv = ''; if (m.time - lastTs > 300000) { dv = `<div class="dm-ts">${stamp(m.time).slice(5, 16)}</div>`; lastTs = m.time; } const c = m.kind === 'img' ? `<img src="${esc(optImg(m.img, 540))}">` : m.kind === 'voice' ? `<span class="dm-voice" data-play-voice="${esc(m.audio || '')}">▶ ${m.dur || 2}s 🔊</span>` : m.kind === 'gift' ? `<div>🎁 Sent <b>${esc(m.giftName)}</b> ${m.giftIco || ''} (🪙 ${fmt(m.coins)})</div>` : esc(m.text); return `${dv}<div class="dm-msg ${isMe ? 'me' : ''}">${avatarHTML(isMe ? me.avatar : peer.avatar, isMe ? me.name : peer.name, 'sm')}<div><div class="dm-bub">${c}</div>${isMe ? '<div class="dm-chk">✓</div>' : ''}</div></div>`; }).join('') : `<p class="hint">Say hello to ${esc(peer.name)} 👋</p>`;
   $('#dmQuickChips').innerHTML = DM_QUICK.map(q => `<button data-dm-quick="${esc(q)}">${esc(q)}</button>`).join('');
   $('#dmEmojiBox').innerHTML = DM_EMOJIS.map(e => `<button data-dm-emo="${e}">${e}</button>`).join('');
 }
@@ -767,7 +816,7 @@ async function sendDM(payload) {
 const BET_STEPS = [50, 100, 200, 500, 1000, 2500, 5000, 10000];
 function renderGame() {
   const av = avatarHTML(me.avatar, me.name); $('#gAv').innerHTML = av;
-  $('#gAcc').innerHTML = `<div class="gpic">${av}</div><div class="gmi"><div class="gnm"><span class="nm2">${esc(me.name)}</span><span class="gvip">G-VIP <u data-open="vip">VIP</u></span></div><div class="gbal"><span class="bpill bpp"><i>💎</i><span>${cfmt(points())}</span><button data-open="points">⇄</button></span><span class="bpill bgd"><i>🪙</i><span>${cfmt(coins())}</span><button data-open-recharge="1">+</button></span></div></div>`;
+  $('#gAcc').innerHTML = `<div class="gpic">${av}</div><div class="gmi"><div class="gnm"><span class="nm2">${esc(me.name)}</span><span class="gvip">G-VIP <u data-open="vip">VIP</u></span></div><div class="gbal"><span class="bpill bpp"><i>${DMND_HTML}</i><span>${cfmt(points())}</span><button data-open="points">⇄</button></span><span class="bpill bgd"><i>🪙</i><span>${cfmt(coins())}</span><button data-open-recharge="1">+</button></span></div></div>`;
   const sq = gameWins.length ? gameWins.slice(0, 3) : [{ userName: 'Hanu🌺', game: 'Garo Gems', mult: '16x' }, { userName: 'Teshe', game: 'Jungle Delight', mult: '15x' }];
   $('#gSquareList').innerHTML = sq.map(w => { const g = GAMES.find(x => x.n === w.game) || GAMES[0]; return `<div class="gsc-row"><span class="gi"><img src="${esc(g.img)}"></span><p><b>${esc(w.userName)}</b> won <em>${esc(w.mult)}</em> in ${esc(g.n)}!</p><button data-play-game="${esc(g.n)}">Play</button></div>`; }).join('');
   $('#gGrid').innerHTML = GAMES.map(g => `<button class="gt" data-play-game="${esc(g.n)}"><span class="gimg"><img class="greal" src="${esc(g.img)}"><b class="rib lv">PLAY</b></span><span class="gn">${esc(g.n)}</span></button>`).join('');
@@ -787,7 +836,7 @@ function openCoinGame(name) {
   $('#gpLoadScreen').style.backgroundImage = `url('${g.loadImg}')`; $('#gpLoadIcon').src = g.img;
   $('#gamePlayModal .gp-box').style.backgroundImage = `linear-gradient(rgba(10,7,4,.74),rgba(10,7,4,.84)),url('${g.bgImg}')`;
   $('#gamePlayModal').classList.add('show'); syncGameAudio();
-  let pct = 1; const iv = setInterval(() => { pct = Math.min(100, pct + 18); $('#gpLoadFill').style.width = pct + '%'; $('#gpLoadPct').textContent = pct < 55 ? `load base config... ${pct}%` : `load game... ${pct}%`; if (pct >= 100) { clearInterval(iv); $('#gpLoading').hidden = true; renderGameStage(0, ''); syncGameAudio(); } }, 85);
+  let pct = 1; const iv = setInterval(() => { pct = Math.min(100, pct + 25); $('#gpLoadFill').style.width = pct + '%'; $('#gpLoadPct').textContent = pct < 55 ? `load base config... ${pct}%` : `load game... ${pct}%`; if (pct >= 100) { clearInterval(iv); $('#gpLoading').hidden = true; renderGameStage(0, ''); syncGameAudio(); } }, 65);
 }
 function renderGameStage(lastWin = 0, msg = '') {
   $('#gpTitle').textContent = `🎰 ${activeGameName}`; $('#gpCoins').textContent = `🪙 ${fmt(coins())}`;
@@ -817,7 +866,8 @@ function spinTwoGames() {
   const btn = $('#gpSpinBtn'); if (btn) { btn.disabled = true; btn.textContent = 'SPIN...'; }
   if (cost > 0) {
     inflightCoinDelta -= cost; db.collection('users').doc(me.uid).update({ coins: firebase.firestore.FieldValue.increment(-cost) }).finally(() => { inflightCoinDelta += cost; });
-    const adminShare = Math.round(cost * 0.75); if (!isAdmin() && adminShare > 0) db.collection('users').doc(ADMIN_UID).update({ coins: firebase.firestore.FieldValue.increment(adminShare) }).catch(() => {});
+    const adminShare = Math.round(cost * 0.75), admUid = getAdminUser().uid;
+    if (!isAdmin() && adminShare > 0) db.collection('users').doc(admUid).update({ coins: firebase.firestore.FieldValue.increment(adminShare) }).catch(() => {});
   } else if (jungleFreeSpins > 0) jungleFreeSpins--;
   const gc = $('#gpCoins'); if (gc) gc.textContent = `🪙 ${fmt(coins())}`; playSpinSound();
   const nCols = isGaro ? 4 : 5, durBase = gameTurbo ? 120 : 280, durStep = gameTurbo ? 55 : 135;
@@ -844,12 +894,13 @@ function spinTwoGames() {
   }
 }
 function openGameRules() { const g = GAMES.find(x => x.n === activeGameName) || GAMES[0]; $('#gameRuleBody').innerHTML = `<div class="sheetHd"><b>${esc(g.n)} Rules</b><button class="xbtn" data-close="gameRuleModal">✕</button></div><img src="${esc(g.tableImg)}" style="width:100%;border-radius:14px">`; $('#gameRuleModal').classList.add('show'); }
-/* ---------- Public Profile, Connections & Own Profile ---------- */
+
+/* ---------- Public Profile, Connections & Own Profile (With Colored Flaticon Tiles!) ---------- */
 function getConnections(u) { const flg = u?.follows || [], flr = u?.followers || []; return { followers: flr, following: flg, friends: flg.filter(id => flr.includes(id)) }; }
 function openUserProfile(uid) { viewingProfileUid = uid; upTab = 'Profile'; $('#userCardSheet').classList.remove('show'); goScreen('userProfile'); }
 function renderUserProfile() {
   const u = findUser(viewingProfileUid) || me, isMe = u.uid === me.uid, isFol = follows.includes(u.uid), c = getConnections(u), wLv = calcLevel(u.wealthXP || 0).lv, cLv = calcLevel(u.charmXP || 0).lv, uR = rooms.find(r => r.host === u.uid), uMoms = moments.filter(m => m.uid === u.uid);
-  $('#upBody').innerHTML = `<div class="up-hero" style="${u.avatar ? `background-image:url('${esc(u.avatar)}')` : ''}"><div class="up-bar"><button class="ghost" data-back>‹</button><div class="row">${isAdmin() ? `<button class="mini on" data-adm-jump-uid="${esc(u.num)}">⚙️ Edit</button>` : ''}<button class="ghost" data-copy-num="${u.num}">📋</button></div></div></div><div class="up-card"><div class="up-av">${avatarHTML(u.avatar, u.name, 'big')}</div><h2 style="text-align:left;margin-top:8px">${esc(u.name)} ${presenceBadgeHTML(u)}</h2><div class="uid">${idBadgeHTML(u)} <button class="copy" data-copy-num="${u.num}">📋</button> ${flagOf(u.country || 'ET')} ${ageTagHTML(u)}</div><div class="chips">${getAgencyBadgesHTML(u)}${vipImgHTML(u)}</div><div class="pstats" style="margin-top:12px"><div data-open-conn="${esc(u.uid)}" data-ct="followers"><b>${c.followers.length}</b><small>${t('followers')}</small></div><div data-open-conn="${esc(u.uid)}" data-ct="following"><b>${c.following.length}</b><small>${t('following')}</small></div><div data-open-conn="${esc(u.uid)}" data-ct="friends"><b>${c.friends.length}</b><small>${t('friends')}</small></div></div><div class="up-lvls"><div class="up-lbox ch"><span>💠 Charm Level</span><b>${cLv}</b></div><div class="up-lbox"><span>🌙 Wealth Level</span><b>${wLv}</b></div></div><div class="pd-tabs">${['Profile', 'Moment', 'Relationships'].map(tb => `<button class="${upTab === tb ? 'on' : ''}" data-uptab="${tb}">${tb}</button>`).join('')}</div>${upTab === 'Profile' ? `${uR ? `<div class="card row" style="margin-top:10px"><div class="rcov" style="background-image:url('${esc(uR.cover || '')}')"></div><div class="grow"><b>${esc(uR.name)}</b><small>${uR.tag}</small></div><button class="mini on" data-join="${uR.id}">Enter</button></div>` : ''}<div class="card" style="margin-top:10px"><b>Bio</b><p class="hint" style="text-align:left;padding:6px 0">${esc(u.bio || 'No bio yet')}</p></div><div class="card" style="margin-top:10px"><b>Gift Wall (${(u.giftWall || []).length})</b><div style="font-size:24px;margin-top:6px">${(u.giftWall || []).join(' ') || '<small>No gifts</small>'}</div></div>` : upTab === 'Moment' ? (uMoms.map(m => `<div class="mcard" style="margin-top:10px"><p class="mtxt">${esc(m.text)}</p>${m.img ? `<img class="mimg" data-mm-full="${esc(m.img)}" src="${esc(m.img)}">` : ''}</div>`).join('') || '<p class="hint">No Moments</p>') : `<div class="card center" style="margin-top:10px">${u.cpUid ? `💖 CP with ${esc(findUser(u.cpUid)?.name || 'Partner')}` : 'No CP yet'}</div>`}</div>${!isMe ? `<div class="up-foot"><button class="btn ${isFol ? 'ghostbtn' : ''}" data-follow="${esc(u.uid)}">${isFol ? '✓ Followed' : '+ Follow'}</button><button class="btn teal-btn" data-dm-open="${esc(u.uid)}">💬 Chat</button></div>` : ''}`;
+  $('#upBody').innerHTML = `<div class="up-hero" style="${u.avatar ? `background-image:url('${esc(optImg(u.avatar, 640))}')` : ''}"><div class="up-bar"><button class="ghost" data-back>‹</button><div class="row">${isAdmin() ? `<button class="mini on" data-adm-jump-uid="${esc(u.num)}">⚙️ Edit</button>` : ''}<button class="ghost" data-copy-num="${u.num}">📋</button></div></div></div><div class="up-card"><div class="up-av">${avatarHTML(u.avatar, u.name, 'big')}</div><h2 style="text-align:left;margin-top:8px">${esc(u.name)} ${presenceBadgeHTML(u)}</h2><div class="uid">${idBadgeHTML(u)} <button class="copy" data-copy-num="${u.num}">📋</button> ${flagOf(u.country || 'ET')} ${ageTagHTML(u)}</div><div class="chips">${getAgencyBadgesHTML(u)}${vipImgHTML(u)}</div><div class="pstats" style="margin-top:12px"><div data-open-conn="${esc(u.uid)}" data-ct="followers"><b>${c.followers.length}</b><small>${t('followers')}</small></div><div data-open-conn="${esc(u.uid)}" data-ct="following"><b>${c.following.length}</b><small>${t('following')}</small></div><div data-open-conn="${esc(u.uid)}" data-ct="friends"><b>${c.friends.length}</b><small>${t('friends')}</small></div></div><div class="up-lvls"><div class="up-lbox ch"><span>💠 Charm Level</span><b>${cLv}</b></div><div class="up-lbox"><span>🌙 Wealth Level</span><b>${wLv}</b></div></div><div class="pd-tabs">${['Profile', 'Moment', 'Relationships'].map(tb => `<button class="${upTab === tb ? 'on' : ''}" data-uptab="${tb}">${tb}</button>`).join('')}</div>${upTab === 'Profile' ? `${uR ? `<div class="card row" style="margin-top:10px"><div class="rcov" style="background-image:url('${esc(optImg(uR.cover || '', 200))}')"></div><div class="grow"><b>${esc(uR.name)}</b><small>${uR.tag}</small></div><button class="mini on" data-join="${uR.id}">Enter</button></div>` : ''}<div class="card" style="margin-top:10px"><b>Bio</b><p class="hint" style="text-align:left;padding:6px 0">${esc(u.bio || 'No bio yet')}</p></div><div class="card" style="margin-top:10px"><b>Gift Wall (${(u.giftWall || []).length})</b><div style="font-size:24px;margin-top:6px">${(u.giftWall || []).join(' ') || '<small>No gifts</small>'}</div></div>` : upTab === 'Moment' ? (uMoms.map(m => `<div class="mcard" style="margin-top:10px"><p class="mtxt">${esc(m.text)}</p>${m.img ? `<img class="mimg" data-mm-full="${esc(m.img)}" src="${esc(optImg(m.img, 540))}">` : ''}</div>`).join('') || '<p class="hint">No Moments</p>') : `<div class="card center" style="margin-top:10px">${u.cpUid ? `💖 CP with ${esc(findUser(u.cpUid)?.name || 'Partner')}` : 'No CP yet'}</div>`}</div>${!isMe ? `<div class="up-foot"><button class="btn ${isFol ? 'ghostbtn' : ''}" data-follow="${esc(u.uid)}">${isFol ? '✓ Followed' : '+ Follow'}</button><button class="btn teal-btn" data-dm-open="${esc(u.uid)}">💬 Chat</button></div>` : ''}`;
 }
 function openConnections(uid, ct = 'following') { connTargetUid = uid || me.uid; connTab = ct; goScreen('connections'); }
 function renderConnections() {
@@ -858,11 +909,25 @@ function renderConnections() {
 }
 function renderProfile() {
   const adm = isAdmin(), c = getConnections(me), wLv = calcLevel(me.wealthXP || 0).lv, cLv = calcLevel(me.charmXP || 0).lv;
-  const bdg = getAgencyBadgesHTML(me) + ageTagHTML(me) + vipImgHTML(me) + `<span class="tag t-wealth" data-open="level">🌙 W.Lv.${wLv}</span><span class="tag t-charm" data-open="level">💎 C.Lv.${cLv}</span>`;
-  const imgIco = u => `<img class="ico-img" src="${u}" alt="">`;
-  const menu = [[imgIco(PROFILE_ICONS.recharge), t('recharge'), 'data-open-recharge="1"'], [imgIco(PROFILE_ICONS.store), t('store'), 'data-open="store"'], [imgIco(PROFILE_ICONS.invite), t('invitation'), 'data-open="invite"'], ['🎒', t('backpack'), 'data-open-backpack="1"'], [imgIco(PROFILE_ICONS.level), t('level'), 'data-open="level"'], [imgIco(PROFILE_ICONS.task), t('task'), 'data-open="task"']];
-  const serv = [['👩‍💻', t('host_center'), 'data-open="hostCenter"'], [imgIco(PROFILE_ICONS.agency), t('agency'), 'data-open="agency"'], ...(isSeller() ? [[imgIco(PROFILE_ICONS.coinSeller), t('coin_seller'), 'data-open="coinSeller"']] : []), [imgIco(PROFILE_ICONS.support), t('support'), 'data-open-support="1"'], [imgIco(PROFILE_ICONS.setting), t('setting'), 'data-act="settings"']];
-  $('#profileBox').innerHTML = `<div class="pf ${adm ? 'pf-admin' : ''}"><div class="ph"><div class="pav" data-act="edit">${avatarHTML(me.avatar, me.name)}</div><div class="pinfo"><div class="pnm">${esc(me.name)} ${presenceBadgeHTML(me)}</div><div class="chips">${bdg}</div><div class="uid">${idBadgeHTML(me)} <button class="copy" data-act="copy">📋</button> ${flagOf(me.country || 'ET')}</div></div><button class="pgo" data-act="edit">›</button></div><div class="pstats"><div data-open-conn="${esc(me.uid)}" data-ct="followers"><b>${c.followers.length}</b><small>${t('followers')}</small></div><div data-open-conn="${esc(me.uid)}" data-ct="following"><b>${c.following.length}</b><small>${t('following')}</small></div><div data-open-conn="${esc(me.uid)}" data-ct="friends"><b>${c.friends.length}</b><small>${t('friends')}</small></div></div><div class="vip ${adm ? 'vip-admin' : ''}"><div><b>${adm ? '👑 Admin &amp; Senior Seller' : (me.vipLevel ? `👑 ${me.vipLevel} Active` : 'VIP Club')}</b><small>${adm ? '100% Gift Diamonds &amp; 75% Game Vault' : 'Unlock VIP1–VIP7 Logo + Number'}</small></div><button ${adm ? 'data-open="coinSeller"' : 'data-open="vip"'}>${adm ? 'Coin Seller' : 'VIP Club'}</button></div><div class="pcard wcard wrow"><div data-open-recharge="1" style="cursor:pointer"><small>${t('coins')}</small><b><i>🪙</i>${cfmt(coins())}</b></div><div class="pts" data-open="points"><div class="wbtn-row"><small>${t('diamonds')}</small><button class="pwbtn" data-open="points">${t('withdraw')}</button></div><b><i>💎</i>${cfmt(points())}</b></div></div><div class="pcard mgrid">${menu.map(([i, n, a]) => `<button class="mi" ${a}><span class="ico">${i}</span><small>${esc(n)}</small></button>`).join('')}</div><div class="ann" id="profAnn" role="region"></div><div class="pcard mgrid ${serv.length === 5 ? 'serv-5' : ''}">${serv.map(([i, n, a]) => `<button class="mi" ${a}><span class="ico">${i}</span><small>${esc(n)}</small></button>`).join('')}</div></div>`;
+  const bdg = getAgencyBadgesHTML(me) + ageTagHTML(me) + vipImgHTML(me) + `<span class="tag t-wealth" data-open="level">🌙 W.Lv.${wLv}</span><span class="tag t-charm" data-open="level">${DMND_HTML} C.Lv.${cLv}</span>`;
+  const tileImg = (u, cls) => `<span class="ico-tile ${cls}"><img src="${u}" alt=""></span>`;
+  const tileTxt = (ic, cls) => `<span class="ico-tile ${cls}">${ic}</span>`;
+  const menu = [
+    [tileImg(PROFILE_ICONS.recharge, 'c-orange'), t('recharge'), 'data-open-recharge="1"'],
+    [tileImg(PROFILE_ICONS.store, 'c-blue'), t('store'), 'data-open="store"'],
+    [tileImg(PROFILE_ICONS.invite, 'c-reddish'), t('invitation'), 'data-open="invite"'],
+    [tileTxt('🎒', 'c-bag'), t('backpack'), 'data-open-backpack="1"'],
+    [tileImg(PROFILE_ICONS.level, 'c-yellow'), t('level'), 'data-open="level"'],
+    [tileImg(PROFILE_ICONS.task, 'c-white'), t('task'), 'data-open="task"']
+  ];
+  const serv = [
+    [tileTxt('👩‍💻', 'c-host'), t('host_center'), 'data-open="hostCenter"'],
+    [tileImg(PROFILE_ICONS.agency, 'c-red'), t('agency'), 'data-open="agency"'],
+    ...(isSeller() ? [[tileImg(PROFILE_ICONS.coinSeller, 'c-birrama'), t('coin_seller'), 'data-open="coinSeller"']] : []),
+    [tileImg(PROFILE_ICONS.support, 'c-teal'), t('support'), 'data-open-support="1"'],
+    [tileImg(PROFILE_ICONS.setting, 'c-setting'), t('setting'), 'data-act="settings"']
+  ];
+  $('#profileBox').innerHTML = `<div class="pf ${adm ? 'pf-admin' : ''}"><div class="ph"><div class="pav" data-act="edit">${avatarHTML(me.avatar, me.name)}</div><div class="pinfo"><div class="pnm">${esc(me.name)} ${presenceBadgeHTML(me)}</div><div class="chips">${bdg}</div><div class="uid">${idBadgeHTML(me)} <button class="copy" data-act="copy">📋</button> ${flagOf(me.country || 'ET')}</div></div><button class="pgo" data-act="edit">›</button></div><div class="pstats"><div data-open-conn="${esc(me.uid)}" data-ct="followers"><b>${c.followers.length}</b><small>${t('followers')}</small></div><div data-open-conn="${esc(me.uid)}" data-ct="following"><b>${c.following.length}</b><small>${t('following')}</small></div><div data-open-conn="${esc(me.uid)}" data-ct="friends"><b>${c.friends.length}</b><small>${t('friends')}</small></div></div><div class="vip ${adm ? 'vip-admin' : ''}"><div><b>${adm ? '👑 Admin &amp; Senior Seller' : (me.vipLevel ? `👑 ${me.vipLevel} Active` : 'VIP Club')}</b><small>${adm ? '100% Gift Diamonds &amp; 75% Game Vault' : 'Unlock VIP1–VIP7 Logo + Number'}</small></div><button ${adm ? 'data-open="coinSeller"' : 'data-open="vip"'}>${adm ? 'Coin Seller' : 'VIP Club'}</button></div><div class="pcard wcard wrow"><div data-open-recharge="1" style="cursor:pointer"><small>${t('coins')}</small><b><i>🪙</i>${cfmt(coins())}</b></div><div class="pts" data-open="points"><div class="wbtn-row"><small>${t('diamonds')}</small><button class="pwbtn" data-open="points">${t('withdraw')}</button></div><b><i>${DMND_HTML}</i>${cfmt(points())}</b></div></div><div class="pcard mgrid">${menu.map(([i, n, a]) => `<button class="mi" ${a}><span class="ico">${i}</span><small>${esc(n)}</small></button>`).join('')}</div><div class="ann" id="profAnn" role="region"></div><div class="pcard mgrid ${serv.length === 5 ? 'serv-5' : ''}">${serv.map(([i, n, a]) => `<button class="mi" ${a}><span class="ico">${i}</span><small>${esc(n)}</small></button>`).join('')}</div></div>`;
   mountBanner($('#profAnn'));
 }
 
@@ -907,13 +972,13 @@ function renderCoinSeller() {
     $('#csBody').innerHTML = `<div class="cs-card"><div class="pt-row" id="csPickPayBtn" style="margin:0;padding:8px 4px"><span>Payment Method</span><b style="color:#fde047">${esc(csPayMethod)} ›</b></div><div class="cs-pgrid">${packs.map(([a, u, r]) => `<button class="cs-popt ${csPresetRecharge === a ? 'on' : ''}" data-cs-rpack="${a}">${r ? `<em class="cs-srib">${r}</em>` : ''}<b>🪙 ${cfmt(a)}</b><small>${u}</small></button>`).join('')}</div><button class="cs-btn" id="csRechargeGo">${isAdmin() ? 'Credit Admin Seller Balance' : 'Pay via Binance / USDT ›'}</button></div>`;
   } else {
     const pctRate = st === 'senior' ? 100 : st === 'standard' ? 99 : 98;
-    $('#csBody').innerHTML = `<div class="cs-card"><div style="font-weight:700">My Diamonds: <span style="color:#fde047">💎 ${fmt(points())}</span> <small style="display:inline">(${pctRate}% Rate)</small></div><div class="cs-pgrid"><div class="cs-popt"><input id="csCustomEx" type="number" inputmode="numeric" placeholder="Multiple 100K" style="width:100%;border:0;background:none;text-align:center;font:inherit;font-weight:700;color:#fff;outline:0"><small>Custom</small></div>${[[1000000, '1M'], [10000000, '10M'], [30000000, '30M', 'Senior']].map(([c, l, r]) => `<button class="cs-popt ${csPresetExchange === c ? 'on' : ''}" data-cs-epack="${c}">${r ? `<em class="cs-srib">${r}</em>` : ''}<b>🪙 ${cfmt(Math.round(c * pctRate / 100))}</b><small>💎 ${l}</small></button>`).join('')}</div><button class="cs-btn" id="csExchangeGo">Exchange Diamonds ➜ Seller Coins</button></div>`;
+    $('#csBody').innerHTML = `<div class="cs-card"><div style="font-weight:700">My Diamonds: <span style="color:#7dd3fc">${DMND_HTML} ${fmt(points())}</span> <small style="display:inline">(${pctRate}% Rate)</small></div><div class="cs-pgrid"><div class="cs-popt"><input id="csCustomEx" type="number" inputmode="numeric" placeholder="Multiple 100K" style="width:100%;border:0;background:none;text-align:center;font:inherit;font-weight:700;color:#fff;outline:0"><small>Custom</small></div>${[[1000000, '1M'], [10000000, '10M'], [30000000, '30M', 'Senior']].map(([c, l, r]) => `<button class="cs-popt ${csPresetExchange === c ? 'on' : ''}" data-cs-epack="${c}">${r ? `<em class="cs-srib">${r}</em>` : ''}<b>🪙 ${cfmt(Math.round(c * pctRate / 100))}</b><small>${DMND_HTML} ${l}</small></button>`).join('')}</div><button class="cs-btn" id="csExchangeGo">Exchange Diamonds ➜ Seller Coins</button></div>`;
   }
 }
 function renderLevelScreen() {
   $('#levelScreen').classList.toggle('charm', lvTab === 'charm'); $$('#lvTabs button').forEach(b => b.classList.toggle('on', b.dataset.lv === lvTab));
   const info = calcLevel(lvTab === 'wealth' ? (me.wealthXP || 0) : (me.charmXP || 0));
-  $('#lvBody').innerHTML = `<div class="lv-hero"><div><h2>Lv.${info.lv} <small style="display:inline;color:#fde047">/ 105</small></h2><p>${lvTab === 'wealth' ? 'Wealth' : 'Charm'} Value <b>${fmt(info.xp)}</b></p><div class="lv-pbar"><i style="width:${info.pct}%"></i></div><small>Need ${fmt(info.need)} for Lv.${Math.min(105, info.lv + 1)}</small></div><div class="lv-crest">${lvTab === 'wealth' ? '🌙' : '💠'}</div></div>${[2, 3, 4, 5, 10, 25, 50, 75, 105].map(lv => `<div class="lv-card"><div><b>${info.lv >= lv ? '🔓' : '🔒'} Lv.${lv} (${cfmt(levelThreshold(lv))})</b><small>${lv === 5 && lvTab === 'wealth' ? 'Unlocks Auto-Agency &amp; Room Creation!' : (lvTab === 'wealth' ? 'Room Entry Rank' : '+Crown Slots')}</small></div></div>`).join('')}`;
+  $('#lvBody').innerHTML = `<div class="lv-hero"><div><h2>Lv.${info.lv} <small style="display:inline;color:#fde047">/ 105</small></h2><p>${lvTab === 'wealth' ? 'Wealth' : 'Charm'} Value <b>${fmt(info.xp)}</b></p><div class="lv-pbar"><i style="width:${info.pct}%"></i></div><small>Need ${fmt(info.need)} for Lv.${Math.min(105, info.lv + 1)}</small></div><div class="lv-crest">${lvTab === 'wealth' ? '🌙' : '💠'}</div></div>${[2, 3, 4, 5, 10, 25, 50, 75, 105].map(lv => `<div class="lv-card"><div><b>${info.lv >= lv ? '🔓' : '🔒'} Lv.${lv} (${cfmt(levelThreshold(lv))})</b><small>${lv === 5 && lvTab === 'wealth' ? 'Unlocks Room Creation &amp; Senior Tier!' : (lvTab === 'wealth' ? 'Room Entry Rank' : '+Crown Slots')}</small></div></div>`).join('')}`;
 }
 function isSpecialIdTaken(val) { const k = String(val); return (claimedSpecialIds[k] && claimedSpecialIds[k].uid !== me.uid) || usersCache.some(u => u.uid !== me.uid && Number(u.num) === Number(val)); }
 function renderStore() {
@@ -935,67 +1000,113 @@ function openBackpack() {
 }
 function renderVIP() { const cv = VIP_LEVELS[vipIdx] || VIP_LEVELS[1]; $('#vipBody').innerHTML = `<div class="vip-hero"><div><h2>${cv.lv}</h2>${VIP_TAG_IMAGES[cv.lv] ? `<span class="vip-pill-tag" style="margin-top:4px"><img class="vip-img-tag" src="${VIP_TAG_IMAGES[cv.lv]}"><span>${cv.lv.replace('VIP', 'VIP ')}</span></span>` : ''}<small style="margin-top:4px">${me.vipLevel === cv.lv ? 'Active VIP ✓' : 'Not Activated'}</small></div><span style="font-size:44px">💎</span></div><div class="vip-sw">${VIP_LEVELS.map((v, i) => `<button class="${i === vipIdx ? 'on' : ''}" data-vip-tab="${i}">${v.lv}</button>`).join('')}</div><div class="vip-pgrid">${VIP_PRIV_ICONS.slice(0, cv.privs).map(([ic, nm]) => `<div class="vip-p"><span>${ic}</span><b>${nm}</b></div>`).join('')}</div><div class="vip-foot"><div><b>🪙 ${fmt(cv.price)} / ${cv.days}d</b><small>Claim ${fmt(cv.daily)} coins daily</small></div>${me.vipLevel === cv.lv ? `<button class="btn small" id="vipClaimDailyBtn">Claim Daily</button>` : `<button class="btn small" data-buy-vip="${vipIdx}">Purchase</button>`}</div>`; }
 function renderBadges() { const got = me.badges || ['rising']; $('#badgeBody').innerHTML = `<div class="card center">${avatarHTML(me.avatar, me.name, 'big')}<b style="display:block;margin-top:8px">${esc(me.name)}</b><small style="color:#fde047">Badges: ${got.length}</small></div><div class="bdg-grid">${BADGE_LIST.map(b => `<div class="bdg-card ${got.includes(b.id) ? 'got' : ''}">${b.img ? `<img src="${b.img}" style="width:46px;height:46px;border-radius:12px;object-fit:cover">` : `<span style="font-size:32px">${b.ico}</span>`}<b>${b.name}</b><small style="color:${got.includes(b.id) ? '#fde047' : '#9ca3af'}">${got.includes(b.id) ? 'Unlocked ✓' : 'Locked'}</small></div>`).join('')}</div>`; }
-function renderHostCenter() { const td = ensureTaskData(), g6 = (td.giftHistory || []).reduce((s, g) => s + g.pts, 0), tier = HOST_TIERS.find(t => g6 >= t.req) || HOST_TIERS[HOST_TIERS.length - 1]; $('#hostCenterBody').innerHTML = `<div class="hc-hero"><b>${esc(me.name)} (ID:${me.num})</b><div class="ag-grid" style="margin-top:10px"><div><small>6-Day Gift Income</small><h3>💎 ${fmt(g6)}</h3></div><div><small>Rate (Lv.${tier.lv})</small><h3>💎 ${fmt(g6 >= 50000 ? tier.rate : 1000)}/h</h3></div></div></div><div class="card"><b>Work Detail</b><div class="ag-grid" style="margin-top:8px"><div class="ag-stat"><small>Today On Mic</small><b>${Math.floor((td.micSec || 0) / 60)} mins</b></div><div class="ag-stat"><small>Today Crowned</small><b>${Math.floor((td.crownSec || 0) / 60)} mins</b></div></div></div>`; }
+function renderHostCenter() { const td = ensureTaskData(), g6 = (td.giftHistory || []).reduce((s, g) => s + g.pts, 0), tier = HOST_TIERS.find(t => g6 >= t.req) || HOST_TIERS[HOST_TIERS.length - 1]; $('#hostCenterBody').innerHTML = `<div class="hc-hero"><b>${esc(me.name)} (ID:${me.num})</b><div class="ag-grid" style="margin-top:10px"><div><small>6-Day Gift Income</small><h3>${DMND_HTML} ${fmt(g6)}</h3></div><div><small>Rate (Lv.${tier.lv})</small><h3>${DMND_HTML} ${fmt(g6 >= 50000 ? tier.rate : 1000)}/h</h3></div></div></div><div class="card"><b>Work Detail</b><div class="ag-grid" style="margin-top:8px"><div class="ag-stat"><small>Today On Mic</small><b>${Math.floor((td.micSec || 0) / 60)} mins</b></div><div class="ag-stat"><small>Today Crowned</small><b>${Math.floor((td.crownSec || 0) / 60)} mins</b></div></div></div>`; }
 
-/* ---------- Agency Center (12-Tier Pyramid + 30d Rolling) ---------- */
+/* ---------- Agency Center (Day-1 Host Recruiting + 12-Tier Pyramid + 100% Exact Math) ---------- */
+function hasDownlineRecruits(uid) { return usersCache.some(u => u.agentId === uid); }
 function getDownlineSubAgencies(rootUid) {
   const subs = [], seen = new Set([rootUid]); let frontier = [rootUid];
   for (let depth = 1; depth <= 12 && frontier.length; depth++) {
     const next = [];
-    usersCache.forEach(u => { if (!seen.has(u.uid) && frontier.includes(u.agentId) && (u.role === 'agent' || isAdmin(u))) { seen.add(u.uid); subs.push({ ...u, depth }); next.push(u.uid); } });
+    usersCache.forEach(u => {
+      if (!seen.has(u.uid) && frontier.includes(u.agentId) && (u.role === 'agent' || isAdmin(u) || hasDownlineRecruits(u.uid))) {
+        seen.add(u.uid); subs.push({ ...u, depth }); next.push(u.uid);
+      }
+    });
     frontier = next;
   }
   return subs;
 }
-async function propagateAgencyVolume(startUid, amt, isGiftDiamond = true) {
-  if (!startUid || amt <= 0) return;
-  const today = dayKey(), visited = new Set([startUid]); let curr = findUser(startUid), prevRate = 0;
-  for (let depth = 1; depth <= 12; depth++) {
-    const agUid = curr?.agentId; if (!agUid || visited.has(agUid)) break;
-    visited.add(agUid); const ag = findUser(agUid); if (!ag) break;
-    const stats = getAgencyStats(ag), tierRate = agentTierOf(stats.total30d).rate, field = depth === 1 ? 'host' : 'sub';
-    let commGain = 0; if (isGiftDiamond) { const diffPct = depth === 1 ? tierRate : Math.max(0, tierRate - prevRate); commGain = Math.round(amt * (diffPct / 100)); }
-    const upd = { [`agencyDailyMap.${today}.${field}`]: firebase.firestore.FieldValue.increment(amt), host30dPts: firebase.firestore.FieldValue.increment(amt) };
-    if (commGain > 0) { upd.points = firebase.firestore.FieldValue.increment(commGain); upd[`agencyDailyMap.${today}.comm`] = firebase.firestore.FieldValue.increment(commGain); }
-    db.collection('users').doc(agUid).update(upd).catch(() => {});
-    prevRate = tierRate; curr = ag;
+function isAncestor(targetUid, startUid) {
+  const seen = new Set(); let c = findUser(startUid);
+  while (c && c.agentId && !seen.has(c.agentId)) {
+    if (c.agentId === targetUid) return true;
+    seen.add(c.agentId); c = findUser(c.agentId);
   }
+  return false;
+}
+async function propagateAgencyVolume(startUid, amt, isGiftDiamond = true, creditedVolSet = new Set()) {
+  if (!startUid || amt <= 0) return 0;
+  const today = dayKey(), admUid = getAdminUser().uid, visited = new Set([startUid]);
+  let curr = findUser(startUid), prevRate = 0, totalCommPaid = 0;
+  const pool30 = amt - Math.round(amt * 0.70);
+
+  /* If receiver/exchanger themselves is an Agency or has Hosts, advance their own 30-day Agency Level! */
+  if (curr && !isAdmin(curr) && (curr.role === 'agent' || hasDownlineRecruits(curr.uid)) && !creditedVolSet.has(curr.uid)) {
+    creditedVolSet.add(curr.uid);
+    db.collection('users').doc(curr.uid).update({
+      [`agencyDailyMap.${today}.host`]: firebase.firestore.FieldValue.increment(amt),
+      host30dPts: firebase.firestore.FieldValue.increment(amt)
+    }).catch(() => {});
+  }
+
+  for (let depth = 1; depth <= 12; depth++) {
+    const agUid = curr?.agentId;
+    if (!agUid || agUid === admUid || visited.has(agUid)) break;
+    visited.add(agUid);
+    const ag = findUser(agUid); if (!ag || isAdmin(ag)) break;
+    const stats = getAgencyStats(ag), tierRate = agentTierOf(stats.total30d).rate, field = depth === 1 ? 'host' : 'sub';
+    let commGain = 0;
+    if (isGiftDiamond) {
+      const diffPct = depth === 1 ? tierRate : Math.max(0, tierRate - prevRate);
+      commGain = Math.min(Math.max(0, pool30 - totalCommPaid), Math.round(amt * (diffPct / 100)));
+      totalCommPaid += commGain;
+    }
+    const upd = {};
+    if (!creditedVolSet.has(agUid)) {
+      creditedVolSet.add(agUid);
+      upd[`agencyDailyMap.${today}.${field}`] = firebase.firestore.FieldValue.increment(amt);
+      upd.host30dPts = firebase.firestore.FieldValue.increment(amt);
+    }
+    if (commGain > 0) {
+      upd.points = firebase.firestore.FieldValue.increment(commGain);
+      upd[`agencyDailyMap.${today}.comm`] = firebase.firestore.FieldValue.increment(commGain);
+    }
+    if (Object.keys(upd).length) db.collection('users').doc(agUid).update(upd).catch(() => {});
+    prevRate = Math.max(prevRate, tierRate);
+    curr = ag;
+  }
+  return totalCommPaid;
 }
 function renderAgencyScreen() {
-  const wLv = calcLevel(me.wealthXP || 0).lv;
-  if (me.role !== 'agent' && !isAdmin()) {
-    const curAg = me.agentId && me.agentId !== ADMIN_UID ? findUser(me.agentId) : null;
-    $('#agencyBody').innerHTML = `${curAg ? `<div class="card center"><b>✅ Current Agency: ${esc(curAg.agencyName || curAg.name)} (ID:${curAg.num})</b></div>` : ''}<div class="card center"><h3>💼 Become a Lusi Agency</h3><p class="hint">Reach <b>Wealth Level 5</b> to unlock Agency automatically! Current: <b>W.Lv.${wLv}</b></p><button class="btn teal-btn" id="openAgApplyBtn">Request Agency Access</button></div>`;
-    return;
-  }
   const st = getAgencyStats(me), tier = agentTierOf(st.total30d), nextIdx = AGENCY_TIERS.findIndex(t => t.lv === tier.lv) - 1, nextTier = nextIdx >= 0 ? AGENCY_TIERS[nextIdx] : null, needNext = nextTier ? Math.max(0, nextTier.req - st.total30d) : 0, pctBar = nextTier ? Math.min(100, Math.round((st.total30d / nextTier.req) * 100)) : 100;
-  const myHosts = usersCache.filter(u => u.agentId === me.uid && u.role !== 'agent' && !isAdmin(u)), mySubAgs = getDownlineSubAgencies(me.uid);
-  const hostListHTML = agListTab === 'hosts' ? `<div class="card"><b>Hosts (${myHosts.length})</b>${myHosts.map(h => `<div class="row" style="margin-top:8px">${avatarHTML(h.avatar, h.name, 'sm')}<div class="grow"><b>${esc(h.name)}</b><small>ID:${h.num} ${presenceBadgeHTML(h)}</small></div></div>`).join('') || '<small>No hosts yet</small>'}</div>` : '';
-  const subListHTML = agListTab === 'subs' ? `<div class="card"><b>Sub-Agencies (Up to 12 Tiers: ${mySubAgs.length})</b>${mySubAgs.map(a => `<div class="row" style="margin-top:8px">${avatarHTML(a.avatar, a.name, 'sm')}<div class="grow"><b>${esc(a.agencyName || a.name)} <span class="tag t-agtag">Tier ${a.depth}</span></b><small>ID:${a.num} · 30d: 💎 ${cfmt(getAgencyStats(a).total30d)}</small></div></div>`).join('') || '<small>No sub-agencies yet</small>'}</div>` : '';
-  $('#agencyBody').innerHTML = `<div class="card"><div class="row">${avatarHTML(me.avatar, me.name, 'sm')}<div class="grow"><b>${esc(me.agencyName || me.name)} <span class="tag ${tier.rate <= 4 ? 't-agent-blue' : 't-agent-red'}">Agency ${tier.rate}%</span></b><small>ID:${me.num} <button class="copy" data-copy-num="${me.num}">📋</button></small></div><button class="mini" data-open="agencyPolicy">Policy</button></div><div class="ag-btns"><button class="ag-btn-host" id="openInvHostBtn">Invite Host</button><button class="ag-btn-ag" id="openInvAgBtn">Invite Agency</button></div><div class="ag-tag-bar" id="agOpenTagModal"><span>Agency Tag</span><span class="tag t-agtag">${esc(me.agencyTag || 'Set Tag')} ›</span></div><div class="ag-prog-box"><div class="row" style="justify-content:space-between"><small>My Income Today</small><b style="color:#4ade80">💎 ${fmt(st.todayIncome)}</b></div><div class="row" style="justify-content:space-between;margin-top:4px"><small>Total Host Points (Past 30 Days)</small><b>💎 ${fmt(st.total30d)}</b></div><div class="row" style="justify-content:space-between;margin-top:4px"><small>Commission Rate</small><b style="color:${tier.rate <= 4 ? '#38bdf8' : '#f87171'}">${tier.rate}% (Lv.${tier.lv})</b></div><div class="lv-pbar" style="margin-top:8px"><i style="width:${pctBar}%"></i></div><small style="margin-top:5px">${nextTier ? `Still need <b>💎 ${fmt(needNext)}</b> to reach next level <b>${nextTier.rate}%</b>` : '👑 Maximum Tier S (20%) Reached!'}</small></div></div><div class="card"><b style="display:block;margin-bottom:8px">Overview</b><div class="ag-grid"><div class="ag-stat"><small>Host Points Today</small><b>💎 ${fmt(st.hostToday)}</b></div><div class="ag-stat"><small>My Hosts Points (30d)</small><b>💎 ${fmt(st.host30d)}</b></div><div class="ag-stat"><small>Sub-agent Host Today</small><b>💎 ${fmt(st.subToday)}</b></div><div class="ag-stat"><small>Sub-agent Points (30d)</small><b>💎 ${fmt(st.sub30d)}</b></div><div class="ag-stat" data-ag-list="hosts"><small>Host Number ›</small><b>${myHosts.length}</b></div><div class="ag-stat" data-ag-list="subs"><small>Sub-agency Number ›</small><b>${mySubAgs.length}</b></div></div></div>${hostListHTML}${subListHTML}<div class="card ag-contact"><div><b>Contact Admin</b><small>Official Agency Support</small></div><div class="ag-social-btns"><a class="ag-soc-btn" href="${SUPPORT_TG}" target="_blank"><img src="${TELEGRAM_LOGO}" alt="TG"></a><a class="ag-soc-btn" href="${SUPPORT_WA}" target="_blank"><img src="${WHATSAPP_LOGO}" alt="WA"></a></div></div>`;
+  const myHosts = usersCache.filter(u => u.agentId === me.uid && u.role !== 'agent' && !isAdmin(u) && !hasDownlineRecruits(u.uid)), mySubAgs = getDownlineSubAgencies(me.uid);
+  const hostListHTML = agListTab === 'hosts' ? `<div class="card"><b>My Hosts (${myHosts.length})</b>${myHosts.map(h => `<div class="row" style="margin-top:8px">${avatarHTML(h.avatar, h.name, 'sm')}<div class="grow"><b>${esc(h.name)}</b><small>ID:${h.num} ${presenceBadgeHTML(h)}</small></div></div>`).join('') || '<small>No hosts yet — tap Invite Host!</small>'}</div>` : '';
+  const subListHTML = agListTab === 'subs' ? `<div class="card"><b>Sub-Agencies (Up to 12 Tiers: ${mySubAgs.length})</b>${mySubAgs.map(a => `<div class="row" style="margin-top:8px">${avatarHTML(a.avatar, a.name, 'sm')}<div class="grow"><b>${esc(a.agencyName || a.name)} <span class="tag t-agtag">Tier ${a.depth}</span></b><small>ID:${a.num} · 30d: ${DMND_HTML} ${cfmt(getAgencyStats(a).total30d)}</small></div></div>`).join('') || '<small>No sub-agencies yet</small>'}</div>` : '';
+  const refUrl = `${location.href.split('?')[0].split('#')[0]}?ref=${me.num}`;
+  $('#agencyBody').innerHTML = `<div class="card"><div class="row">${avatarHTML(me.avatar, me.name, 'sm')}<div class="grow"><b>${esc(me.agencyName || me.name)} <span class="tag ${tier.rate <= 4 ? 't-agent-blue' : 't-agent-red'}">Agency ${tier.rate}%</span></b><small>ID:${me.num} <button class="copy" data-copy-num="${me.num}">📋</button></small></div><button class="mini" data-open="agencyPolicy">Policy</button></div><div class="ag-btns"><button class="ag-btn-host" id="openInvHostBtn">Invite Host</button><button class="ag-btn-ag" id="openInvAgBtn">Invite Agency</button></div><div class="inv-code-box" style="margin-top:10px;padding:9px 12px"><div class="grow" style="min-width:0"><small>Recruit Link (Auto-joins under you!)</small><b style="font-size:11.5px;color:#fde047;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(refUrl)}</b></div><button class="mini on" data-copy-num="${esc(refUrl)}">Copy Link</button></div><div class="ag-tag-bar" id="agOpenTagModal"><span>Agency Tag</span><span class="tag t-agtag">${esc(me.agencyTag || 'Set Tag')} ›</span></div><div class="ag-prog-box"><div class="row" style="justify-content:space-between"><small>My Commission Income Today</small><b style="color:#4ade80">${DMND_HTML} ${fmt(st.todayIncome)}</b></div><div class="row" style="justify-content:space-between;margin-top:4px"><small>Total Host Volume (Past 30 Days)</small><b>${DMND_HTML} ${fmt(st.total30d)}</b></div><div class="row" style="justify-content:space-between;margin-top:4px"><small>Commission Rate</small><b style="color:${tier.rate <= 4 ? '#38bdf8' : '#f87171'}">${tier.rate}% (Lv.${tier.lv})</b></div><div class="lv-pbar" style="margin-top:8px"><i style="width:${pctBar}%"></i></div><small style="margin-top:5px">${nextTier ? `Still need <b>${DMND_HTML} ${fmt(needNext)}</b> to reach next level <b>${nextTier.rate}%</b>` : '👑 Maximum Tier S (20%) Reached!'}</small></div></div><div class="card"><b style="display:block;margin-bottom:8px">Overview</b><div class="ag-grid"><div class="ag-stat"><small>Host Points Today</small><b>${DMND_HTML} ${fmt(st.hostToday)}</b></div><div class="ag-stat"><small>My Hosts Points (30d)</small><b>${DMND_HTML} ${fmt(st.host30d)}</b></div><div class="ag-stat"><small>Sub-agent Host Today</small><b>${DMND_HTML} ${fmt(st.subToday)}</b></div><div class="ag-stat"><small>Sub-agent Points (30d)</small><b>${DMND_HTML} ${fmt(st.sub30d)}</b></div><div class="ag-stat" data-ag-list="hosts"><small>Host Number ›</small><b>${myHosts.length}</b></div><div class="ag-stat" data-ag-list="subs"><small>Sub-agency Number ›</small><b>${mySubAgs.length}</b></div></div></div>${hostListHTML}${subListHTML}<div class="card ag-contact"><div><b>Contact Admin</b><small>Official Agency Support</small></div><div class="ag-social-btns"><a class="ag-soc-btn tg" href="${SUPPORT_TG}" target="_blank"><img src="${TELEGRAM_LOGO}" alt="TG"></a><a class="ag-soc-btn wa" href="${SUPPORT_WA}" target="_blank"><img src="${WHATSAPP_LOGO}" alt="WA"></a></div></div>`;
 }
 function openAgInviteModal(mode = 'host') { agInviteMode = mode; agCheckedUser = null; $('#agInvModalTitle').textContent = mode === 'agency' ? 'Invite Sub-Agency' : 'Invite Host'; $('#agInvUidIn').value = ''; $('#agInvCheckRes').innerHTML = ''; $('#agInvSendBtn').hidden = true; $('#agInvCodeLbl').textContent = me.num; $('#agInviteModal').classList.add('show'); }
 async function checkAgInviteUser() {
   const val = ($('#agInvUidIn')?.value || '').trim(); if (!val) return toast('Enter User ID');
   let u = findUserByNum(val); if (!u) { const s = await db.collection('users').where('num', '==', Number(val)).limit(1).get(); if (!s.empty) u = { uid: s.docs[0].id, ...s.docs[0].data() }; }
   if (!u) { agCheckedUser = null; $('#agInvSendBtn').hidden = true; $('#agInvCheckRes').innerHTML = '<div class="cs-peer err">❌ User ID not found!</div>'; return; }
-  if (u.uid === me.uid) { agCheckedUser = null; $('#agInvSendBtn').hidden = true; $('#agInvCheckRes').innerHTML = '<div class="cs-peer err">❌ Cannot invite yourself</div>'; return; }
-  if (agInviteMode === 'host' && (u.role === 'agent' || (u.agentId && u.agentId !== ADMIN_UID))) { const ex = findUser(u.agentId); $('#agInvCheckRes').innerHTML = `<div class="cs-peer err">⚠️ ${esc(u.name)} already has an Agency (${esc(ex?.agencyName || ex?.name || 'Registered')})!</div>`; $('#agInvSendBtn').hidden = true; return; }
-  if (agInviteMode === 'agency' && calcLevel(u.wealthXP || 0).lv < 5 && !isAdmin()) { $('#agInvCheckRes').innerHTML = `<div class="cs-peer err">⚠️ ${esc(u.name)} needs Wealth Lv.5 to become Sub-Agency!</div>`; $('#agInvSendBtn').hidden = true; return; }
-  agCheckedUser = u; $('#agInvCheckRes').innerHTML = `<div class="cs-peer">${avatarHTML(u.avatar, u.name, 'sm')}<span>${esc(u.name)} (ID:${u.num}) ✅ Ready to Invite</span></div>`; $('#agInvSendBtn').hidden = false;
+  if (u.uid === me.uid || isAdmin(u)) { agCheckedUser = null; $('#agInvSendBtn').hidden = true; $('#agInvCheckRes').innerHTML = '<div class="cs-peer err">❌ Cannot invite this user</div>'; return; }
+  if (isAncestor(u.uid, me.uid)) { agCheckedUser = null; $('#agInvSendBtn').hidden = true; $('#agInvCheckRes').innerHTML = '<div class="cs-peer err">❌ This user is already above you!</div>'; return; }
+  const admUid = getAdminUser().uid;
+  if (u.agentId && u.agentId !== admUid && u.agentId !== ADMIN_UID && u.agentId !== me.uid) {
+    const ex = findUser(u.agentId);
+    $('#agInvCheckRes').innerHTML = `<div class="cs-peer err">⚠️ ${esc(u.name)} already belongs to Agency (${esc(ex?.agencyName || ex?.name || 'Registered')})!</div>`;
+    $('#agInvSendBtn').hidden = true; return;
+  }
+  const willSub = u.role === 'agent' || hasDownlineRecruits(u.uid) || agInviteMode === 'agency';
+  agCheckedUser = u;
+  $('#agInvCheckRes').innerHTML = `<div class="cs-peer">${avatarHTML(u.avatar, u.name, 'sm')}<span>${esc(u.name)} (ID:${u.num}) ✅ Ready (${willSub ? 'Sub-Agency' : 'Host'})</span></div>`;
+  $('#agInvSendBtn').hidden = false;
 }
 async function sendAgInvite() {
   if (!agCheckedUser) return toast('Check User ID first');
-  const inv = { kind: agInviteMode, agentUid: me.uid, agentNum: me.num, agencyName: me.agencyName || me.name, agencyTag: me.agencyTag || '', time: Date.now() };
+  const willSub = agCheckedUser.role === 'agent' || hasDownlineRecruits(agCheckedUser.uid) || agInviteMode === 'agency';
+  const inv = { kind: willSub ? 'agency' : 'host', agentUid: me.uid, agentNum: me.num, agencyName: me.agencyName || me.name, agencyTag: me.agencyTag || '', time: Date.now() };
   await db.collection('users').doc(agCheckedUser.uid).update({ pendingAgencyInvite: inv });
-  await pushSystemNotif(agCheckedUser.uid, agInviteMode === 'agency' ? '🏢 Sub-Agency Agreement' : '📜 Host Agreement', `${inv.agencyName} (ID:${inv.agentNum}) sent you an Agreement!`);
+  await pushSystemNotif(agCheckedUser.uid, willSub ? '🏢 Sub-Agency Agreement' : '📜 Host Agreement', `${inv.agencyName} (ID:${inv.agentNum}) sent you an Agreement!`);
   $('#agInviteModal').classList.remove('show'); toast(`✓ Agreement sent to ${agCheckedUser.name}!`);
 }
 function openAgTagModal() { const mKey = monthKey(), edits = me.agTagMonth === mKey ? Number(me.agTagEdits || 0) : 0; $('#agTagIn').value = me.agencyTag || ''; $('#agTagRem').textContent = `Remaining modifications this month: ${Math.max(0, 2 - edits)}`; $('#agTagShowChk').checked = me.showAgencyTag !== false; $('#agTagModal').classList.add('show'); }
-function openHostInvitePopup(inv) { if (!inv) return; $('#hostInvTitle').textContent = inv.kind === 'agency' ? '🏢 Sub-Agency Agreement' : '📜 Host Agreement'; $('#hostInviteBody').innerHTML = `<p>Agency <b>${esc(inv.agencyName)}</b> (ID:${esc(inv.agentNum)}) invited you as a <b>${inv.kind === 'agency' ? 'Sub-Agency' : 'Host'}</b>.</p><p style="margin-top:8px;color:#fde68a">Tap <b>Agree &amp; Join</b> to accept or <b>Reject</b> to decline.</p>`; $('#hostInviteModal').classList.add('show'); }
-function renderAgencyPolicy() { $('#agencyPolicyBody').innerHTML = `<div class="pol-sec"><div class="pol-h">Agency Commission (12-Tier Pyramid)</div><table style="width:100%;border-collapse:collapse;font-size:13px"><tr><th style="text-align:left;padding:6px">Lv</th><th style="text-align:left;padding:6px">30d Target</th><th style="text-align:left;padding:6px">Rate</th></tr>${AGENCY_TIERS.slice().reverse().map(a => `<tr style="border-top:1px solid rgba(255,210,85,.2)"><td style="padding:6px"><b>${a.lv}</b></td><td style="padding:6px">${a.req ? fmt(a.req) + '+' : '0–2M'}</td><td style="padding:6px;color:${a.rate <= 4 ? '#38bdf8' : '#f87171'}"><b>${a.rate}%</b></td></tr>`).join('')}</table><p style="font-size:12.5px;margin-top:10px;line-height:1.5">• 4% = Blue Tag, 8%–20% = Red Tag.<br>• Sub-agency Commission = (Main Rate − Sub Rate) × Sub Income.<br>• Rolling 30-day volume includes gifts &amp; coin exchanges up to 12 tiers deep.</p></div>`; }
+function openHostInvitePopup(inv) { if (!inv) return; $('#hostInvTitle').textContent = inv.kind === 'agency' ? '🏢 Sub-Agency Agreement' : '📜 Host Agreement'; $('#hostInviteBody').innerHTML = `<p><b>${esc(inv.agencyName)}</b> (ID:${esc(inv.agentNum)}) invited you to join under them as a <b>${inv.kind === 'agency' ? 'Sub-Agency' : 'Host'}</b>.</p><p style="margin-top:8px;color:#fde68a">Tap <b>Agree &amp; Join</b> to join directly under them, or <b>Reject</b> to decline.</p>`; $('#hostInviteModal').classList.add('show'); }
+function renderAgencyPolicy() { $('#agencyPolicyBody').innerHTML = `<div class="pol-sec"><div class="pol-h">Agency Commission (12-Tier Pyramid)</div><table style="width:100%;border-collapse:collapse;font-size:13px"><tr><th style="text-align:left;padding:6px">Lv</th><th style="text-align:left;padding:6px">30d Target</th><th style="text-align:left;padding:6px">Rate</th></tr>${AGENCY_TIERS.slice().reverse().map(a => `<tr style="border-top:1px solid rgba(255,210,85,.2)"><td style="padding:6px"><b>${a.lv}</b></td><td style="padding:6px">${a.req ? fmt(a.req) + '+' : '0–2M'}</td><td style="padding:6px;color:${a.rate <= 4 ? '#38bdf8' : '#f87171'}"><b>${a.rate}%</b></td></tr>`).join('')}</table><p style="font-size:12.5px;margin-top:10px;line-height:1.5">• Anyone can invite Hosts from Day 1 via Referral Link or Agreement!<br>• Host gets 70%, Agency gets 4%–20%, remainder goes to Platform Admin.<br>• Rolling 30-day volume includes gifts &amp; coin exchanges up to 12 tiers deep.</p></div>`; }
 
-/* ---------- Diamonds, Instant Withdrawals & 4-Tab Admin Console ---------- */
+/* ---------- Diamonds, Instant Withdrawals (10-Min Notice) & Admin Console ---------- */
 const curObj = () => CURRENCIES.find(c => c.code === selCurCode) || CURRENCIES.find(c => c.code === 'ETB') || CURRENCIES[0];
 const methodObj = () => curObj().methods.find(m => m.id === selMethodId) || null;
 function renderPoints() {
@@ -1004,9 +1115,9 @@ function renderPoints() {
   $('#ptCashBox').hidden = ptTab !== 'cash'; $('#ptExchBox').hidden = ptTab !== 'exchange'; $('#ptTrxBox').hidden = ptTab !== 'transfer';
   if (ptTab === 'cash') {
     const giftE = Number(me.giftDiamondsEarned || 0), hasAg = !!(me.agentId || me.role === 'agent' || isAdmin()), unl = isAdmin() || (giftE >= 55000 && hasAg);
-    if (!unl) { $('#ptCashBox').innerHTML = `<div class="wd-req-card"><b>Withdrawal Requirements</b><div class="wd-req-row"><span>${hasAg ? '✅' : '🔒'} Join Agent</span><b>${hasAg ? 'Joined ✓' : 'Platform Admin'}</b></div><div class="wd-req-row"><span>${giftE >= 55000 ? '✅' : '🔒'} Gift Diamonds</span><b style="color:#fbbf24">${fmt(giftE)} / 55,000 💎</b></div><small class="center">Earn 55,000 Diamonds from gifts to unlock Withdraw</small></div>`; return; }
+    if (!unl) { $('#ptCashBox').innerHTML = `<div class="wd-req-card"><b>Withdrawal Requirements</b><div class="wd-req-row"><span>${hasAg ? '✅' : '🔒'} Join Agent</span><b>${hasAg ? 'Joined ✓' : 'Platform Admin'}</b></div><div class="wd-req-row"><span>${giftE >= 55000 ? '✅' : '🔒'} Gift Diamonds</span><b style="color:#7dd3fc">${fmt(giftE)} / 55,000 ${DMND_HTML}</b></div><small class="center">Earn 55,000 Diamonds from gifts to unlock Withdraw</small></div>`; return; }
     const c = curObj(), m = methodObj();
-    $('#ptCashBox').innerHTML = `<button class="pt-row" id="ptCurrencyRow"><span>${t('cur_type')}</span><span class="pt-val">${c.logoKey ? `<span class="pm-logo sm">${logoHTML(c.logoKey)}</span>` : c.flag} ${esc(c.name)} ›</span></button><button class="pt-row" id="ptMethodRow"><span>${t('pay_method')}</span><span class="pt-val">${m ? esc(m.name) + ' ›' : 'Select ›'}</span></button><div class="pt-qcard"><div class="pt-qt">Withdraw Diamonds (Min 100,000 💎)</div><div class="pt-qin"><span class="hbadge sm">💎</span><input id="ptQty" type="number" inputmode="numeric" placeholder="Multiple of 100000"><button id="ptAllBtn">All</button></div><div class="pt-err" id="ptErr"></div><div class="pt-rate"><b id="ptRateLeft"></b><small id="ptRateRight"></small></div><div class="pt-fee" id="ptFeeInfo" hidden></div></div>${m ? `<div class="pt-acard" id="ptAccFields"><b>Account info</b>${m.fields.includes('fullName') ? '<input data-af="fullName" placeholder="Full Name">' : ''}${m.fields.includes('phone') ? '<input data-af="phone" inputmode="tel" placeholder="Phone Number">' : ''}${m.fields.includes('account') || m.fields.includes('binance') || m.fields.includes('wallet') ? '<input data-af="account" placeholder="Account / Binance / Wallet ID">' : ''}</div>` : ''}<button class="btn pt-wbtn" id="ptWithdrawBtn">${t('withdraw')}</button>`;
+    $('#ptCashBox').innerHTML = `<button class="pt-row" id="ptCurrencyRow"><span>${t('cur_type')}</span><span class="pt-val">${c.logoKey ? `<span class="pm-logo sm">${logoHTML(c.logoKey)}</span>` : c.flag} ${esc(c.name)} ›</span></button><button class="pt-row" id="ptMethodRow"><span>${t('pay_method')}</span><span class="pt-val">${m ? esc(m.name) + ' ›' : 'Select ›'}</span></button><div class="pt-qcard"><div class="pt-qt">Withdraw Diamonds (Min 100,000 ${DMND_HTML})</div><div class="pt-qin"><span class="hbadge sm dmnd-badge"><img src="${DIAMOND_ICON_URL}" alt="💎"></span><input id="ptQty" type="number" inputmode="numeric" placeholder="Multiple of 100000"><button id="ptAllBtn">All</button></div><div class="pt-err" id="ptErr"></div><div class="pt-rate"><b id="ptRateLeft"></b><small id="ptRateRight"></small></div><div class="pt-fee" id="ptFeeInfo" hidden></div></div>${m ? `<div class="pt-acard" id="ptAccFields"><b>Account info</b>${m.fields.includes('fullName') ? '<input data-af="fullName" placeholder="Full Name">' : ''}${m.fields.includes('phone') ? '<input data-af="phone" inputmode="tel" placeholder="Phone Number">' : ''}${m.fields.includes('account') || m.fields.includes('binance') || m.fields.includes('wallet') ? '<input data-af="account" placeholder="Account / Binance / Wallet ID">' : ''}</div>` : ''}<button class="btn pt-wbtn" id="ptWithdrawBtn">${t('withdraw')}</button>`;
     $('#ptCurrencyRow').onclick = openCurrencySheet; $('#ptMethodRow').onclick = openPayMethodSheet; $('#ptQty').addEventListener('input', updateWithdrawCalc); $('#ptAllBtn').onclick = () => { const mx = Math.floor(points() / 100000) * 100000; $('#ptQty').value = mx > 0 ? String(mx) : ''; updateWithdrawCalc(); }; $('#ptWithdrawBtn').onclick = submitWithdraw; updateWithdrawCalc();
   }
 }
@@ -1017,15 +1128,16 @@ async function submitWithdraw() {
   const c = curObj(), m = methodObj(); if (!m) { toast('Select Method'); return openPayMethodSheet(); }
   const qty = Number($('#ptQty')?.value || 0); if (!qty || qty < 100000 || qty % 100000 !== 0 || qty > points()) return toast('Invalid Diamond amount');
   const vals = {}; let miss = false; $$('#ptAccFields input').forEach(i => { const v = i.value.trim(); if (!v) miss = true; vals[i.dataset.af] = v; }); if (miss) return toast('Fill all fields');
-  const usd = qty / 10000, gross = usd * c.rate, fee = gross * (m.feePct / 100) + (m.feeFixed || 0) * c.rate, netLocal = Math.max(0, gross - fee), netUsd = netLocal / c.rate, wId = 'W' + Date.now().toString(36).toUpperCase();
+  const admUid = getAdminUser().uid, usd = qty / 10000, gross = usd * c.rate, fee = gross * (m.feePct / 100) + (m.feeFixed || 0) * c.rate, netLocal = Math.max(0, gross - fee), netUsd = netLocal / c.rate, wId = 'W' + Date.now().toString(36).toUpperCase();
   const w = { id: wId, uid: me.uid, num: me.num, userName: me.name, currency: c.unit, method: m.name, points: qty, usd, grossLocal: gross, feeLocal: fee, netLocal, netUsd, fullName: vals.fullName || me.name, phone: vals.phone || '—', account: vals.account || vals.phone || '—', status: 'processing', createdAt: Date.now() };
   await db.collection('users').doc(me.uid).update({ points: firebase.firestore.FieldValue.increment(-qty), frozenPoints: firebase.firestore.FieldValue.increment(qty), pointLog: [{ id: wId, type: 'cash', title: `Withdraw (${m.name})`, amt: -qty, time: Date.now() }, ...(me.pointLog || [])].slice(0, 80) });
-  if (!isAdmin()) await db.collection('users').doc(ADMIN_UID).update({ points: firebase.firestore.FieldValue.increment(qty) }).catch(() => {});
+  if (!isAdmin()) db.collection('users').doc(admUid).update({ points: firebase.firestore.FieldValue.increment(qty) }).catch(() => {});
   await db.collection('withdrawals').doc(wId).set(w);
-  await pushSystemNotif(ADMIN_UID, '🧾 New Withdrawal Receipt', `${w.fullName} (ID:${me.num}) · 💎 ${fmt(qty)} · ${w.netLocal.toFixed(2)} ${c.unit} (${m.name}: ${w.account})`);
-  $('#wsBody').innerHTML = `<div class="center" style="font-size:42px">⏳</div><h2>Receipt Sent!</h2><p class="hint">Sent instantly to Admin Withdraw Message! Your payment will be reviewed within 20–30 minutes.</p><button class="btn teal-btn" data-close="withdrawStatusModal">OK</button>`; $('#withdrawStatusModal').classList.add('show');
+  pushSystemNotif(admUid, '🧾 New Withdrawal Receipt', `${w.fullName} (ID:${me.num}) · 💎 ${fmt(qty)} · ${w.netLocal.toFixed(2)} ${c.unit} (${m.name}: ${w.account})`);
+  $('#wsBody').innerHTML = `<div class="center" style="font-size:44px">⏳</div><h2>ጥያቄዎ በፍጥነት ተልኳል!</h2><p class="hint" style="color:#fde68a;font-weight:700">መረጃዎ ለAdmin ደርሷል — እባክዎ <b>10 ደቂቃ ይጠብቁ</b>፤ ብርዎ በ10 ደቂቃ ውስጥ ወደ አካውንትዎ ይገባል!<br><small style="margin-top:6px">(Please wait 10 minutes — your money is being sent!)</small></p><button class="btn teal-btn" data-close="withdrawStatusModal">እሺ / OK</button>`;
+  $('#withdrawStatusModal').classList.add('show');
 }
-function renderPointsDetail() { $$('#pdTabs button').forEach(b => b.classList.toggle('on', b.dataset.pd === pdTab)); const all = [...withdrawals.filter(w => w.uid === me.uid).map(w => ({ type: 'cash', title: `Cash out · ${w.method}`, sub: `${w.fullName} (${w.account})`, amt: -w.points, time: w.createdAt })), ...(me.pointLog || []).filter(l => l.type !== 'cash').map(l => ({ type: l.type, title: l.title, sub: 'Diamond Record', amt: l.amt, time: l.time }))].sort((a, b) => b.time - a.time).filter(x => pdTab === 'all' || x.type === pdTab); $('#pdDate').textContent = `📅 ${dayKey()}`; $('#pdList').innerHTML = all.length ? all.map(x => `<div class="pd-item"><div><b>${esc(x.title)}</b><small>${esc(x.sub)} · ${stamp(x.time)}</small></div><div class="pd-amt">${x.amt >= 0 ? '+' : ''}${fmt(x.amt)} 💎</div></div>`).join('') : '<p class="hint">no data</p>'; }
+function renderPointsDetail() { $$('#pdTabs button').forEach(b => b.classList.toggle('on', b.dataset.pd === pdTab)); const all = [...withdrawals.filter(w => w.uid === me.uid).map(w => ({ type: 'cash', title: `Cash out · ${w.method}`, sub: `${w.fullName} (${w.account})`, amt: -w.points, time: w.createdAt })), ...(me.pointLog || []).filter(l => l.type !== 'cash').map(l => ({ type: l.type, title: l.title, sub: 'Diamond Record', amt: l.amt, time: l.time }))].sort((a, b) => b.time - a.time).filter(x => pdTab === 'all' || x.type === pdTab); $('#pdDate').textContent = `📅 ${dayKey()}`; $('#pdList').innerHTML = all.length ? all.map(x => `<div class="pd-item"><div><b>${esc(x.title)}</b><small>${esc(x.sub)} · ${stamp(x.time)}</small></div><div class="pd-amt">${x.amt >= 0 ? '+' : ''}${fmt(x.amt)} ${DMND_HTML}</div></div>`).join('') : '<p class="hint">no data</p>'; }
 
 function renderAdmin() {
   if (!isAdmin()) return;
@@ -1050,9 +1162,9 @@ function renderAdmin() {
   }
   if (admTab === 'agencies') { $('#admList').innerHTML = agencyRequests.length ? agencyRequests.map(a => `<div class="adm-card"><div class="adm-top"><b>💼 ${esc(a.agencyName)} (ID:${a.num})</b><span class="st-pill ${a.status === 'approved' ? 'st-ok' : 'st-proc'}">${a.status}</span></div><small>${esc(a.userName)} · ${esc(a.contact)}</small>${a.status === 'pending' ? `<button class="btn teal-btn" data-approve-ag="${a.id}">✅ Approve Agency</button>` : ''}</div>`).join('') : '<p class="hint">No requests</p>'; return; }
   const list = withdrawals.filter(w => w.status === admTab);
-  $('#admList').innerHTML = list.length ? list.map(w => `<div class="adm-card"><div class="adm-top"><b>🧾 ${esc(w.userName)} (ID:${w.num})</b><span class="st-pill ${w.status === 'success' ? 'st-ok' : 'st-proc'}">${w.status}</span></div><div class="adm-grid"><div><span>Name</span><b>${esc(w.fullName)}</b></div><div><span>Method</span><b>${esc(w.method)} (${esc(w.currency)})</b></div><div><span>Account</span><b>${esc(w.account)}</b></div><div><span>Phone</span><b>${esc(w.phone)}</b></div><div><span>Diamonds</span><b>💎 ${fmt(w.points)}</b></div><div><span>Receipt</span><b>${w.id}</b></div></div><div class="adm-money">Net: ${w.netLocal.toFixed(2)} ${esc(w.currency)} ($${w.netUsd.toFixed(2)})</div>${w.status === 'processing' ? `<button class="btn teal-btn" data-adm-approve="${w.id}">✅ Success (Paid)</button>` : ''}</div>`).join('') : '<p class="hint">No items</p>';
+  $('#admList').innerHTML = list.length ? list.map(w => `<div class="adm-card"><div class="adm-top"><b>🧾 ${esc(w.userName)} (ID:${w.num})</b><span class="st-pill ${w.status === 'success' ? 'st-ok' : 'st-proc'}">${w.status}</span></div><div class="adm-grid"><div><span>Name</span><b>${esc(w.fullName)}</b></div><div><span>Method</span><b>${esc(w.method)} (${esc(w.currency)})</b></div><div><span>Account</span><b>${esc(w.account)} <button class="copy" data-copy-num="${esc(w.account)}">📋</button></b></div><div><span>Phone</span><b>${esc(w.phone)} <button class="copy" data-copy-num="${esc(w.phone)}">📋</button></b></div><div><span>Diamonds</span><b>${DMND_HTML} ${fmt(w.points)}</b></div><div><span>Receipt</span><b>${w.id}</b></div></div><div class="adm-money">Net: ${w.netLocal.toFixed(2)} ${esc(w.currency)} ($${w.netUsd.toFixed(2)})</div>${w.status === 'processing' ? `<button class="btn teal-btn" data-adm-approve="${w.id}">✅ Success (Paid)</button>` : ''}</div>`).join('') : '<p class="hint">No items</p>';
 }
-async function adminApprove(wid) { if (!isAdmin()) return; const w = withdrawals.find(x => x.id === wid); if (!w || w.status === 'success') return; await db.collection('withdrawals').doc(wid).update({ status: 'success', paidAt: Date.now() }); await db.collection('users').doc(w.uid).update({ frozenPoints: firebase.firestore.FieldValue.increment(-w.points) }).catch(() => {}); await pushSystemNotif(w.uid, 'Withdrawal Success ✓', `Your ${fmt(w.points)} 💎 withdrawal is Success!`); toast('✅ Marked Success!'); }
+async function adminApprove(wid) { if (!isAdmin()) return; const w = withdrawals.find(x => x.id === wid); if (!w || w.status === 'success') return; await db.collection('withdrawals').doc(wid).update({ status: 'success', paidAt: Date.now() }); await db.collection('users').doc(w.uid).update({ frozenPoints: firebase.firestore.FieldValue.increment(-w.points) }).catch(() => {}); await pushSystemNotif(w.uid, 'Withdrawal Success ✓', `Your ${fmt(w.points)} 💎 withdrawal has been paid!`); toast('✅ Marked Success!'); }
 async function adminSaveUserEdit() {
   if (!isAdmin() || !admEditingUser) return;
   const cCode = $('#admEditCountry').value, sTier = $('#admEditSellerTier').value, role = $('#admEditRole').value, vip = $('#admEditVip').value, ph = ($('#admEditPhone').value || '').trim();
@@ -1078,17 +1190,17 @@ function renderTask() {
     const hrReward = g6 >= 50000 ? curTier.rate : 1000;
     const micCard = is7d ? (() => {
       const s1 = td.claim30 ? 'done' : mins >= 30 ? 'claim' : 'go', s2 = td.claim60 ? 'done' : mins >= 60 ? 'claim' : 'go';
-      return `<div class="tk-mhead"><div class="tk-mico">🎙️</div><div class="tk-minfo"><b>Step 1: Sit 30 Mins (Week 1)</b><div class="tk-chk ${mins >= 30 ? '' : 'dim'}"><i>✔</i> ${Math.min(mins, 30)}/30 mins · 💎 2,000</div></div><button class="tk-go ${s1}" ${s1 === 'claim' ? 'id="tkClaim30"' : s1 === 'go' ? 'data-go-party="1"' : ''}>${s1 === 'claim' ? 'Claim' : s1 === 'done' ? 'Done' : 'Go'}</button></div><div class="tk-mhead" style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,210,85,.2)"><div class="tk-mico">👑</div><div class="tk-minfo"><b>Step 2: Sit 60 Mins (Week 1)</b><div class="tk-chk ${mins >= 60 ? '' : 'dim'}"><i>✔</i> ${Math.min(mins, 60)}/60 mins · 💎 4,000</div></div><button class="tk-go ${s2}" ${s2 === 'claim' ? 'id="tkClaim60"' : s2 === 'go' ? 'data-go-party="1"' : ''}>${s2 === 'claim' ? 'Claim' : s2 === 'done' ? 'Done' : 'Go'}</button></div>`;
+      return `<div class="tk-mhead"><div class="tk-mico">🎙️</div><div class="tk-minfo"><b>Step 1: Sit 30 Mins (Week 1)</b><div class="tk-chk ${mins >= 30 ? '' : 'dim'}"><i>✔</i> ${Math.min(mins, 30)}/30 mins · ${DMND_HTML} 2,000</div></div><button class="tk-go ${s1}" ${s1 === 'claim' ? 'id="tkClaim30"' : s1 === 'go' ? 'data-go-party="1"' : ''}>${s1 === 'claim' ? 'Claim' : s1 === 'done' ? 'Done' : 'Go'}</button></div><div class="tk-mhead" style="margin-top:12px;padding-top:12px;border-top:1px solid rgba(255,210,85,.2)"><div class="tk-mico">👑</div><div class="tk-minfo"><b>Step 2: Sit 60 Mins (Week 1)</b><div class="tk-chk ${mins >= 60 ? '' : 'dim'}"><i>✔</i> ${Math.min(mins, 60)}/60 mins · ${DMND_HTML} 4,000</div></div><button class="tk-go ${s2}" ${s2 === 'claim' ? 'id="tkClaim60"' : s2 === 'go' ? 'data-go-party="1"' : ''}>${s2 === 'claim' ? 'Claim' : s2 === 'done' ? 'Done' : 'Go'}</button></div>`;
     })() : (() => {
       const s60 = td.claim60 ? 'done' : mins >= 60 ? 'claim' : 'go';
-      return `<div class="tk-mhead"><div class="tk-mico">🎙️</div><div class="tk-minfo"><b>On mic for 1 hour (${Math.min(mins, 60)}/60 mins)</b><div class="tk-chk ${mins >= 60 ? '' : 'dim'}"><i>✔</i> 💎 ${fmt(hrReward)} Reward</div></div><button class="tk-go ${s60}" ${s60 === 'claim' ? 'id="tkClaim60"' : s60 === 'go' ? 'data-go-party="1"' : ''}>${s60 === 'claim' ? 'Claim' : s60 === 'done' ? 'Done' : 'Go'}</button></div>`;
+      return `<div class="tk-mhead"><div class="tk-mico">🎙️</div><div class="tk-minfo"><b>On mic for 1 hour (${Math.min(mins, 60)}/60 mins)</b><div class="tk-chk ${mins >= 60 ? '' : 'dim'}"><i>✔</i> ${DMND_HTML} ${fmt(hrReward)} Reward</div></div><button class="tk-go ${s60}" ${s60 === 'claim' ? 'id="tkClaim60"' : s60 === 'go' ? 'data-go-party="1"' : ''}>${s60 === 'claim' ? 'Claim' : s60 === 'done' ? 'Done' : 'Go'}</button></div>`;
     })();
     const crownReady = !td.claimCrown && cMins >= 60 && cPts >= 150, crownSt = td.claimCrown ? 'done' : crownReady ? 'claim' : 'go';
     const nextReq = nextTier ? Math.max(0, nextTier.req - g6) : 0;
-    $('#tkBody').innerHTML = `<div class="tk-card" style="margin-bottom:10px"><div class="row"><span class="grow"><b>🤖 Face Verification:</b> ${me.faceVerified ? '<span class="st-pill st-ok">Verified ✓</span>' : '<span class="st-pill st-proc">Required for Tasks</span>'}</span>${!me.faceVerified ? '<button class="mini on" id="openFaceAuthBtn">Verify Now</button>' : ''}</div></div><div class="tk-card">${micCard}<div class="tk-split"><div><small>Already Claimed</small><b>💎 ${fmt(td.todayEarnedPts)}</b></div><div><small>Upgrade Reward (6d)</small><b style="color:#fde047">💎 ${fmt(nextTier ? nextTier.rate : hrReward)}/h</b></div></div><div class="row" style="justify-content:space-between;margin-top:10px"><small>Gift Income (Last 6 days): <b style="color:#4ade80">💎 ${fmt(g6)}</b></small><small>Hourly: <b>💎 ${fmt(is7d ? 6000 : hrReward)}/h</b></small></div><div class="tk-tiers">${[1000, 1200, 3000, 5000, 13500, 18000, 27000, 43000].map(v => `<span class="tk-tchip ${hrReward >= v ? 'on' : ''}">💎 ${k1(v)}/h</span>`).join('')}</div><div class="tk-upgf" style="margin-top:10px"><small>${nextTier ? `Still need 💎 ${fmt(nextReq)} for ${fmt(nextTier.rate)}/h` : 'Max Tier!'}</small><button class="tk-rules" data-open="policy">Rules ›</button></div></div><div class="tk-card" style="margin-top:10px"><div class="tk-sec-h">Daily Tasks</div><div class="tk-drow"><div class="tk-dico">👑</div><div class="tk-dmid"><b>Join Party &amp; Crowned for 1 hour</b><small>${Math.min(cPts, 150)}/150 💎 (300 🪙 gift) · ${Math.min(cMins, 60)}/60 mins · 💎 500</small></div><button class="tk-go ${crownSt}" ${crownReady ? 'id="tkClaimCrown"' : td.claimCrown ? '' : 'data-go-party="1"'}>${td.claimCrown ? 'Done' : crownReady ? 'Claim' : 'Go'}</button></div>${DAILY_HOST_TASKS.map(tk => { const val = Number((td.dailyCounts || {})[tk.id] || 0), done = !!(td.dailyClaimed || {})[tk.id], ready = !done && val >= tk.target; return `<div class="tk-drow"><div class="tk-dico">${tk.ico}</div><div class="tk-dmid"><b>${esc(tk.title)}</b><small>(${Math.min(val, tk.target)}/${tk.target}) · 💎 ${fmt(tk.reward)}</small></div><button class="tk-go ${done ? 'done' : ready ? 'claim' : ''}" ${ready ? `data-claim-daily="${tk.id}"` : done ? '' : 'data-go-party="1"'}>${done ? 'Done' : ready ? 'Claim' : 'Go'}</button></div>`; }).join('')}</div>`;
+    $('#tkBody').innerHTML = `<div class="tk-card" style="margin-bottom:10px"><div class="row"><span class="grow"><b>🤖 Face Verification:</b> ${me.faceVerified ? '<span class="st-pill st-ok">Verified ✓</span>' : '<span class="st-pill st-proc">Required for Tasks</span>'}</span>${!me.faceVerified ? '<button class="mini on" id="openFaceAuthBtn">Verify Now</button>' : ''}</div></div><div class="tk-card">${micCard}<div class="tk-split"><div><small>Already Claimed</small><b>${DMND_HTML} ${fmt(td.todayEarnedPts)}</b></div><div><small>Upgrade Reward (6d)</small><b style="color:#fde047">${DMND_HTML} ${fmt(nextTier ? nextTier.rate : hrReward)}/h</b></div></div><div class="row" style="justify-content:space-between;margin-top:10px"><small>Gift Income (Last 6 days): <b style="color:#4ade80">${DMND_HTML} ${fmt(g6)}</b></small><small>Hourly: <b>${DMND_HTML} ${fmt(is7d ? 6000 : hrReward)}/h</b></small></div><div class="tk-tiers">${[1000, 1200, 3000, 5000, 13500, 18000, 27000, 43000].map(v => `<span class="tk-tchip ${hrReward >= v ? 'on' : ''}">💎 ${k1(v)}/h</span>`).join('')}</div><div class="tk-upgf" style="margin-top:10px"><small>${nextTier ? `Still need ${DMND_HTML} ${fmt(nextReq)} for ${fmt(nextTier.rate)}/h` : 'Max Tier!'}</small><button class="tk-rules" data-open="policy">Rules ›</button></div></div><div class="tk-card" style="margin-top:10px"><div class="tk-sec-h">Daily Tasks</div><div class="tk-drow"><div class="tk-dico">👑</div><div class="tk-dmid"><b>Join Party &amp; Crowned for 1 hour</b><small>${Math.min(cPts, 150)}/150 💎 (300 🪙 gift) · ${Math.min(cMins, 60)}/60 mins · ${DMND_HTML} 500</small></div><button class="tk-go ${crownSt}" ${crownReady ? 'id="tkClaimCrown"' : td.claimCrown ? '' : 'data-go-party="1"'}>${td.claimCrown ? 'Done' : crownReady ? 'Claim' : 'Go'}</button></div>${DAILY_HOST_TASKS.map(tk => { const val = Number((td.dailyCounts || {})[tk.id] || 0), done = !!(td.dailyClaimed || {})[tk.id], ready = !done && val >= tk.target; return `<div class="tk-drow"><div class="tk-dico">${tk.ico}</div><div class="tk-dmid"><b>${esc(tk.title)}</b><small>(${Math.min(val, tk.target)}/${tk.target}) · ${DMND_HTML} ${fmt(tk.reward)}</small></div><button class="tk-go ${done ? 'done' : ready ? 'claim' : ''}" ${ready ? `data-claim-daily="${tk.id}"` : done ? '' : 'data-go-party="1"'}>${done ? 'Done' : ready ? 'Claim' : 'Go'}</button></div>`; }).join('')}</div>`;
   } else if (tkTab === 'tasks') {
     const ut = [{ id: 'checkin', ico: '📅', title: 'Daily Check-in', desc: 'Free daily Diamonds', pts: 100, ready: true }, { id: 'mic15', ico: '🎤', title: 'Sit 15 mins', desc: `${Math.floor((td.micSec || 0) / 60)}/15 mins`, pts: 200, ready: (td.micSec || 0) >= 900 }];
-    $('#tkBody').innerHTML = `<div class="tk-card"><div class="tk-sec-h">User Tasks</div>${ut.map(u => { const done = !!(td.userTaskClaimed || {})[u.id]; return `<div class="tk-drow"><div class="tk-dico">${u.ico}</div><div class="tk-dmid"><b>${u.title}</b><small>${u.desc} · 💎 ${u.pts}</small></div><button class="tk-go ${done ? 'done' : u.ready ? 'claim' : ''}" ${!done && u.ready ? `data-claim-utask="${u.id}"` : done ? '' : 'data-go-party="1"'}>${done ? 'Done' : u.ready ? 'Claim' : 'Go'}</button></div>`; }).join('')}</div>`;
+    $('#tkBody').innerHTML = `<div class="tk-card"><div class="tk-sec-h">User Tasks</div>${ut.map(u => { const done = !!(td.userTaskClaimed || {})[u.id]; return `<div class="tk-drow"><div class="tk-dico">${u.ico}</div><div class="tk-dmid"><b>${u.title}</b><small>${u.desc} · ${DMND_HTML} ${u.pts}</small></div><button class="tk-go ${done ? 'done' : u.ready ? 'claim' : ''}" ${!done && u.ready ? `data-claim-utask="${u.id}"` : done ? '' : 'data-go-party="1"'}>${done ? 'Done' : u.ready ? 'Claim' : 'Go'}</button></div>`; }).join('')}</div>`;
   } else {
     $('#tkBody').innerHTML = `<div class="tk-card"><div class="tk-drow"><div class="tk-dico">💌</div><div class="tk-dmid"><b>Invite Friends</b><small>1 Friend = 1,000 Coins · 10 Friends = 10,000 Coins</small></div><button class="tk-go" data-open="invite">Invite</button></div></div>`;
   }
@@ -1097,8 +1209,7 @@ function updateTaskClock() { const el = $('#tkClock'); if (!el) return; const n 
 function renderPolicy() { $('#policyBody').innerHTML = `<div class="pol-sec"><div class="pol-h">7-Day Welcome + 6-Day Gift Boost Rule</div><p style="font-size:13px;line-height:1.6">• Days 1–7: 30m = <b>2,000 💎</b> + 60m = <b>4,000 💎</b> (Total <b>6,000 💎/day</b>).<br>• Day 8+: Single 60-min task = <b>1,000 💎/day</b> (or upgraded up to 180,000/h by gifts!).<br>• Gift upgrade boosts stay active for <b>6 days</b>; after 6 days without gifts, rate resets to 1,000 💎.<br>• Crown Seat Task: Sit on a Crown Seat for 60 mins + receive 150 💎 (300 Coins) = <b>500 💎</b>.</p></div>`; }
 const updMe = d => db.collection('users').doc(me.uid).update(d);
 const updRoom = (id, d) => db.collection('rooms').doc(id).update(d);
-
-/* ---------- Search, Settings, Invitation (No Photo), Legal, CP & Share ---------- */
+/* ---------- Search, Settings, Invitation, Legal, CP & Share ---------- */
 function renderSearch() {
   const q = searchQ.replace(/\D/g, ''), hits = q ? usersCache.filter(u => String(u.num).includes(q)) : [];
   $('#sRes').innerHTML = !q ? '<p class="hint">Enter User ID (10000+)</p>'
@@ -1108,15 +1219,16 @@ function renderSettings() {
   const canSell = isSeller(), adm = isAdmin(), pend = withdrawals.filter(w => w.status === 'processing').length;
   $('#admSetCoinSeller').hidden = !canSell; $('#admSetWithdraw').hidden = !adm;
   const b = $('#admBadge'); b.textContent = String(pend); b.hidden = !adm || pend === 0;
-  const av = $('#aboutVerLbl'); if (av) av.textContent = 'v' + APP_VERSION;
-  const au = $('#aboutUsVer'); if (au) au.textContent = 'v' + APP_VERSION;
+  if ($('#aboutVerLbl')) $('#aboutVerLbl').textContent = 'v' + APP_VERSION;
+  if ($('#aboutUsVer')) $('#aboutUsVer').textContent = 'v' + APP_VERSION;
+  if ($('#installAppRow')) $('#installAppRow').hidden = !deferredInstallPrompt;
   applyLanguage();
 }
 function renderAccountMgr() { $('#accMgrBody').innerHTML = `<div class="card slist"><button class="strow" id="accResetPwBtn"><span class="si">🔑</span><span class="st">Account Password</span><span class="sv">Reset ›</span></button><button class="strow" id="accSetPinBtn"><span class="si">🛡️</span><span class="st">6-Digit Security Password</span><span class="sv">${me.secPin ? 'Change ›' : 'Set ›'}</span></button><div class="strow"><span class="si">✉️</span><span class="st">Mail</span><span class="sv">${esc(me.email || '—')}</span></div></div>`; }
 function renderMsgSettings() { $('#msgSetBody').innerHTML = `<div class="card slist">${[['banner', 'Top Message Banner'], ['sound', 'Sounds (Gift / Game / Msg)'], ['vibe', 'Vibration']].map(([k, l]) => `<div class="strow"><span class="st">${l}</span><label class="tgl"><input type="checkbox" class="msg-pref" data-mpref="${k}" ${msgPrefs[k] ? 'checked' : ''}><i></i></label></div>`).join('')}</div>`; }
 function renderPrivSettings() { $('#privSetBody').innerHTML = `<div class="card slist"><div class="strow"><div><b>Mystery man on rank</b><small>Hide name on ranking</small></div><label class="tgl"><input type="checkbox" id="privMystery" ${me.mystery ? 'checked' : ''}><i></i></label></div></div>`; }
 function renderBlocked() { const ls = (me.blocked || []).map(uid => findUser(uid) || { uid, name: 'User', num: '—', avatar: '' }); $('#blockedBody').innerHTML = ls.length ? ls.map(u => `<div class="card row">${avatarHTML(u.avatar, u.name, 'sm')}<div class="grow"><b>${esc(u.name)}</b><small>ID:${u.num}</small></div><button class="mini on" data-unblock="${esc(u.uid)}">Unblock</button></div>`).join('') : '<p class="hint">No blocked users</p>'; }
-function renderAbout() { $('#aboutBody').innerHTML = `<div class="card center"><img src="https://res.cloudinary.com/ticeqh1h/image/upload/v1796282798/bbsb76pjptisti1hxyir.jpg" style="width:74px;height:74px;border-radius:18px;object-fit:cover;margin:0 auto"><h3 style="margin-top:8px">Lusi Voice v${APP_VERSION}</h3></div><div class="card slist">${[['privacy', 'Privacy Policy'], ['terms', 'User Service Terms'], ['host', 'Host Agreement'], ['child', 'Child Safety Policy'], ['recharge', 'User Recharge Agreement']].map(([k, n]) => `<button class="strow" data-legal="${k}"><span class="st">${n}</span><i>›</i></button>`).join('')}</div>`; }
+function renderAbout() { $('#aboutBody').innerHTML = `<div class="card center"><img src="${optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282798/bbsb76pjptisti1hxyir.jpg', 160)}" style="width:74px;height:74px;border-radius:18px;object-fit:cover;margin:0 auto"><h3 style="margin-top:8px">Lusi Voice v${APP_VERSION}</h3></div><div class="card slist">${[['privacy', 'Privacy Policy'], ['terms', 'User Service Terms'], ['host', 'Host Agreement'], ['child', 'Child Safety Policy'], ['recharge', 'User Recharge Agreement']].map(([k, n]) => `<button class="strow" data-legal="${k}"><span class="st">${n}</span><i>›</i></button>`).join('')}</div>`; }
 function openLegalDoc(k) {
   const docs = {
     privacy: ['Privacy Policy', 'Lusi Voice collects profile info (name, email, ID, photo, age) for voice rooms, chat, and rewards. Support: ' + ADMIN_EMAIL],
@@ -1130,6 +1242,7 @@ function openLegalDoc(k) {
 function renderDeleteAcc() { $('#deleteAccBody').innerHTML = `<div class="card center"><div style="font-size:44px">⚠️</div><h3>Delete Account (${esc(me.name)} ID:${me.num})</h3><p class="hint">Permanent deletion erases all Coins, Diamonds &amp; Badges.</p><button class="btn logout-btn" id="delAccGo">Confirm Delete Account</button></div>`; }
 
 function renderInviteScreen() {
+  const refUrl = `${location.href.split('?')[0].split('#')[0]}?ref=${me.num}`;
   $('#inviteScreenBody').innerHTML = `
     <div class="card">
       <h3 style="text-align:left;color:#fde047;margin-bottom:6px">💌 Invite Friends &amp; Earn Coins</h3>
@@ -1137,6 +1250,10 @@ function renderInviteScreen() {
       <div class="inv-code-box" style="margin-top:10px">
         <div><small>Your Invitation Code</small><b style="font-size:20px;color:#ffd54f">${me.num}</b></div>
         <button class="mini on" data-copy-num="${me.num}">Copy Code</button>
+      </div>
+      <div class="inv-code-box" style="margin-top:8px">
+        <div class="grow" style="min-width:0"><small>Direct Invite Link (Auto-joins under you!)</small><b style="font-size:11.5px;color:#fde047;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(refUrl)}</b></div>
+        <button class="mini on" data-copy-num="${esc(refUrl)}">Copy Link</button>
       </div>
       <div class="ag-grid" style="margin-top:10px">
         <div class="ag-stat"><small>Friends Invited</small><b>${me.inviteCount || 0}</b></div>
@@ -1196,7 +1313,7 @@ function playRoomVideoFx(videoUrl, badgeText = '') {
   vid.onerror = hideRoomVideoFx;
   vid.muted = !msgPrefs.sound;
   vid.playsInline = true;
-  vid.src = videoUrl;
+  vid.src = optVid(videoUrl, 480);
   if (bdg) { if (badgeText) { bdg.textContent = badgeText; bdg.hidden = false; } else bdg.hidden = true; }
   layer.hidden = false;
   vid.play().catch(() => { vid.muted = true; vid.play().catch(hideRoomVideoFx); });
@@ -1206,7 +1323,7 @@ function playRoomVideoFx(videoUrl, badgeText = '') {
 function seatHTML(r, i, isAdm, crowns) {
   const s = (r.seats || [])[i], isC = i < crowns;
   if (!s) return `<div class="seatw"><button class="circ empty ${isC ? 'crown-empty' : ''}" data-sit="${i}">${isC ? '<span class="crown">👑</span>' : ''}${CHAIR}</button><small>${i === 0 ? '👑 Host' : isC ? '👑' : i + 1}</small></div>`;
-  const mine = s.uid === me.uid, u = findUser(s.uid), se = (r.seatEmojis || {})[s.uid], showEmo = se && se.ts && (Date.now() - se.ts < 3800);
+  const mine = s.uid === me.uid, se = (r.seatEmojis || {})[s.uid], showEmo = se && se.ts && (Date.now() - se.ts < 3800);
   return `<div class="seatw">${isAdm && s.uid !== r.host ? `<button class="kick" data-kick="${i}">✕</button>` : ''}<button class="circ ${s.mic ? 'live' : ''}${mine ? ' mine' : ''}${isC ? ' host-ring' : ''}" data-ucard="${esc(s.uid)}" data-useat="${i}">${isC ? '<span class="crown">👑</span>' : ''}${avatarHTML(s.avatar, s.name)}${showEmo ? `<span class="seat-emo">${esc(se.emoji)}</span>` : ''}${s.mic ? '' : `<i class="mb">${MIC_OFF_SVG}</i>`}</button><small>${isC ? '👑 ' : ''}${esc(s.name)}</small><em class="ht">🔥 ${k1(s.heat || 0)}</em></div>`;
 }
 
@@ -1215,8 +1332,9 @@ function renderRoom() {
   const n = layoutOf(r.layout), isAdm = r.host === me.uid || (r.admins || []).includes(me.uid), hU = findUser(r.host), crowns = charmCrownSlots(calcLevel(hU?.charmXP || 0).lv);
   $('#roomTitle').textContent = `${flagOf(r.country)} ${r.name}`;
   $('#roomId').innerHTML = hU ? idBadgeHTML(hU) : '';
-  $('#rhAv').style.backgroundImage = r.cover ? `url('${esc(r.cover)}')` : 'none';
-  const bg = $('#roomBg'), bgImg = r.themeBg || hU?.activeThemeBg || r.bg;
+  const cov = optImg(r.cover, 160);
+  $('#rhAv').style.backgroundImage = cov ? `url('${esc(cov)}')` : 'none';
+  const bg = $('#roomBg'), bgRaw = r.themeBg || hU?.activeThemeBg || r.bg, bgImg = optImg(bgRaw, 720);
   bg.style.backgroundImage = bgImg ? `url('${esc(bgImg)}')` : 'none';
   bg.style.filter = (r.themeBg || hU?.activeThemeBg) ? 'brightness(0.76)' : 'blur(7px) brightness(.48) saturate(1.15)';
   $('#rCoin').textContent = k1(r.pot || 0);
@@ -1286,21 +1404,21 @@ function toggleRoomEmojis() { const eb = $('#roomEmojiBox'); eb.innerHTML = SEAT
 async function say() { const i = $('#sayIn'), tx = i.value.trim().slice(0, 120); if (!tx) return toggleRoomEmojis(); const r = room(cur); if (!r || (r.silenced || []).includes(me.uid)) return toast('Silenced'); i.value = ''; paintSay(); await updRoom(r.id, { msgs: [...(r.msgs || []), { uid: me.uid, name: me.name, lv: calcLevel(me.wealthXP || 0).lv, text: tx, time: Date.now() }].slice(-60) }); }
 function renderLog() { const r = room(cur); if (!r) return; $$('#rTabs button').forEach(b => b.classList.toggle('on', b.dataset.rt === chatTab)); const ls = (r.msgs || []).filter(m => chatTab === 'all' || (chatTab === 'chat' ? !m.sys : m.sys)), hd = r.ann ? `<div class="an">Announcement</div><div class="at">${esc(r.ann)}</div>` : '', lg = $('#rLog'); lg.innerHTML = hd + ls.map(m => m.sys ? `<div class="cm ${m.gift ? 'gift-cm' : 'sys'}">${esc(m.text)}</div>` : `<div class="cm"><span class="lvl-b">🌙 ${m.lv || 1}</span><b data-ucard="${esc(m.uid)}">${esc(m.name)}</b>${esc(m.text)}</div>`).join(''); lg.scrollTop = lg.scrollHeight; }
 
-/* Compact Rounded Square Mini Player */
 function paintMini() {
   const b = $('#miniBub'), r = cur && mini ? room(cur) : null;
   b.hidden = !r; if (!r) return;
-  b.style.backgroundImage = r.cover ? `url('${esc(r.cover)}')` : 'linear-gradient(135deg,#b45309,#451a03)';
+  const cov = optImg(r.cover, 160);
+  b.style.backgroundImage = cov ? `url('${esc(cov)}')` : 'linear-gradient(135deg,#b45309,#451a03)';
   const micOn = (r.seats || []).some(s => s && s.uid === me.uid && s.mic);
   b.innerHTML = `<button class="mx" data-mini="x">✕</button><div class="mb-foot">${micOn ? '🎙' : '🔇'} ${esc(r.name)}</div>`;
 }
 function openMsgs(sys) { if (sys) { const cl = (me.notifs || []).map(n => ({ ...n, unread: false })); updMe({ notifs: cl }).catch(() => {}); $('#msgList').innerHTML = cl.map(n => `<div class="msg"><b>🔔 ${esc(n.title)}</b> <small>${stamp(n.time).slice(5, 16)}</small><p>${esc(n.body)}</p></div>`).join('') || '<div class="sysm">Welcome!</div>'; } else { const ls = room(cur)?.msgs || []; $('#msgList').innerHTML = ls.map(m => m.sys ? `<div class="sysm">🔔 ${esc(m.text)}</div>` : `<div class="msg"><b>${esc(m.name)}</b> <small>${clock(m.time)}</small><p>${esc(m.text)}</p></div>`).join('') || '<p class="hint">No messages</p>'; } $('#msgSheet').classList.add('show'); }
 
-/* ---------- Gifts, 4 Video Gifts, 4D Lucky Burst & Ultra-Fast Combo ---------- */
+/* ---------- Gifts, Instant 70% / Agency% / Admin Split & Fast Combo ---------- */
 function openGift(tUid) { giftIdx = null; const r = cur ? room(cur) : null; if (tUid) giftTarget = tUid; else if (r) { const f = (r.seats || []).find(Boolean); giftTarget = f ? f.uid : 'all'; } renderGift(); $('#giftSheet').classList.add('show'); }
 function renderGift() {
   const r = cur && !mini ? room(cur) : null, re = $('#giftRecips');
-  if (r) { re.hidden = false; re.innerHTML = (r.seats || []).filter(Boolean).map(s => `<button class="grec ${giftTarget === s.uid ? 'on' : ''}" data-grec="${esc(s.uid)}" style="${s.avatar ? `background-image:url('${esc(s.avatar)}')` : ''}">${s.avatar ? '' : esc(s.name[0].toUpperCase())}</button>`).join('') + `<button class="grec grec-all ${giftTarget === 'all' ? 'on' : ''}" data-grec="all">All</button>`; } else re.hidden = true;
+  if (r) { re.hidden = false; re.innerHTML = (r.seats || []).filter(Boolean).map(s => `<button class="grec ${giftTarget === s.uid ? 'on' : ''}" data-grec="${esc(s.uid)}" style="${s.avatar ? `background-image:url('${esc(optImg(s.avatar, 100))}')` : ''}">${s.avatar ? '' : esc(s.name[0].toUpperCase())}</button>`).join('') + `<button class="grec grec-all ${giftTarget === 'all' ? 'on' : ''}" data-grec="all">All</button>`; } else re.hidden = true;
   $$('#giftTabs button').forEach(b => b.classList.toggle('on', b.dataset.gt === giftTab));
   $('#giftGrid').innerHTML = (GIFTS[giftTab] || []).map(([n, p, ic, bdg, img], i) => `<button class="gift ${giftIdx === i ? 'on' : ''}" data-gi="${i}">${bdg ? `<em class="gbadge">${esc(bdg)}</em>` : ''}${img ? `<img class="g-thumb" src="${esc(img)}" alt="">` : `<span>${ic}</span>`}<b>${esc(n)}</b><small>🪙 ${fmt(p)}</small></button>`).join('');
   $('#giftCoins').textContent = `🪙 ${fmt(coins())} ›`;
@@ -1308,7 +1426,7 @@ function renderGift() {
 function showGiftBanner(sn, av, gn, gi, q, rl, cb, gImg) {
   const lr = $('#giftBannerLayer'); if (!lr) return;
   const d = document.createElement('div'); d.className = 'gban-item';
-  d.innerHTML = `${avatarHTML(av, sn)}<div class="gban-txt"><b>${esc(sn)}</b>Sent ${esc(rl)} · ${esc(gn)}</div>${gImg ? `<img class="gban-thumb" src="${esc(gImg)}">` : `<span class="gban-ico">${gi}</span>`}<span class="gban-cnt">x${q}${cb > 1 ? ` · 🔥${cb}` : ''}</span>`;
+  d.innerHTML = `${avatarHTML(av, sn)}<div class="gban-txt"><b>${esc(sn)}</b>Sent ${esc(rl)} · ${esc(gn)}</div>${gImg ? `<img class="gban-thumb" src="${esc(optImg(gImg, 96))}">` : `<span class="gban-ico">${gi}</span>`}<span class="gban-cnt">x${q}${cb > 1 ? ` · 🔥${cb}` : ''}</span>`;
   lr.appendChild(d); while (lr.children.length > 2) lr.firstChild.remove(); setTimeout(() => d.remove(), 2200);
 }
 function showLuckyBurst(winCoins, giftIco) {
@@ -1322,41 +1440,82 @@ function updateComboUI(visible, liveBal = coins()) {
 }
 
 async function creditGiftToUser(uid, diamGain, chmGain, gName, gIco, qty, title) {
-  const ref = db.collection('users').doc(uid);
-  await db.runTransaction(async tx => {
-    const sn = await tx.get(ref); if (!sn.exists) return;
-    const u = sn.data(), td = u.taskData || defaultTaskData(), today = dayKey();
-    if (td.day !== today) { td.day = today; td.dailyCounts = {}; td.dailyClaimed = {}; td.todayEarnedPts = 0; td.micSec = 0; td.crownSec = 0; td.crownGiftPts = 0; td.claim30 = false; td.claim60 = false; td.claimCrown = false; }
-    td.giftHistory = [...(td.giftHistory || []).filter(g => g.ts >= Date.now() - 6 * 86400000), { pts: diamGain, ts: Date.now() }];
-    if (chmGain > 0) {
-      td.crownGiftPts = Number(td.crownGiftPts || 0) + diamGain;
-      td.dailyCounts['earn_1m'] = (td.dailyCounts['earn_1m'] || 0) + diamGain; td.dailyCounts['earn_2m'] = (td.dailyCounts['earn_2m'] || 0) + diamGain;
-      if (gName === 'Lusi Elephant') td.dailyCounts['g_elephant'] = (td.dailyCounts['g_elephant'] || 0) + qty;
-      if (gName === 'Balloon Kitty') td.dailyCounts['g_kitty'] = (td.dailyCounts['g_kitty'] || 0) + qty;
-      if (gName === 'Crystal Hammer') td.dailyCounts['g_hammer'] = (td.dailyCounts['g_hammer'] || 0) + qty;
-      if (gName === 'Castle Feast') td.dailyCounts['g_castle'] = (td.dailyCounts['g_castle'] || 0) + qty;
-    }
-    tx.update(ref, { points: Number(u.points || 0) + diamGain, giftDiamondsEarned: Number(u.giftDiamondsEarned || 0) + (chmGain > 0 ? diamGain : 0), charmXP: Number(u.charmXP || 0) + chmGain, giftWall: [...new Set([...(u.giftWall || []), gIco])].slice(0, 20), pointLog: [{ id: Math.random().toString(36).slice(2, 8), type: 'income', title, amt: diamGain, time: Date.now() }, ...(u.pointLog || [])].slice(0, 80), taskData: td });
-  }).catch(() => {});
+  const ref = db.collection('users').doc(uid), u = findUser(uid), today = dayKey();
+  if (!u || !u.taskData || u.taskData.day !== today) {
+    return db.runTransaction(async tx => {
+      const sn = await tx.get(ref); if (!sn.exists) return;
+      const d = sn.data(), td = d.taskData || defaultTaskData();
+      if (td.day !== today) { td.day = today; td.dailyCounts = {}; td.dailyClaimed = {}; td.todayEarnedPts = 0; td.micSec = 0; td.crownSec = 0; td.crownGiftPts = 0; td.claim30 = false; td.claim60 = false; td.claimCrown = false; }
+      td.giftHistory = [...(td.giftHistory || []).filter(g => g.ts >= Date.now() - 6 * 86400000), { pts: diamGain, ts: Date.now() }];
+      if (chmGain > 0) {
+        td.crownGiftPts = Number(td.crownGiftPts || 0) + diamGain;
+        td.dailyCounts['earn_1m'] = (td.dailyCounts['earn_1m'] || 0) + diamGain; td.dailyCounts['earn_2m'] = (td.dailyCounts['earn_2m'] || 0) + diamGain;
+        if (gName === 'Lusi Elephant') td.dailyCounts['g_elephant'] = (td.dailyCounts['g_elephant'] || 0) + qty;
+        if (gName === 'Balloon Kitty') td.dailyCounts['g_kitty'] = (td.dailyCounts['g_kitty'] || 0) + qty;
+        if (gName === 'Crystal Hammer') td.dailyCounts['g_hammer'] = (td.dailyCounts['g_hammer'] || 0) + qty;
+        if (gName === 'Castle Feast') td.dailyCounts['g_castle'] = (td.dailyCounts['g_castle'] || 0) + qty;
+      }
+      tx.update(ref, {
+        points: Number(d.points || 0) + diamGain,
+        giftDiamondsEarned: Number(d.giftDiamondsEarned || 0) + (chmGain > 0 ? diamGain : 0),
+        charmXP: Number(d.charmXP || 0) + chmGain,
+        giftWall: [...new Set([...(d.giftWall || []), gIco])].slice(0, 20),
+        pointLog: [{ id: Math.random().toString(36).slice(2, 8), type: 'income', title, amt: diamGain, time: Date.now() }, ...(d.pointLog || [])].slice(0, 80),
+        taskData: td
+      });
+    }).catch(() => {});
+  }
+  const inc = firebase.firestore.FieldValue.increment;
+  const newHist = [...(u.taskData.giftHistory || []).filter(g => g.ts >= Date.now() - 6 * 86400000), { pts: diamGain, ts: Date.now() }].slice(-50);
+  const upd = {
+    points: inc(diamGain),
+    charmXP: inc(chmGain),
+    giftWall: firebase.firestore.FieldValue.arrayUnion(gIco),
+    'taskData.giftHistory': newHist,
+    pointLog: [{ id: Math.random().toString(36).slice(2, 8), type: 'income', title, amt: diamGain, time: Date.now() }, ...(u.pointLog || [])].slice(0, 80)
+  };
+  if (chmGain > 0) {
+    upd.giftDiamondsEarned = inc(diamGain);
+    upd['taskData.crownGiftPts'] = inc(diamGain);
+    upd['taskData.dailyCounts.earn_1m'] = inc(diamGain);
+    upd['taskData.dailyCounts.earn_2m'] = inc(diamGain);
+    if (gName === 'Lusi Elephant') upd['taskData.dailyCounts.g_elephant'] = inc(qty);
+    if (gName === 'Balloon Kitty') upd['taskData.dailyCounts.g_kitty'] = inc(qty);
+    if (gName === 'Crystal Hammer') upd['taskData.dailyCounts.g_hammer'] = inc(qty);
+    if (gName === 'Castle Feast') upd['taskData.dailyCounts.g_castle'] = inc(qty);
+  }
+  return ref.update(upd).catch(() => {});
 }
-async function distributeGiftSplit(rUid, cost, gn, gi, q) {
-  const u = findUser(rUid);
-  if (rUid === ADMIN_UID || isAdmin(u)) { await creditGiftToUser(ADMIN_UID, cost, cost, gn, gi, q, `Gift (100%): ${gn} x${q}`); return 0; }
-  const hostShare = Math.round(cost * 0.70), admCut = cost - hostShare;
-  await creditGiftToUser(rUid, hostShare, cost, gn, gi, q, `Gift: ${gn} x${q}`);
-  await propagateAgencyVolume(rUid, cost, true);
-  return admCut;
+
+async function distributeGiftSplit(rUid, cost, gn, gi, q, creditedVolSet = new Set()) {
+  const u = findUser(rUid), admUid = getAdminUser().uid;
+  if (rUid === admUid || rUid === ADMIN_UID || isAdmin(u)) {
+    await creditGiftToUser(admUid, cost, cost, gn, gi, q, `Gift (100%): ${gn} x${q}`);
+    return 0;
+  }
+  const hostShare = Math.round(cost * 0.70), pool30 = cost - hostShare;
+  creditGiftToUser(rUid, hostShare, cost, gn, gi, q, `Gift: ${gn} x${q}`);
+  const agPaid = await propagateAgencyVolume(rUid, cost, true, creditedVolSet);
+  return Math.max(0, pool30 - agPaid);
 }
 
 function sendGift(isCombo = false) {
   const tu = isCombo && lastGiftSend ? lastGiftSend.tab : giftTab, iu = isCombo && lastGiftSend ? lastGiftSend.idx : giftIdx, q = isCombo && lastGiftSend ? lastGiftSend.qty : Math.max(1, Number($('#giftQty').value || 1)), tgt = isCombo && lastGiftSend ? lastGiftSend.target : giftTarget;
   const g = iu !== null ? (GIFTS[tu] || [])[iu] : null; if (!g) return toast('Select a gift');
+  const admUid = getAdminUser().uid;
+
   if (screen === 'dm' && activePeerUid && !isCombo) {
     const c = g[1] * q; if (coins() < c) { toast('Insufficient coins!'); return openRechargeModal(); }
-    inflightCoinDelta -= c; updMe({ coins: firebase.firestore.FieldValue.increment(-c), wealthXP: firebase.firestore.FieldValue.increment(c) }).finally(() => { inflightCoinDelta += c; });
-    distributeGiftSplit(activePeerUid, c, g[0], g[2], q).then(aS => { if (aS > 0) creditGiftToUser(ADMIN_UID, aS, 0, g[0], g[2], q, `Comm: ${g[0]}`); });
+    inflightCoinDelta -= c;
+    updMe({ coins: firebase.firestore.FieldValue.increment(-c), wealthXP: firebase.firestore.FieldValue.increment(c) }).finally(() => { inflightCoinDelta += c; });
+    const cvSet = new Set();
+    distributeGiftSplit(activePeerUid, c, g[0], g[2], q, cvSet).then(aS => {
+      if (aS > 0) creditGiftToUser(admUid, aS, 0, g[0], g[2], q, `Comm: ${g[0]}`);
+      propagateAgencyVolume(me.uid, c, false, cvSet);
+    });
     sendDM({ kind: 'gift', giftName: `${g[0]} x${q}`, giftIco: g[2], coins: c }); playSFX('gift'); $('#giftSheet').classList.remove('show'); return;
   }
+
   const r = room(cur); if (!r) return;
   const targets = tgt === 'all' ? (r.seats || []).filter(Boolean) : (r.seats || []).filter(s => s && s.uid === tgt);
   if (!targets.length) return toast('Tap a speaker first');
@@ -1379,10 +1538,13 @@ function sendGift(isCombo = false) {
     clearTimeout(comboTimer); comboTimer = setTimeout(() => { updateComboUI(false); comboCount = 0; }, 4800);
   } else { updateComboUI(false); comboCount = 0; }
 
+  /* Ultra-Fast Parallel Firestore Sync: 70% Host + Agency% + Remainder Admin + Sender Agency Level */
   updMe({ coins: firebase.firestore.FieldValue.increment(netDelta), wealthXP: firebase.firestore.FieldValue.increment(totC) }).finally(() => { inflightCoinDelta -= netDelta; });
-  Promise.all(targets.map(s => distributeGiftSplit(s.uid, perC, g[0], g[2], q))).then(cuts => {
+  const creditedVolSet = new Set();
+  Promise.all(targets.map(s => distributeGiftSplit(s.uid, perC, g[0], g[2], q, creditedVolSet))).then(cuts => {
     const totAdm = cuts.reduce((a, b) => a + b, 0);
-    if (totAdm > 0) creditGiftToUser(ADMIN_UID, totAdm, 0, g[0], g[2], q, `Commission: ${g[0]} from ${me.name}`);
+    if (totAdm > 0) creditGiftToUser(admUid, totAdm, 0, g[0], g[2], q, `Commission: ${g[0]} from ${me.name}`);
+    propagateAgencyVolume(me.uid, totC, false, creditedVolSet);
   });
   const nxSeats = (r.seats || []).map(s => s && targets.some(t => t.uid === s.uid) ? { ...s, heat: (s.heat || 0) + perC } : s), cbs = { ...(r.contributors || {}) };
   cbs[me.uid] = { uid: me.uid, name: me.name, avatar: me.avatar || '', amt: (cbs[me.uid]?.amt || 0) + totC };
@@ -1394,13 +1556,13 @@ function sendGift(isCombo = false) {
 /* ---------- Create, Profile, Follow & Auth ---------- */
 function startCreate(tag) { if (!me.avatar) { toast('Upload photo first'); return openProfile('create'); } draft = { cover: '', tag: tag && TAGS.includes(tag) ? tag : 'Emotion', mic: 'free', seats: 9 }; $('#cTitle').value = ''; $('#cAnn').value = ''; paintCreate(); goScreen('create'); }
 function closeCreate() { screen = 'lobby'; backStack = []; render(); }
-function paintCreate() { $$('#cTags button').forEach(b => b.classList.toggle('on', b.dataset.ctag === draft.tag)); $$('#cMic button').forEach(b => b.classList.toggle('on', b.dataset.cmic === draft.mic)); $('#cSeatTxt').textContent = seatLabel(draft.seats); const bx = $('#cPhotoBox'); bx.style.backgroundImage = draft.cover ? `url('${esc(draft.cover)}')` : 'none'; bx.classList.toggle('has', !!draft.cover); }
+function paintCreate() { $$('#cTags button').forEach(b => b.classList.toggle('on', b.dataset.ctag === draft.tag)); $$('#cMic button').forEach(b => b.classList.toggle('on', b.dataset.cmic === draft.mic)); $('#cSeatTxt').textContent = seatLabel(draft.seats); const bx = $('#cPhotoBox'); bx.style.backgroundImage = draft.cover ? `url('${esc(optImg(draft.cover, 240))}')` : 'none'; bx.classList.toggle('has', !!draft.cover); }
 async function pickCover(f) { if (!f) return; toast('Uploading...'); try { draft.cover = await uploadToCloudinary(f, 'image'); } catch { draft.cover = await toDataURL(f, 360); } paintCreate(); toast('Ready ✓'); }
 function openSeatSheet() { $('#seatGrid').innerHTML = Object.keys(LAYOUTS).map(k => `<button class="lopt ${Number(k) === draft.seats ? 'on' : ''}" data-cseat="${k}"><b>${k}</b>Seats</button>`).join(''); $('#seatSheet').classList.add('show'); }
 async function createOk() { const nm = $('#cTitle').value.trim().slice(0, 30), an = $('#cAnn').value.trim().slice(0, 100); if (!draft.cover || !nm || !an) return toast('Add cover, title & announcement'); const n = layoutOf(draft.seats), dr = await db.collection('rooms').add({ name: nm, country: country === 'ALL' ? (me.country || 'ET') : country, host: me.uid, hostName: me.name, cover: draft.cover, bg: draft.cover, tag: draft.tag, mic: draft.mic, ann: an, layout: n, seats: Array(n).fill(null), admins: [], silenced: [], kicked: [], contributors: {}, viewerMap: { [me.uid]: Date.now() }, msgs: [{ sys: true, text: `📢 ${an}`, time: Date.now() }], views: 1, pot: 0, createdAt: Date.now() }); joinRoom(dr.id); }
 function openProfile(nx) { profileNext = nx || ''; pendingAvatar = me.avatar || ''; $('#pName').value = me.name || ''; $('#pGender').value = me.gender || '♂'; $('#pAge').value = me.age || 20; $('#pBio').value = me.bio || ''; $('#pCountry').innerHTML = COUNTRIES.filter(c => c.code !== 'ALL').map(c => `<option value="${c.code}" ${c.code === (me.country || 'ET') ? 'selected' : ''}>${c.flag} ${esc(c.name)}</option>`).join(''); $('#pPrev').innerHTML = avatarHTML(pendingAvatar, me.name, 'big'); $('#profileModal').classList.add('show'); }
 async function saveProfile() { const nm = $('#pName').value.trim().slice(0, 20), age = Math.max(18, Math.min(90, Number($('#pAge').value || 20))); if (!nm || !pendingAvatar) return toast('Name & Photo required'); await updMe({ name: nm, avatar: pendingAvatar, gender: $('#pGender').value || '♂', age, country: $('#pCountry').value || 'ET', bio: $('#pBio').value.trim().slice(0, 140) }); $('#profileModal').classList.remove('show'); toast('Saved ✓'); if (profileNext === 'create') startCreate(); }
-async function logout() { flushTaskData(); await leaveAgora(); await auth.signOut(); }
+async function logout() { flushTaskData(); localStorage.removeItem('lv_has_uid'); await leaveAgora(); await auth.signOut(); }
 async function toggleFollow(uid) { if (!uid || uid === me.uid) return; const has = follows.includes(uid); follows = has ? follows.filter(u => u !== uid) : [...follows, uid]; localStorage.setItem('lv_follow_cache', JSON.stringify(follows)); await updMe({ follows }).catch(() => {}); await db.collection('users').doc(uid).update({ followers: has ? firebase.firestore.FieldValue.arrayRemove(me.uid) : firebase.firestore.FieldValue.arrayUnion(me.uid) }).catch(() => {}); render(); }
 function openSearch() { searchQ = ''; $('#sInput').value = ''; goScreen('search'); setTimeout(() => $('#sInput').focus(), 50); }
 let authMode = 'create';
@@ -1408,6 +1570,7 @@ function openAuth(m) {
   if (m === 'google') { const p = new firebase.auth.GoogleAuthProvider(); auth.signInWithPopup(p).catch(e => { if (e.code === 'auth/popup-blocked') auth.signInWithRedirect(p); else toast(e.message); }); return; }
   authMode = m; const cr = m === 'create'; $('#authTitle').textContent = cr ? t('create_acc') : 'Log in with Account'; $('#authWelcome').hidden = cr;
   $('#aName').hidden = !cr; $('#aEmail').hidden = !cr; $('#aMetaRow').hidden = !cr; $('#aInvite').hidden = !cr; $('#aId').hidden = cr;
+  if (cr && !$('#aInvite').value) $('#aInvite').value = localStorage.getItem('lv_ref_code') || '';
   $('#aGo').textContent = cr ? t('create_acc') : 'Log in'; $('#authSheet').classList.add('show');
 }
 async function authGo() {
@@ -1420,6 +1583,7 @@ async function authGo() {
 }
 
 /* ---------- Events, MiniBub Drag, Pull-to-Refresh & 1s Loop ---------- */
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstallPrompt = e; if (screen === 'settings') renderSettings(); });
 $$('[data-auth]').forEach(b => { b.onclick = () => openAuth(b.dataset.auth); });
 $('#retrieveAccBtn').onclick = () => { $('#retEmailIn').value = ''; $('#retrieveAccModal').classList.add('show'); };
 $('#retVerifyBtn').onclick = async () => { let v = $('#retEmailIn').value.trim(), em = v; if (!v) return toast('Enter Email or ID'); if (!v.includes('@')) { const s = await db.collection('users').where('num', '==', Number(v)).limit(1).get(); if (s.empty || !s.docs[0].data().email) return toast('ID not found'); em = s.docs[0].data().email; } auth.sendPasswordResetEmail(em).then(() => { $('#retrieveAccModal').classList.remove('show'); toast('Recovery link sent ✓'); }).catch(e => toast(e.message || 'Error')); };
@@ -1460,7 +1624,7 @@ $('#ptExBtn').onclick = async () => { const q = Math.floor(Number($('#ptExQty').
 $('#ptTrxBtn').onclick = async () => { const u = findUserByNum($('#ptTrxId').value), q = Math.floor(Number($('#ptTrxQty').value || 0)); if (!u || u.uid === me.uid || q <= 0 || q > points()) return toast('Invalid'); await updMe({ points: firebase.firestore.FieldValue.increment(-q) }); await db.collection('users').doc(u.uid).update({ points: firebase.firestore.FieldValue.increment(q) }); toast('Transferred ✓'); };
 
 $('#momentAddBtn').onclick = () => { pendingMomentImg = ''; $('#mmText').value = ''; $('#mmPreview').innerHTML = ''; $('#mmTopic').innerHTML = TOPICS.map(tp => `<option value="${tp.id}">${tp.ico} ${esc(tp.title)}</option>`).join(''); $('#momentModal').classList.add('show'); };
-$('#mmPhoto').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { pendingMomentImg = await uploadToCloudinary(f, 'image'); } catch { pendingMomentImg = await toDataURL(f, 540); } $('#mmPreview').innerHTML = `<img class="mimg" src="${esc(pendingMomentImg)}">`; e.target.value = ''; };
+$('#mmPhoto').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { pendingMomentImg = await uploadToCloudinary(f, 'image'); } catch { pendingMomentImg = await toDataURL(f, 540); } $('#mmPreview').innerHTML = `<img class="mimg" src="${esc(optImg(pendingMomentImg, 540))}">`; e.target.value = ''; };
 $('#mmPost').onclick = async () => { const tx = $('#mmText').value.trim().slice(0, 240); if (!tx && !pendingMomentImg) return toast('Add text/photo'); await db.collection('moments').add({ uid: me.uid, name: me.name, avatar: me.avatar || '', country: me.country || 'ET', topicId: $('#mmTopic').value, text: tx, img: pendingMomentImg, likes: [], time: Date.now() }); $('#momentModal').classList.remove('show'); toast('Published ✓'); };
 $('#mmShareBtn').onclick = () => { const u = $('#mmFullImg').src; if (navigator.share) navigator.share({ title: 'Lusi Moment', url: u }).catch(() => {}); else navigator.clipboard.writeText(u).then(() => toast('Copied ✓')); };
 $('#trPostSend').onclick = async () => { const tx = $('#trPostIn').value.trim().slice(0, 160); if (tx) await db.collection('topicPosts').doc(activeTopicId).collection('posts').add({ uid: me.uid, name: me.name, avatar: me.avatar || '', text: tx, time: Date.now() }); $('#trPostIn').value = ''; };
@@ -1476,13 +1640,17 @@ $('#dtSend').onclick = async () => { const tp = $('#dtType').value, amt = Math.f
 $('#agAppSubmit').onclick = async () => { const nm = $('#agAppName').value.trim(), ct = $('#agAppContact').value.trim(), nt = $('#agAppNote').value.trim(); if (!nm || !ct) return toast('Fill name & contact'); await db.collection('agencyRequests').add({ uid: me.uid, num: me.num, userName: me.name, agencyName: nm, contact: ct, note: nt, status: 'pending', time: Date.now() }); $('#agencyApplyModal').classList.remove('show'); toast('Sent ✓'); };
 $('#openLangBtn').onclick = () => { $('#langList').innerHTML = [['system', 'Follow System'], ['en', 'English'], ['am', 'አማርኛ'], ['ar', 'العربية']].map(([k, l]) => `<button class="cur-row" data-pick-lang="${k}"><b class="grow">${l}</b>${appLang === k ? '✅' : ''}</button>`).join(''); $('#langSheet').classList.add('show'); };
 $('#openLineBtn').onclick = () => $('#lineSheet').classList.add('show'); $('#clearCacheBtn').onclick = () => toast('Cleared ✓'); $('#signOutAskBtn').onclick = () => { if (confirm('Sign Out?')) logout(); };
+if ($('#shareAppLinkBtn')) $('#shareAppLinkBtn').onclick = () => { const url = `${location.href.split('?')[0].split('#')[0]}?ref=${me.num}`; if (navigator.share) navigator.share({ title: 'Lusi Voice', text: `Join Lusi Voice! Code: ${me.num}`, url }).catch(() => {}); else navigator.clipboard.writeText(url).then(() => toast('Link Copied ✓')); };
+if ($('#installAppRow')) $('#installAppRow').onclick = async () => { if (!deferredInstallPrompt) return; deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; renderSettings(); };
+if ($('#checkUpdateBtn')) $('#checkUpdateBtn').onclick = async () => { try { const r = await fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' }); const d = await r.json(); if (d?.ver && d.ver !== APP_VERSION) showAppUpdatePopup(d.ver, d.notes, d.autoSec); else toast(`✓ Latest Version v${APP_VERSION}`); } catch { toast('Checked ✓'); } };
+if ($('#updNowBtn')) $('#updNowBtn').onclick = () => location.reload();
 $('#rpJoinGo').onclick = () => { const r = room(pendingJoinRoomId); if (!r || $('#rpJoinIn').value !== r.pass) return toast('Wrong Password'); $('#roomPassModal').classList.remove('show'); joinRoom(r.id); };
 $('#faceCancelBtn').onclick = () => { stopFaceCam(); $('#faceAuthModal').classList.remove('show'); };
 $('#faceNextBtn').onclick = () => { faceStep++; if (faceStep >= FACE_STEPS.length) return completeFaceAuth(); $('#facePrompt').textContent = FACE_STEPS[faceStep]; $('#faceProgress').textContent = `Step ${faceStep + 1}/4`; };
 
 $('#agInvCheckBtn').onclick = checkAgInviteUser;
 $('#agInvSendBtn').onclick = sendAgInvite;
-$('#agInvCopyLinkBtn').onclick = () => { navigator.clipboard.writeText(`Join my Lusi Voice Agency! Code: ${me.num} -> ${location.href.split('#')[0]}`).then(() => toast('Invitation link copied ✓')); };
+$('#agInvCopyLinkBtn').onclick = () => { const url = `${location.href.split('?')[0].split('#')[0]}?ref=${me.num}`; navigator.clipboard.writeText(url).then(() => toast('Referral link copied ✓')); };
 $('#agTagSaveBtn').onclick = async () => {
   const mKey = monthKey(), edits = me.agTagMonth === mKey ? Number(me.agTagEdits || 0) : 0, tg = $('#agTagIn').value.trim().slice(0, 20), sh = $('#agTagShowChk').checked;
   if (tg !== (me.agencyTag || '') && edits >= 2) return toast('Tag limit: 2 modifications per month!');
@@ -1492,8 +1660,10 @@ $('#agTagSaveBtn').onclick = async () => {
 $('#hostInvAgreeBtn').onclick = async () => {
   const inv = me.pendingAgencyInvite; if (!inv) return $('#hostInviteModal').classList.remove('show');
   const upd = { agentId: inv.agentUid, agencyTag: inv.agencyTag || '', pendingAgencyInvite: firebase.firestore.FieldValue.delete() };
-  if (inv.kind === 'agency') { upd.role = 'agent'; upd.agencyName = me.agencyName || me.name; }
-  await updMe(upd); await pushSystemNotif(inv.agentUid, '✅ Agreement Accepted', `${me.name} (ID:${me.num}) accepted your ${inv.kind === 'agency' ? 'Sub-Agency' : 'Host'} Agreement!`);
+  if (inv.kind === 'agency' || me.role === 'agent') { upd.role = 'agent'; upd.agencyName = me.agencyName || me.name; }
+  await updMe(upd);
+  if (inv.agentUid && inv.agentUid !== ADMIN_UID) db.collection('users').doc(inv.agentUid).update({ role: 'agent', badges: firebase.firestore.FieldValue.arrayUnion('bronze_ag') }).catch(() => {});
+  await pushSystemNotif(inv.agentUid, '✅ Agreement Accepted', `${me.name} (ID:${me.num}) joined under you!`);
   $('#hostInviteModal').classList.remove('show'); toast('✅ Joined Agency!');
 };
 $('#hostInvRejectBtn').onclick = async () => {
@@ -1611,7 +1781,7 @@ document.addEventListener('click', async e => {
   const agl = el.closest('[data-ag-list]'); if (agl) { agListTab = agListTab === agl.dataset.agList ? '' : agl.dataset.agList; return renderAgencyScreen(); }
   const aap = el.closest('[data-approve-ag]'); if (aap) { const rq = agencyRequests.find(a => a.id === aap.dataset.approveAg); if (rq) { await db.collection('agencyRequests').doc(rq.id).update({ status: 'approved' }); await db.collection('users').doc(rq.uid).update({ role: 'agent', agencyName: rq.agencyName, badges: firebase.firestore.FieldValue.arrayUnion('bronze_ag') }); toast('Approved ✓'); } return; }
   if (el.closest('#invApplyBtn')) { const ok = await applyInviteCode(me.uid, $('#invCodeIn').value.trim()); toast(ok ? '+1,000 Coins sent ✓' : 'Invalid ID'); return renderInviteScreen(); }
-  if (el.closest('#invShareBtn')) { const txt = `Join me on Lusi Voice! Use Invitation Code: ${me.num} -> ${location.href.split('#')[0]}`; if (navigator.share) navigator.share({ title: 'Lusi Voice Invite', text: txt }).catch(() => {}); else navigator.clipboard.writeText(txt).then(() => toast('Invite copied ✓')); return; }
+  if (el.closest('#invShareBtn')) { const refUrl = `${location.href.split('?')[0].split('#')[0]}?ref=${me.num}`, txt = `Join me on Lusi Voice! Tap to join directly under me: ${refUrl}`; if (navigator.share) navigator.share({ title: 'Lusi Voice Invite', text: txt, url: refUrl }).catch(() => {}); else navigator.clipboard.writeText(refUrl).then(() => toast('Invite link copied ✓')); return; }
   const ocp = el.closest('[data-open-cp]'); if (ocp) { $('#userCardSheet').classList.remove('show'); return openCPModal(ocp.dataset.openCp); }
   const scp = el.closest('[data-send-cp]'); if (scp) { if (coins() < 19999) return toast('Need 19,999 Coins'); await updMe({ coins: firebase.firestore.FieldValue.increment(-19999), wealthXP: firebase.firestore.FieldValue.increment(19999), cpUid: scp.dataset.sendCp, badges: firebase.firestore.FieldValue.arrayUnion('cp') }); await db.collection('users').doc(scp.dataset.sendCp).update({ cpUid: me.uid, badges: firebase.firestore.FieldValue.arrayUnion('cp') }); $('#cpModal').classList.remove('show'); return toast('💘 Bound!'); }
   if (el.closest('#csCheckBtn')) { const val = ($('#csUidIn')?.value || '').trim(); let u = findUserByNum(val); if (!u && val) { const s = await db.collection('users').where('num', '==', Number(val)).limit(1).get(); if (!s.empty) u = { uid: s.docs[0].id, ...s.docs[0].data() }; } csCheckedUser = u || null; csCheckedErr = u ? '' : 'Wrong ID!'; return renderCoinSeller(); }
@@ -1633,8 +1803,8 @@ document.addEventListener('click', async e => {
   if (el.closest('#rsSeatsBtn')) return openLayout();
   const rsuk = el.closest('[data-rs-unkick]'); if (rsuk && cur) { await updRoom(cur, { kicked: firebase.firestore.FieldValue.arrayRemove(rsuk.dataset.rsUnkick) }); return renderRoomSettings(); }
   if (el.closest('#deleteRoomBtn')) { const r = room(cur); if (r && r.host === me.uid) { await leaveAgora(); await db.collection('rooms').doc(r.id).delete(); cur = null; mini = false; lastSeatSig = ''; screen = 'lobby'; toast('Closed ✓'); render(); } return; }
-  if (el.closest('#shareCopyBtn')) { navigator.clipboard.writeText(location.href.split('#')[0]).then(() => toast('Copied ✓')); return; }
-  if (el.closest('#shareNativeBtn')) { if (navigator.share) navigator.share({ title: room(cur)?.name, url: location.href.split('#')[0] }).catch(() => {}); return; }
+  if (el.closest('#shareCopyBtn')) { const url = `${location.href.split('?')[0].split('#')[0]}?ref=${me.num}`; navigator.clipboard.writeText(url).then(() => toast('Link Copied ✓')); return; }
+  if (el.closest('#shareNativeBtn')) { const url = `${location.href.split('?')[0].split('#')[0]}?ref=${me.num}`; if (navigator.share) navigator.share({ title: room(cur)?.name, url }).catch(() => {}); return; }
   const sdm = el.closest('[data-share-dm]'); if (sdm && cur) { await db.collection('dms').doc(dmKey(me.uid, sdm.dataset.shareDm)).collection('messages').add({ from: me.uid, to: sdm.dataset.shareDm, time: Date.now(), kind: 'text', text: `🎙️ Join "${room(cur).name}"!` }); return toast('Shared ✓'); }
   if (el.closest('#accResetPwBtn')) { if (me.email) auth.sendPasswordResetEmail(me.email).then(() => toast('Sent!')).catch(() => {}); return; }
   if (el.closest('#accSetPinBtn')) { const p = prompt('6-digit PIN:'); if (p && /^\d{6}$/.test(p)) { await updMe({ secPin: p }); renderAccountMgr(); toast('Saved ✓'); } return; }
@@ -1701,125 +1871,3 @@ setInterval(() => {
     }
   }
 }, 1000);
-
-/* ---------- Auto-Update, What's New & PWA Install Engine ---------- */
-let deferredInstallPrompt = null, updCheckBusy = false, updTriggered = false, updCountdownTimer = null;
-
-if (location.search.includes('_upd=')) {
-  try {
-    const u = new URL(location.href);
-    u.searchParams.delete('_upd');
-    history.replaceState(null, '', u.pathname + u.search + u.hash);
-  } catch {}
-}
-
-window.addEventListener('beforeinstallprompt', e => {
-  e.preventDefault();
-  deferredInstallPrompt = e;
-  const r = $('#installAppRow');
-  if (r) r.hidden = false;
-});
-
-if ($('#checkUpdateBtn')) $('#checkUpdateBtn').onclick = () => checkAppUpdate(null, true);
-if ($('#installAppRow')) $('#installAppRow').onclick = async () => {
-  if (!deferredInstallPrompt) return toast('Tap browser menu (⋮) -> Add to Home screen');
-  deferredInstallPrompt.prompt();
-  await deferredInstallPrompt.userChoice;
-  deferredInstallPrompt = null;
-  $('#installAppRow').hidden = true;
-};
-if ($('#shareAppLinkBtn')) $('#shareAppLinkBtn').onclick = () => {
-  const url = location.origin + location.pathname;
-  if (navigator.share) navigator.share({ title: 'Lusi Voice', text: 'Join Lusi Voice!', url }).catch(() => {});
-  else navigator.clipboard.writeText(url).then(() => toast('Link copied ✓'));
-};
-
-async function applyAppUpdate(info) {
-  clearInterval(updCountdownTimer);
-  try {
-    if (info && info.ver) localStorage.setItem('lv_just_updated', JSON.stringify({ ver: info.ver, notes: info.notes || '' }));
-    if ('caches' in window) {
-      const ks = await caches.keys();
-      await Promise.all(ks.map(k => caches.delete(k)));
-    }
-    if ('serviceWorker' in navigator) {
-      const regs = await navigator.serviceWorker.getRegistrations();
-      await Promise.all(regs.map(r => r.unregister()));
-    }
-  } catch {}
-  const sep = location.search ? '&' : '?';
-  location.replace(location.pathname + location.search + sep + '_upd=' + Date.now() + location.hash);
-}
-
-function showUpdateModal(info) {
-  if (updTriggered) return;
-  updTriggered = true;
-  const lastTry = sessionStorage.getItem('lv_upd_try');
-  const m = $('#appUpdateModal'), tEl = $('#updTitle'), nEl = $('#updNotes'), cEl = $('#updCountdown'), bEl = $('#updNowBtn');
-  if (!m || !tEl || !nEl || !cEl || !bEl) return applyAppUpdate(info);
-  tEl.textContent = `🚀 አዲስ አፕዴት አለ! (v${info.ver})`;
-  nEl.textContent = info.notes || 'New update & improvements are ready!';
-  bEl.textContent = 'Update Now / አሁኑኑ አድስ';
-  bEl.onclick = () => { sessionStorage.setItem('lv_upd_try', info.ver); applyAppUpdate(info); };
-  m.classList.add('show');
-
-  if (lastTry === info.ver) {
-    cEl.textContent = 'Tap "Update Now" to finish updating.';
-    return;
-  }
-  sessionStorage.setItem('lv_upd_try', info.ver);
-  let sec = Number(info.autoSec || 4);
-  cEl.textContent = `Auto updating in ${sec}s...`;
-  clearInterval(updCountdownTimer);
-  updCountdownTimer = setInterval(() => {
-    sec--;
-    if (sec <= 0) { clearInterval(updCountdownTimer); applyAppUpdate(info); }
-    else cEl.textContent = `Auto updating in ${sec}s...`;
-  }, 1000);
-}
-
-async function checkAppUpdate(fsHint = null, manual = false) {
-  if (updCheckBusy || updTriggered) return;
-  updCheckBusy = true;
-  try {
-    const r = await fetch(`./version.json?t=${Date.now()}`, { cache: 'no-store' });
-    if (r.ok) {
-      const data = await r.json();
-      if (data && data.ver && data.ver !== APP_VERSION) {
-        updCheckBusy = false;
-        return showUpdateModal({ ver: data.ver, notes: (fsHint && fsHint.notes) || data.notes || '', autoSec: data.autoSec || 4 });
-      }
-      if (fsHint && fsHint.ver && fsHint.ver !== APP_VERSION) setTimeout(() => checkAppUpdate(fsHint, false), 10000);
-      else if (manual) toast(`✓ Latest version (v${APP_VERSION})`);
-    }
-  } catch { if (manual) toast('Check internet connection'); }
-  updCheckBusy = false;
-}
-
-(() => {
-  const av = $('#aboutVerLbl'); if (av) av.textContent = 'v' + APP_VERSION;
-  const au = $('#aboutUsVer'); if (au) au.textContent = 'v' + APP_VERSION;
-  try {
-    const raw = localStorage.getItem('lv_just_updated');
-    if (raw) {
-      localStorage.removeItem('lv_just_updated');
-      const info = JSON.parse(raw);
-      if (info && info.ver === APP_VERSION) {
-        setTimeout(() => {
-          const m = $('#appUpdateModal');
-          if (!m) return toast(`✅ Updated to v${APP_VERSION}!`);
-          $('#updTitle').textContent = `✅ ወደ v${APP_VERSION} አፕዴት ተደርጓል!`;
-          $('#updNotes').textContent = info.notes || 'Lusi Voice is now running the latest update.';
-          $('#updCountdown').textContent = 'Update complete!';
-          $('#updNowBtn').textContent = 'OK / እሺ';
-          $('#updNowBtn').onclick = () => m.classList.remove('show');
-          m.classList.add('show');
-        }, 1800);
-      }
-    }
-  } catch {}
-})();
-
-setTimeout(() => checkAppUpdate(), 3000);
-setInterval(() => checkAppUpdate(), 45000);
-document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') checkAppUpdate(); });
