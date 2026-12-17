@@ -1,0 +1,2288 @@
+/* Lusi Voice 0.10.3 — Part 1/3 (Built directly on 0.10.2) */
+'use strict';
+
+const firebaseConfig = {
+  apiKey: "AIzaSyBNlXzqHe4KyQiEk_UbgImWWjZ6WGp9G70",
+  authDomain: "lusi-voice.firebaseapp.com",
+  projectId: "lusi-voice",
+  storageBucket: "lusi-voice.firebasestorage.app",
+  messagingSenderId: "712400064717",
+  appId: "1:712400064717:web:d9ec12f0ea4a246b8b9984",
+  measurementId: "G-BXVPENR7GZ"
+};
+
+const APP_VERSION = '0.10.3';
+const ADMIN_UID = 'BHNzOCZ3bEdyHGgtRPjtyHK28Td';
+const ADMIN_EMAIL = 'fuadreshad83@gmail.com';
+const CLOUDINARY_CLOUD = 'ticeqh1h';
+const CLOUDINARY_PRESET = 'Lusi_Upload';
+const AGORA_APP_ID = '22fc74a7f3274581b7658f78a8dbdd8f';
+const AGORA_TOKEN_URL = '/api/token';
+const SUPPORT_TG = 'https://t.me/maxvip78';
+const SUPPORT_WA = 'https://wa.me/251977006155?s=t';
+
+try {
+  const qp = new URLSearchParams(location.search);
+  const ref = (qp.get('ref') || qp.get('inv') || qp.get('invite') || '').replace(/\D/g, '');
+  if (ref && Number(ref) >= 10000) localStorage.setItem('lv_ref_code', ref);
+} catch {}
+
+function optImg(url, w = 240) {
+  if (!url || typeof url !== 'string') return url || '';
+  if (!url.includes('res.cloudinary.com/') || url.includes('/f_auto') || !url.includes('/image/upload/')) return url;
+  return url.replace('/image/upload/', `/image/upload/f_auto,q_auto:eco,w_${w},c_limit/`);
+}
+function optVid(url, w = 480) {
+  if (!url || typeof url !== 'string') return url || '';
+  if (!url.includes('res.cloudinary.com/') || url.includes('/vc_auto') || !url.includes('/video/upload/')) return url;
+  return url.replace('/video/upload/', `/video/upload/vc_auto,q_auto:eco,w_${w},c_limit/`);
+}
+
+const BINANCE_UID = '1189512161';
+const USDT_TRC20 = 'TGAcfxEtssf8qRJt85xEf4o7BQbxMe85Bk';
+const BINANCE_QR_URL = optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796327616/pg8yjsj1aj1clocymvcz.png', 320);
+const TELEGRAM_LOGO = optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078606/i7czh5zwyc10z37rnomn.png', 128);
+const WHATSAPP_LOGO = optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797507858/f6iiiyq4p1jmtpd1brpq.png', 128);
+
+const DIAMOND_ICON_URL = optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078606/imqjvg4jhlcv7lwyzinc.png', 96);
+const GIFT_BTN_URL = optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078606/vxvnp6ftmtqxmdw4o3ju.png', 128);
+const GAME_BTN_URL = optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078606/nnyuk3i3t9hhwxmeg8kf.png', 128);
+const MSG_BTN_URL = optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797079460/t5m8j3brdz7uganctsqh.png', 128);
+const DMND_HTML = `<img class="dmnd-inline" src="${DIAMOND_ICON_URL}" alt="💎">`;
+
+const ASSETS_NEW = {
+  hostLevelLogo: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797509718/ocaef6jasso6k1vz3a1v.png', 96),
+  wealthLevelLogo: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797514575/kgfhrbqmf04se2cbvwuh.png', 96),
+  hostCenterLogo: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797507897/wwk6hyfe2qp4jhfhuh4x.png', 128),
+  luckyGift: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797507861/vnn9sezdga4svaisirmh.png', 160),
+  turbineGift: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797507862/mdixahmwoeo2spcmkuwa.png', 160),
+  gambleSound: 'https://res.cloudinary.com/ticeqh1h/video/upload/v1797507891/pvvxrcr40mve5ux24mjr.mp4',
+  taskImg: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797507892/w547n6n3pis033qpxfza.jpg', 128),
+  spinImg: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797509223/t3scpo3q8mdzhuah1bpq.jpg', 128),
+  spinBg: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797516315/x6fjoev02qrwu1h06k3b.jpg', 720),
+  spinWheel: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797509220/dchutvibaro46h1ehia0.png', 540),
+  spinPtr: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797509225/bro41ahtaiolcx8zflbo.png', 200),
+  gcoinBg: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797507864/nngynv8wvflflzuyakft.jpg', 720),
+  inviteBg: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797507864/z2sp7t5ehpsctmepst6g.jpg', 720),
+  inviteBan: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797507864/fc8litvg39h3rxcpn27h.jpg', 720),
+  gameRankBan: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797509231/q2dkbtejuj1eejwljn57.jpg', 720),
+  globalRankBg: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797507884/abxfzfskgeqfoqbh2bgt.jpg', 720),
+  roomGameRankBg: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797540502/u5vxpacqtablcoyhh5tp.jpg', 720),
+  roomGiftRankBg: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797540502/vsb9ldvkofhrcragu7ob.jpg', 720)
+};
+
+const PAY_LOGOS = {
+  CBE: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796320176/bzjnir4d33izhdpikagw.jpg', 120),
+  TELEBIRR: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796320175/taiheovbx72gxyduyo0d.jpg', 120),
+  DASHEN: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796320175/mu9kwks8tok17dc2ujdo.jpg', 120),
+  COOP: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796320174/f3uziw2lxdcwmevqducn.jpg', 120),
+  ABYSSINIA: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796320173/g16n57pt4k42oxb3acym.png', 120),
+  EBIRR: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796320173/vk27mkvhh5eygfv59hi4.png', 120),
+  AWASH: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796320173/x0wnki8hksqwezki0rwo.jpg', 120),
+  BINANCE: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796320173/iqezri4xmiujwerhbffj.jpg', 120),
+  USDT: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796320175/mtfvy3tjgtropohojk3t.png', 120),
+  EPAY: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796320175/yn8hki23rxkps72a4gum.jpg', 120)
+};
+
+const MIC_LOGO_URL = optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796289047/mfloiaaqwxm8x5nmi2uu.jpg', 128);
+const PROFILE_ICONS = {
+  recharge: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078596/josruublvyneneam6wyg.png', 128),
+  store: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078597/iy0hhedakfezvjlh6we2.png', 128),
+  invite: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078597/ezcohql5f5xksstvdnyf.png', 128),
+  level: ASSETS_NEW.wealthLevelLogo,
+  task: ASSETS_NEW.taskImg,
+  spin: ASSETS_NEW.spinImg,
+  badge: ASSETS_NEW.hostLevelLogo,
+  hostCenter: ASSETS_NEW.hostCenterLogo,
+  agency: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078597/ptwavsuwedfleuhfs8jn.png', 128),
+  coinSeller: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078597/iqgv90rfuggrt09dv4lg.png', 128),
+  support: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078597/kwpzgpmj5uapxndtvrwg.png', 128),
+  setting: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797078598/owqclagqqbbwmhv8it4j.png', 128)
+};
+
+const GAME_SOUNDS = {
+  'Garo Gems': 'https://res.cloudinary.com/ticeqh1h/video/upload/v1796289879/nknkr2yuktaofvf898dk.mp4',
+  'Jungle Delight': 'https://res.cloudinary.com/ticeqh1h/video/upload/v1796289891/m4pikw5ofw0tiqgev42l.mp4',
+  spin: 'https://res.cloudinary.com/ticeqh1h/video/upload/v1796289825/noqrdpfuwsy8nnhj1n0e.mp4'
+};
+
+const BANNER_URLS = [ASSETS_NEW.gameRankBan, ASSETS_NEW.inviteBan];
+
+const VIP_TAG_IMAGES = {
+  VIP1: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690825/lwxufangucjbbpmbm9ue.jpg', 96),
+  VIP2: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690825/qywdaydoq2mdwx5musgf.jpg', 96),
+  VIP3: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690825/rtxnjuwv04abdawrhsqq.jpg', 96),
+  VIP4: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690826/aeqox3gg7sp4v92l9ktg.jpg', 96),
+  VIP5: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690834/haoz2zzfejvcqwz1jzce.jpg', 96),
+  VIP6: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690835/ybvsv98vfrc0417jantl.jpg', 96),
+  VIP7: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690836/tl5sehw5z7zbjdkndqiq.jpg', 96)
+};
+
+const VIP_FRAME_IMAGES = {
+  VIP1: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1797507892/vnewz3xenhkijhlg7ykc.png',
+  VIP2: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1797507889/z5esqkvn4vxc0srv5ept.png',
+  VIP3: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1797507889/sbwjniev7pez4bbspjob.png',
+  VIP4: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1797507892/qnyzkr47ifvpcxq5ecf1.png',
+  VIP5: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1797507889/f087ofxmyz0savuuuaw5.png',
+  VIP6: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1797507890/gictsebegm0ymiqy6dho.png',
+  VIP7: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1797507886/bkz2up4qhpctzuesizia.png'
+};
+
+const GAMES = [
+  {
+    n: 'Garo Gems',
+    img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795423066/dknds5bgw6jzjjpb65ra.jpg', 320),
+    loadImg: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690847/kjd9msg0t24nxwmcsaba.jpg', 540),
+    bgImg: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795693941/ecylyqol9ixpv4appa0m.jpg', 540),
+    tableImg: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690858/nmokdzjlshlzghl8iulw.jpg', 640)
+  },
+  {
+    n: 'Jungle Delight',
+    img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795423069/uvxn3qi1dbgy83hhfvko.jpg', 320),
+    loadImg: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690849/rvxkry9hz38jji4qnkeb.jpg', 540),
+    bgImg: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795693940/i8rqcgphdqdzeyuxr1ix.jpg', 540),
+    tableImg: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690854/v1rneymmigb0qbwfjini.jpg', 640)
+  }
+];
+
+const JUNGLE_FRUITS = [
+  'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423065/srrxr20kgen90lxwutwn.jpg',
+  'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423065/uwfldyyooaefe7r7ooau.jpg',
+  'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423064/rnmcdjogcsjapwlkazbt.jpg',
+  'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423061/vwhsfefkukasxfaw4hcz.jpg',
+  'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423058/vphukc0v00lksw1flokj.jpg'
+].map(u => optImg(u, 140));
+
+const GARO_SYMBOLS = [
+  'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423056/ui6kw0fblhwd84yiykk3.jpg',
+  'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423056/o5ts0zkzerpvhpaequch.jpg',
+  'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423047/yqdhharjvdbr74dsnwkg.jpg',
+  'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423047/sfbki1qopqnks0009i7f.jpg',
+  'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423047/c8emlcggtmotkcbmtg2j.jpg',
+  'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423046/u8sop88nkr0q8c1qersb.jpg',
+  'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423046/w0weozilttwoty3nzlby.jpg',
+  'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423046/r1wsdg6izy0cdzu8fprc.jpg',
+  'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423046/oxoxn3dhs2f5st2joujz.jpg',
+  'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423046/cpfgm4lj4wneyhv0rzr8.jpg',
+  'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423046/fihuhmof9ngglcwljg4y.jpg',
+  'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423046/bdhwmczvlbxgy9mvmjhz.jpg',
+  'https://res.cloudinary.com/ticeqh1h/image/upload/v1795423045/bkigwsq4at2anc262xvt.jpg'
+].map(u => optImg(u, 140));
+
+const STORE_ITEMS = [
+  // 10 NEW AVATAR FRAMES
+  { id: 'fr_crown', cat: 'Frame', name: 'Crown', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1797507884/euhmvviuukjgluvai3jt.png', p7: 14000, p15: 28000, p30: 50000 },
+  { id: 'fr_famous', cat: 'Frame', name: 'Famous', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1797507883/ms4hnmv9yzm1elikdamz.png', p7: 14000, p15: 28000, p30: 50000 },
+  { id: 'fr_panda', cat: 'Frame', name: 'Panda Specs', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1797507882/vcsauwlt2coicxj1akv9.png', p7: 21000, p15: 45000, p30: 90000 },
+  { id: 'fr_beat', cat: 'Frame', name: 'Beat Bash', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1797507880/smakshhcgx8dz4h9gqxu.png', p7: 21000, p15: 45000, p30: 90000 },
+  { id: 'fr_crystal', cat: 'Frame', name: 'Crystal Petal', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1797507870/mzrwvvi9kpjyhunllv6e.png', p7: 21000, p15: 45000, p30: 90000 },
+  { id: 'fr_angel', cat: 'Frame', name: 'Angel Wings', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1797507880/wxcivsnvyrz66preilco.png', p7: 21000, p15: 45000, p30: 90000 },
+  { id: 'fr_fortune', cat: 'Frame', name: 'Star of Fortune', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1797507866/lxs7guqq0f1myeuptetx.png', p7: 30000, p15: 60000, p30: 110000 },
+  { id: 'fr_lucky', cat: 'Frame', name: 'Lucky Bless', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1797507866/fezgmgym3fhvjbxf9k4z.png', p7: 30000, p15: 60000, p30: 110000 },
+  { id: 'fr_metro', cat: 'Frame', name: 'Metropolis Lord', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1797507869/czwlvkpocaw3shh1gs31.png', p7: 21000, p15: 45000, p30: 90000 },
+  { id: 'fr_celestial', cat: 'Frame', name: 'Celestial Blue', img: 'https://res.cloudinary.com/ticeqh1h/image/upload/v1797507868/jgbbikvx2vnjm9qum70y.png', p7: 25000, p15: 52000, p30: 105000 },
+
+  // ROOM THEMES
+  { id: 'bg_n1', cat: 'Theme', name: 'Royal Gold Hall', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282771/nojognczjzionsae0ddi.jpg', 640), p7: 5000, p15: 9000, p30: 15000 },
+  { id: 'bg_n2', cat: 'Theme', name: 'Velvet Starlight', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282771/clmr1b36gsimkt7nbzvh.jpg', 640), p7: 5000, p15: 9000, p30: 15000 },
+  { id: 'bg_n3', cat: 'Theme', name: 'Neon Horizon', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282771/mvaiazlmzghpbch4qlxv.jpg', 640), p7: 5000, p15: 9000, p30: 15000 },
+  { id: 'bg_n4', cat: 'Theme', name: 'Imperial Lounge', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282771/rqqk10one5rlmxmbpi0k.jpg', 640), p7: 5000, p15: 9000, p30: 15000 },
+  { id: 'bg_n5', cat: 'Theme', name: 'Aurora Palace', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282771/hguu4fhreqq7fs6ynbhk.jpg', 640), p7: 5000, p15: 9000, p30: 15000 },
+  { id: 'bg_n6', cat: 'Theme', name: 'Midnight Majesty', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282771/zhbbpoq9fsvixduct1gt.jpg', 640), p7: 5000, p15: 9000, p30: 15000 },
+
+  // ENTRY EFFECTS
+  { id: 'ent_1', cat: 'Entry', name: 'Phantom Ride', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282841/d0rur8yeepn62oyxew0a.jpg', 240), video: optVid('https://res.cloudinary.com/ticeqh1h/video/upload/v1796283436/cppxosuehmhx6enpwiky.mp4', 480), p7: 30000, p15: 60000, p30: 120000 },
+  { id: 'ent_2', cat: 'Entry', name: 'Royal Beast', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282795/gyb6eldmahbafp158ajn.jpg', 240), video: optVid('https://res.cloudinary.com/ticeqh1h/video/upload/v1796283436/y2qeuafvvzer3m5ltm8f.mp4', 480), p7: 30000, p15: 60000, p30: 120000 },
+  { id: 'ent_3', cat: 'Entry', name: 'Celestial Arrival', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282797/tfikq8pqux3pwdwneavw.jpg', 240), video: optVid('https://res.cloudinary.com/ticeqh1h/video/upload/v1796283436/rzxlhzsafytxhjgzir43.mp4', 480), p7: 30000, p15: 60000, p30: 120000 },
+
+  // SPECIAL IDs
+  { id: 'sid_1133', cat: 'Special ID', name: '1133', val: 1133, img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796285422/q0ff8txljjdtkikl0cwu.jpg', 200), p7: 800000, p15: 800000, p30: 800000, sidStyle: { bg: 'linear-gradient(90deg,#06b6d4,#2563eb)', bd: '#67e8f9', sh: 'rgba(6,182,212,.45)', isGold: false } },
+  { id: 'sid_1188', cat: 'Special ID', name: '1188', val: 1188, img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796285422/hr8boqwvrmgkhrkwksqq.jpg', 200), p7: 800000, p15: 800000, p30: 800000, sidStyle: { bg: 'linear-gradient(90deg,#a855f7,#ec4899)', bd: '#f0abfc', sh: 'rgba(168,85,247,.45)', isGold: false } },
+  { id: 'sid_5566', cat: 'Special ID', name: '5566', val: 5566, img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796285422/xsohnfsvwyhm4ejed34d.jpg', 200), p7: 800000, p15: 800000, p30: 800000, sidStyle: { bg: 'linear-gradient(90deg,#ef4444,#b91c1c)', bd: '#fca5a5', sh: 'rgba(239,68,68,.45)', isGold: false } },
+  { id: 'sid_2211', cat: 'Special ID', name: '2211', val: 2211, img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796285422/cwuxuctj2trbwcx1pqas.jpg', 200), p7: 800000, p15: 800000, p30: 800000, sidStyle: { bg: 'linear-gradient(90deg,#10b981,#047857)', bd: '#6ee7b7', sh: 'rgba(16,185,129,.45)', isGold: false } },
+  { id: 'sid_3333', cat: 'Special ID', name: '3333', val: 3333, img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796285422/aqqkbp3eahwuvp26xqqj.jpg', 200), p7: 1200000, p15: 1200000, p30: 1200000, sidStyle: { bg: 'linear-gradient(90deg,#fde047,#f59e0b)', bd: '#fef08a', sh: 'rgba(250,204,21,.6)', isGold: true } }
+];
+
+const COIN_PACKAGES = [['1k', '25 ETB'], ['2k', '50 ETB'], ['5k', '100 ETB'], ['10k', '200 ETB'], ['20k', '400 ETB'], ['30k', '600 ETB'], ['50k', '1,000 ETB'], ['100k', '2,000 ETB']];
+const ADMIN_PAY_ACCOUNTS = [['CBE', '1000568384257'], ['Telebirr', '0977006155'], ['Ebirr', '0977006155'], ['Awash Bank', '014251764896800'], ['Cooperative Bank', '1042300228017'], ['Abyssinia Bank', '257638103']];
+
+const VIP_LEVELS = [
+  { lv: 'Trial', price: 9900, daily: 1500, days: 3, privs: 10 },
+  { lv: 'VIP1', price: 51000, daily: 2000, days: 30, privs: 11, frameImg: VIP_FRAME_IMAGES.VIP1 },
+  { lv: 'VIP2', price: 96000, daily: 3500, days: 30, privs: 12, frameImg: VIP_FRAME_IMAGES.VIP2 },
+  { lv: 'VIP3', price: 240000, daily: 8500, days: 30, privs: 16, frameImg: VIP_FRAME_IMAGES.VIP3 },
+  { lv: 'VIP4', price: 750000, daily: 26000, days: 30, privs: 18, frameImg: VIP_FRAME_IMAGES.VIP4 },
+  { lv: 'VIP5', price: 2400000, daily: 83000, days: 30, privs: 19, frameImg: VIP_FRAME_IMAGES.VIP5 },
+  { lv: 'VIP6', price: 5400000, daily: 185000, days: 30, privs: 19, frameImg: VIP_FRAME_IMAGES.VIP6 },
+  { lv: 'VIP7', price: 9800000, daily: 350000, days: 30, privs: 19, frameImg: VIP_FRAME_IMAGES.VIP7 }
+];
+const VIP_PRIV_ICONS = [['🪙', 'Daily Coins'], ['💬', 'Room Bullet'], ['👮', 'More Admin'], ['👋', 'Greeting Limit'], ['➕', 'Following+'], ['🏅', 'VIP Badge'], ['🟢', 'Online User'], ['👑', 'Entry Tag'], ['✨', 'Entrance FX'], ['🫧', 'Chat Bubble'], ['🪽', 'Profile Wings'], ['🪪', 'Profile Card'], ['🖼️', 'Profile Frame'], ['🛡️', 'Anti-Kick'], ['🎭', 'Mystery Man'], ['🎧', 'Support'], ['🌍', 'Global Tag'], ['📢', 'Global Bullet'], ['🎁', 'VIP Gift']];
+const BADGE_LIST = [
+  { id: 'rising', ico: '🌟', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690840/vrcvoq6syd665bqyaub7.jpg', 120), name: 'Rising Star' },
+  { id: 'star_host', ico: '🎙️', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690843/fgzv9uiic0fpgyj1pas2.jpg', 120), name: 'Star Host' },
+  { id: 'bronze_ag', ico: '🥉', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690845/xt906cqnrzhzfvnsv8el.jpg', 120), name: 'Bronze Agent' },
+  { id: 'silver_ag', ico: '🥈', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690846/pvgeostkn8oyzgax4sr2.jpg', 120), name: 'Silver Agent' },
+  { id: 'gold_ag', ico: '🥇', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1795690847/xylaeqjum7mykoivx8ne.jpg', 120), name: 'Gold Agent' },
+  { id: 'pk', ico: '⚔️', name: 'PK Conqueror' }, { id: 'cp', ico: '💖', name: 'CP Love' }, { id: 'gvip', ico: '🎰', name: 'G-VIP' }, { id: 'wc26', ico: '⚽', name: 'WorldCup 2026' }
+];
+const SEAT_4D_EMOJIS = ['😂', '😭', '😍', '😘', '😁', '🤣', '😡', '☺️', '😋', '🥳', '😎', '🤪', '😜', '🥸', '🤩', '🥰', '🥺', '🤯', '🤫', '🫠', '😈', '🤠'];
+const AGENCY_TIERS = [{ lv: 'S', req: 150000000, rate: 20 }, { lv: 'A', req: 50000000, rate: 16 }, { lv: 'B', req: 10000000, rate: 12 }, { lv: 'C', req: 2000000, rate: 8 }, { lv: 'D', req: 0, rate: 4 }];
+
+const I18N = {
+  en: { tagline: 'Share your moments with the world', sign_google: 'Sign in with Google', create_acc: 'Sign in with Mail', login_id: 'Log in with account', terms_note: 'By continuing you agree to our', follow: 'Follow', party: 'Party', ranking: 'Ranking', events_center: 'Events Center', moment: 'Moment', topic: 'Topic', more: 'More ›', games: 'Games', chest: 'Chest', store: 'Store', message: 'Message', all: 'All', unread: 'Unread', nav_home: 'Room', nav_moment: 'Moment', nav_game: 'Game', nav_inbox: 'Message', nav_me: 'Me', setting: 'Setting', acc_mgr: 'Account Manager', msg_set: 'Message Settings', lang_set: 'Language Setting', net_line: 'Network Line', priv_set: 'Privilege settings', blocked_users: 'Blocked Users', clear_cache: 'Clear Cache', about_us: 'About Us', del_acc: 'Delete Account', sign_out: 'Sign Out', acc_set: 'Account Settings', diamonds: 'Diamonds', diamond_bal: 'Diamond Balance', details: 'Details', cash_out: 'Cash out', exchange: 'Exchange', transfer: 'Transfer', cur_type: 'Currency Type', pay_method: 'Payment Method', withdraw: 'Withdraw', task_center: 'Task Center', recharge: 'Recharge', invitation: 'Invitation', backpack: 'Backpack', level: 'Level', task: 'Task', host_center: 'Host Center', agency: 'Agency', coin_seller: 'Coin Seller', support: 'Support', coins: 'Coins', followers: 'Followed', following: 'Following', friends: 'Friends', no_rooms: 'No rooms yet — Tap 🎙 to open a party!', no_follow_rooms: 'No rooms from people you follow', say_hello: 'Say Hello', refresh_ok: 'Refresh Success' },
+  am: { tagline: 'ጊዜዎን ከዓለም ጋር ያጋሩ', sign_google: 'በGoogle ይግቡ', create_acc: 'በኢሜል ይግቡ', login_id: 'በID ይግቡ', terms_note: 'በመቀጠልዎ ተስማምተዋል', follow: 'የምከተላቸው', party: 'ፓርቲ', ranking: 'ደረጃ', events_center: 'የክስተት ማዕከል', moment: 'ሞመንት', topic: 'ርዕስ', more: 'ተጨማሪ ›', games: 'ጌሞች', chest: 'ሳጥን', store: 'መደብር', message: 'መልዕክት', all: 'ሁሉም', unread: 'ያልተነበቡ', nav_home: 'ሩም', nav_moment: 'ሞመንት', nav_game: 'ጌም', nav_inbox: 'መልዕክት', nav_me: 'እኔ', setting: 'ቅንብር', acc_mgr: 'የአካውንት ቅንብር', msg_set: 'የመልዕክት ቅንብር', lang_set: 'የቋንቋ ቅንብር', net_line: 'የኔትወርክ መስመር', priv_set: 'የልዩነት ቅንብር', blocked_users: 'የታገዱ ሰዎች', clear_cache: 'ካሽ አጽዳ', about_us: 'ስለ እኛ', del_acc: 'አካውንት ሰርዝ', sign_out: 'ውጣ', acc_set: 'የአካውንት ቅንብሮች', diamonds: 'ዳይመንድ', diamond_bal: 'የዳይመንድ ቀሪ ሂሳብ', details: 'ዝርዝር', cash_out: 'ወጪ አድርግ', exchange: 'ቀይር', transfer: 'ላክ', cur_type: 'የገንዘብ አይነት', pay_method: 'የክፍያ ዘዴ', withdraw: 'አውጣ', task_center: 'የታስክ ማዕከል', recharge: 'ኮይን ግዛ', invitation: 'ግብዣ', backpack: 'ቦርሳ', level: 'ደረጃ', task: 'ታስክ', host_center: 'የሆስት ማዕከል', agency: 'ኤጀንሲ', coin_seller: 'ኮይን ሻጭ', support: 'ድጋፍ', coins: 'ኮይን', followers: 'ተከታዮች', following: 'የምከተላቸው', friends: 'ጓደኞች', no_rooms: 'ምንም ፓርቲ የለም — 🎙 በመንካት ፓርቲ ይክፈቱ!', no_follow_rooms: 'የሚከተሏቸው ሰዎች ክፍል የለም', say_hello: 'ሰላም በሉ', refresh_ok: 'በተሳካ ሁኔታ ታድሷል' },
+  ar: { tagline: 'شارك لحظاتك مع العالم', sign_google: 'تسجيل الدخول بـ Google', create_acc: 'الدخول بالبريد', login_id: 'الدخول بالمعرف', terms_note: 'بالمتابعة أنت توافق على', follow: 'متابعة', party: 'غرف', ranking: 'الترتيب', events_center: 'مركز الفعاليات', moment: 'لحظات', topic: 'مواضيع', more: 'المزيد ›', games: 'ألعاب', chest: 'صندوق', store: 'المتجر', message: 'الرسائل', all: 'الكل', unread: 'غير مقروء', nav_home: 'الغرف', nav_moment: 'لحظات', nav_game: 'ألعاب', nav_inbox: 'الرسائل', nav_me: 'حسابي', setting: 'الإعدادات', acc_mgr: 'إدارة الحساب', msg_set: 'إعدادات الرسائل', lang_set: 'إعدادات اللغة', net_line: 'خط الشبكة', priv_set: 'إعدادات الخصوصية', blocked_users: 'المحظورون', clear_cache: 'مسح الذاكرة', about_us: 'معلومات عنا', del_acc: 'حذف الحساب', sign_out: 'تسجيل الخروج', acc_set: 'إعدادات الحساب', diamonds: 'الماس', diamond_bal: 'رصيد الماس', details: 'التفاصيل', cash_out: 'سحب', exchange: 'استبدال', transfer: 'تحويل', cur_type: 'نوع العملة', pay_method: 'طريقة الدفع', withdraw: 'سحب', task_center: 'مركز المهام', recharge: 'شحن', invitation: 'دعوة', backpack: 'الحقيبة', level: 'المستوى', task: 'المهام', host_center: 'مركز المضيف', agency: 'الوكالة', coin_seller: 'بائع العملات', support: 'الدعم', coins: 'عملات', followers: 'المتابِعون', following: 'تتابع', friends: 'الأصدقاء', no_rooms: 'لا توجد غرف!', no_follow_rooms: 'لا توجد غرف لمن تتابعهم', say_hello: 'قل مرحباً', refresh_ok: 'تم التحديث' }
+};
+
+let appLang = localStorage.getItem('lv_lang') || 'system';
+let msgPrefs = (() => { try { return JSON.parse(localStorage.getItem('lv_msgprefs') || 'null') || { banner: true, sound: true, vibe: true }; } catch { return { banner: true, sound: true, vibe: true }; } })();
+let netLine = localStorage.getItem('lv_line') || 'Line 1';
+let detectedCountry = 'ET', detectedCountryName = 'Ethiopia';
+
+function getLangCode() { if (appLang !== 'system') return I18N[appLang] ? appLang : 'en'; const n = (navigator.language || 'en').slice(0, 2); return I18N[n] ? n : 'en'; }
+function t(key) { const c = getLangCode(); return (I18N[c] && I18N[c][key]) || I18N.en[key] || key; }
+function applyLanguage() {
+  const code = getLangCode(); document.documentElement.lang = code; document.documentElement.dir = code === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = t(el.dataset.i18n); });
+  const si = $('#sayIn'); if (si) si.placeholder = t('say_hello');
+  const cl = $('#curLangLabel'); if (cl) cl.textContent = appLang === 'system' ? 'Follow System' : appLang === 'am' ? 'አማርኛ' : appLang === 'ar' ? 'العربية' : 'English';
+  const nl = $('#curLineLabel'); if (nl) nl.textContent = netLine;
+}
+
+function ensureLoginVideo() { const v = $('#lgBgVideo'); if (v) { v.muted = true; v.playsInline = true; if (v.paused) v.play().catch(() => {}); } }
+document.addEventListener('DOMContentLoaded', () => {
+  ensureLoginVideo();
+  if (localStorage.getItem('lv_has_uid') !== '1') {
+    const n = document.getElementById('nameScreen');
+    if (n && !document.querySelector('.screen.active')) { n.classList.add('active'); window.__hideSplash?.(); }
+  }
+});
+document.addEventListener('pointerdown', ensureLoginVideo, { once: true });
+
+async function detectNetworkCountry() {
+  const endpoints = [
+    async () => { const r = await fetch('https://ipwho.is/', { cache: 'no-store' }); const d = await r.json(); return d?.success !== false && d?.country_code ? { code: d.country_code, name: d.country } : null; },
+    async () => { const r = await fetch('https://ipapi.co/json/', { cache: 'no-store' }); const d = await r.json(); return d?.country_code ? { code: d.country_code, name: d.country_name } : null; },
+    async () => { const r = await fetch('https://api.country.is/', { cache: 'no-store' }); const d = await r.json(); return d?.country ? { code: d.country, name: '' } : null; }
+  ];
+  for (const fn of endpoints) {
+    try {
+      const res = await fn();
+      if (res && res.code) {
+        detectedCountry = String(res.code).toUpperCase();
+        detectedCountryName = res.name || countryName(detectedCountry);
+        if (me && !me.countryLockedByAdmin && me.country !== detectedCountry) {
+          db.collection('users').doc(me.uid).update({ country: detectedCountry, countryName: detectedCountryName }).catch(() => {});
+        }
+        return;
+      }
+    } catch {}
+  }
+}
+setTimeout(detectNetworkCountry, 900);
+
+let audioCtx = null;
+function playSFX(type = 'msg') {
+  if (!msgPrefs.sound) return;
+  if (msgPrefs.vibe && navigator.vibrate) navigator.vibrate(type === 'gift' || type === 'win' ? [35, 25, 45] : 20);
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+    if (!audioCtx) audioCtx = new AC(); if (audioCtx.state === 'suspended') audioCtx.resume();
+    const now = audioCtx.currentTime, notes = type === 'gift' ? [523, 659, 784, 1046] : type === 'win' ? [587, 740, 880, 1175] : type === 'coin' ? [988, 1319] : [784, 988];
+    notes.forEach((f, i) => { const o = audioCtx.createOscillator(), g = audioCtx.createGain(); o.type = type === 'gift' || type === 'win' ? 'triangle' : 'sine'; o.frequency.setValueAtTime(f, now + i * 0.05); g.gain.setValueAtTime(0.08, now + i * 0.05); g.gain.exponentialRampToValueAtTime(0.001, now + i * 0.05 + 0.14); o.connect(g); g.connect(audioCtx.destination); o.start(now + i * 0.05); o.stop(now + i * 0.05 + 0.15); });
+  } catch {}
+}
+
+firebase.initializeApp(firebaseConfig);
+const auth = firebase.auth(), db = firebase.firestore();
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+
+let agoraLoadPromise = null;
+function ensureAgoraSDK() {
+  if (typeof AgoraRTC !== 'undefined') return Promise.resolve(true);
+  if (agoraLoadPromise) return agoraLoadPromise;
+  agoraLoadPromise = new Promise(res => {
+    const sc = document.createElement('script');
+    sc.src = 'https://download.agora.io/sdk/release/AgoraRTC_N-4.24.8.js';
+    sc.async = true;
+    sc.onload = () => res(true);
+    sc.onerror = () => { agoraLoadPromise = null; res(false); };
+    document.head.appendChild(sc);
+  });
+  return agoraLoadPromise;
+}
+
+const LAYOUTS = { 9: [1, 4, 4], 12: [6, 6], 16: [1, 5, 5, 5], 18: [6, 6, 6], 20: [2, 6, 6, 6], 24: [6, 6, 6, 6], 25: [1, 6, 6, 6, 6], 30: [6, 6, 6, 6, 6] };
+const COUNTRIES = [{ code: 'ALL', name: 'All', flag: '🌍' }, { code: 'ET', name: 'Ethiopia', flag: '🇪🇹' }, { code: 'US', name: 'USA', flag: '🇺🇸' }, { code: 'SA', name: 'Saudi Arabia', flag: '🇸🇦' }, { code: 'AE', name: 'UAE', flag: '🇦🇪' }, { code: 'GH', name: 'Ghana', flag: '🇬🇭' }, { code: 'KE', name: 'Kenya', flag: '🇰🇪' }, { code: 'NG', name: 'Nigeria', flag: '🇳🇬' }, { code: 'GB', name: 'UK', flag: '🇬🇧' }, { code: 'PH', name: 'Philippines', flag: '🇵🇭' }, { code: 'IN', name: 'India', flag: '🇮🇳' }, { code: 'ZW', name: 'Zimbabwe', flag: '🇿🇼' }, { code: 'RW', name: 'Rwanda', flag: '🇷🇼' }, { code: 'ZA', name: 'South Africa', flag: '🇿🇦' }];
+
+const logoHTML = (k, fb = '') => PAY_LOGOS[k] ? `<img src="${PAY_LOGOS[k]}" alt="${esc(k)}">` : esc(fb);
+// Ethiopia uses Ethiopian Flag 🇪🇹 directly on Currency Type!
+const CURRENCIES = [
+  { code: 'ETB', name: 'Ethiopia', flag: '🇪🇹', logoKey: '', rate: 180, unit: 'ETB', methods: [
+    { id: 'CBE', name: 'CBE', badge: 'ETB', feePct: 3, feeFixed: 0, logo: '🏛️', logoKey: 'CBE', fields: ['fullName', 'phone', 'account'] },
+    { id: 'Telebirr', name: 'Telebirr', badge: 'ETB', feePct: 3, feeFixed: 0, logo: '📱', logoKey: 'TELEBIRR', fields: ['fullName', 'phone'] },
+    { id: 'Ebirr', name: 'Ebirr', badge: 'ETB', feePct: 3, feeFixed: 0, logo: '💚', logoKey: 'EBIRR', fields: ['fullName', 'phone'] },
+    { id: 'Awash Bank', name: 'Awash Bank', badge: 'ETB', feePct: 3, feeFixed: 0, logo: '🟠', logoKey: 'AWASH', fields: ['fullName', 'phone', 'account'] },
+    { id: 'Abyssinia Bank', name: 'Abyssinia Bank', badge: 'ETB', feePct: 3, feeFixed: 0, logo: '🌟', logoKey: 'ABYSSINIA', fields: ['fullName', 'phone', 'account'] },
+    { id: 'Cooperative Bank of Oromia', name: 'Cooperative Bank of Oromia', badge: 'ETB', feePct: 3, feeFixed: 0, logo: '🔷', logoKey: 'COOP', fields: ['fullName', 'phone', 'account'] },
+    { id: 'Dashen Bank', name: 'Dashen Bank', badge: 'ETB', feePct: 3, feeFixed: 0, logo: '🟦', logoKey: 'DASHEN', fields: ['fullName', 'phone', 'account'] }
+  ] },
+  { code: 'USDT', name: 'USDT', flag: '₮', logoKey: 'USDT', rate: 1, unit: 'USDT', methods: [{ id: 'USDT-TRC20', name: 'USDT (TRC20)', badge: 'USDT', feePct: 1, feeFixed: 1, logo: '₮', logoKey: 'USDT', fields: ['wallet'] }] },
+  { code: 'Epay-USD', name: 'Epay-USD', flag: '🇪', logoKey: 'EPAY', rate: 1, unit: 'Epay-USD', methods: [{ id: 'EPAY', name: 'Epay', badge: 'Epay-USD', feePct: 2, feeFixed: 0, logo: '💳', logoKey: 'EPAY', fields: ['wallet'] }] },
+  { code: 'BINANCE-USDT', name: 'BINANCE-USDT', flag: '🟡', logoKey: 'BINANCE', rate: 1, unit: 'BINANCE-USDT', methods: [{ id: 'BINANCE', name: 'BINANCE', badge: 'BINANCE-USDT', feePct: 2, feeFixed: 0.4, logo: '🟡', logoKey: 'BINANCE', fields: ['binance'] }] }
+];
+
+const HOST_TIERS = [{ lv: 'S', req: 50000000, rate: 180000 }, { lv: 'A', req: 20000000, rate: 90000 }, { lv: 'B', req: 10000000, rate: 75000 }, { lv: 'C', req: 7000000, rate: 54000 }, { lv: 'D', req: 4000000, rate: 43000 }, { lv: 'E', req: 2000000, rate: 27000 }, { lv: 'F', req: 1200000, rate: 18000 }, { lv: 'G', req: 900000, rate: 13500 }, { lv: 'H', req: 300000, rate: 5000 }, { lv: 'I', req: 150000, rate: 3000 }, { lv: 'J', req: 50000, rate: 1200 }, { lv: 'K', req: 24000, rate: 600 }, { lv: 'L', req: 0, rate: 250 }];
+const DAILY_HOST_TASKS = [{ id: 'g_elephant', ico: '🐘', title: 'Receive a Lusi Elephant Gift', target: 1, reward: 10 }, { id: 'g_kitty', ico: '✈️', title: 'Receive a Boeing Kitty Gift', target: 1, reward: 50 }, { id: 'g_hammer', ico: '🔨', title: 'Receive a Crystal Bottle Gift', target: 1, reward: 1000 }, { id: 'g_castle', ico: '🏰', title: 'Receive a Crystal Fast Gift', target: 1, reward: 5000 }, { id: 'earn_1m', ico: '💎', title: '1M Diamond Earnings', target: 1000000, reward: 20000 }, { id: 'earn_2m', ico: '💎', title: '2M Diamond Earnings', target: 2000000, reward: 40000 }];
+
+// 4 MOMENT TOPIC PHOTOS (NO EMOJIS!)
+const TOPICS = [
+  { id: 'wc2026', title: 'World Cup 2026', desc: 'Live match chat & predictions', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797536117/o0icmdqitejcfgvmwnzu.jpg', 160) },
+  { id: 'friends', title: 'Make new friends', desc: 'Meet cool people by voice', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797535583/rwp5w3bbd8cswnscbkdy.jpg', 160) },
+  { id: 'newbie', title: 'Newbie seeking help', desc: 'Get answers and tips', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797536117/qbry9ckmskmxky1mgch8.jpg', 160) },
+  { id: 'ethiopia', title: 'Ethiopian Vibe', desc: 'Music, coffee talk & chill', img: optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797535610/exi9km2ng7qgdka1vegh.jpg', 160) }
+];
+
+const VIDEO_GIFTS = [
+  ['Imperial Dragon', 50000, '🐉', 'NEW', optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282798/zmwyroylifhfvarwzvt9.jpg', 140), optVid('https://res.cloudinary.com/ticeqh1h/video/upload/v1796288374/rbbjjt1jsrpai78f56ok.mp4', 480)],
+  ['Golden Phoenix', 100000, '🦅', 'NEW', optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282791/nkaddv7irkw3zaony2fo.jpg', 140), optVid('https://res.cloudinary.com/ticeqh1h/video/upload/v1796288375/ecpbsjabd4ozoogbgdym.mp4', 480)],
+  ['Royal Supercar', 250000, '🏎️', 'HOT', optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282787/xuajzhep7psvw75gvvhw.jpg', 140), optVid('https://res.cloudinary.com/ticeqh1h/video/upload/v1796288372/krelr2ciiiw46fdzwyqt.mp4', 480)],
+  ['Grand Palace', 500000, '🏰', 'VIP', optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282791/nrlkxidw4vtjsyxmtvpw.jpg', 140), optVid('https://res.cloudinary.com/ticeqh1h/video/upload/v1796288371/zjs0sptnfletpmcdamlw.mp4', 480)]
+];
+
+// GIFTS CATALOG WITH NEW PNGS + GAMBLE/SILENT/VIRAL FLAGS:
+// tuple: [name, price, iconEmoji, badge, imgUrl, videoUrl, flagsObj]
+const GIFTS = {
+  Hot: [
+    ['Lollipop', 10, '🍭', 'LUCK', optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797507861/gnozlunwuwslosqbmtig.png', 140), '', { gamble: true }],
+    ['Crystal Bottle', 20, '🍾', 'LUCK', optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797507863/fgrmof6z3j75jj7vdha9.png', 140), '', { gamble: true }],
+    ['Hot Dragon', 500, '🐉', 'HOT', optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797507862/ofocr3n6obx6ogvtr54a.png', 140), '', { fullScreen: true }],
+    ['Crystal Fast', 2500, '🏰', 'HOT', optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797507863/fbufml2dqgmwt3qot59z.png', 140), '', { fullScreen: true }],
+    ['Boeing Kitty', 10000, '✈️', 'NEW', optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797507864/yhqirduigxlm5pyypwot.png', 140), '', { fullScreen: true }],
+    ...VIDEO_GIFTS,
+    ['Lusi Elephant', 10, '🐘'], ['Crown', 10000, '👑'], ['Money Gun', 30000, '💸']
+  ],
+  Lucky: [
+    ['Lollipop', 10, '🍭', 'LUCK', optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797507861/gnozlunwuwslosqbmtig.png', 140), '', { gamble: true }],
+    ['Crystal Bottle', 20, '🍾', 'LUCK', optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797507863/fgrmof6z3j75jj7vdha9.png', 140), '', { gamble: true }],
+    ['Lucky Box', 1000, '🎁', 'VIRAL', ASSETS_NEW.luckyGift, '', { viral: true }],
+    ['Capiz', 20, '🐚', 'LUCK', '', '', { gamble: true }],
+    ['Gold bar', 100, '🪙', 'LUCK', '', '', { gamble: true }],
+    ['Trumpet', 5, '📯', 'LUCK', '', '', { gamble: true }],
+    ['Star', 50, '⭐', 'LUCK', '', '', { gamble: true }],
+    ['Beer', 70, '🍻', 'LUCK', '', '', { gamble: true }]
+  ],
+  Luxury: [
+    ['Boeing Kitty', 10000, '✈️', 'NEW', optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797507864/yhqirduigxlm5pyypwot.png', 140), '', { fullScreen: true }],
+    ['Crystal Fast', 2500, '🏰', 'HOT', optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797507863/fbufml2dqgmwt3qot59z.png', 140), '', { fullScreen: true }],
+    ...VIDEO_GIFTS
+  ],
+  'G-Coin': [
+    ['G-Turbine', 10, '🌀', 'SILENT', ASSETS_NEW.turbineGift, '', { gamble: true, silent: true, useGcoin: true }],
+    ['Lollipop', 10, '🍭', 'LUCK', optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1797507861/gnozlunwuwslosqbmtig.png', 140), '', { gamble: true, silent: true, useGcoin: true }]
+  ],
+  Intimacy: [['Red Rose', 10, '🌹'], ['Love Letter', 99, '💌'], ['Couple Ring', 520, '💍'], ['Forever Heart', 1314, '💖']]
+};
+
+const TAGS = ['Emotion', 'Chatting', 'Music', 'Friends', 'Fitness', 'Lifestyle', 'Fashion'];
+const ICONS = { mail: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3.5 8.5 12 14l8.5-5.5"/></svg>', bell: '<svg viewBox="0 0 24 24"><path d="M6 17h12l-1.6-2.2V10a4.4 4.4 0 0 0-8.8 0v4.8z"/><path d="M10 20a2 2 0 0 0 4 0"/></svg>', doc: '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M9 9h6M9 13h4"/></svg>', head: '<svg viewBox="0 0 24 24"><path d="M5 14v-2a7 7 0 0 1 14 0v2"/><rect x="3.5" y="13" width="3.5" height="5.5" rx="1.6"/><rect x="17" y="13" width="3.5" height="5.5" rx="1.6"/><path d="M19 18.5c0 1.8-1.8 2.8-4.5 2.8"/></svg>' };
+const DM_EMOJIS = ['😊', '😂', '❤️', '🔥', '👍', '🎉', '🙌', '🥳', '😎', '🙏', '💐', '🎁', '☕', '🤩'];
+const DM_QUICK = ['ሰላም 👋', 'እንዴት ነህ?', 'ፓርቲ ግባ 🎙️', 'አመሰግናለሁ 🙏', 'ኮይን መግዛት እፈልጋለሁ 💰'];
+
+const loadJSON = (k, def) => { try { return JSON.parse(localStorage.getItem(k) || 'null') ?? def; } catch { return def; } };
+let me = null, usersCache = [], rooms = [], claimedSpecialIds = {}, withdrawals = [], moments = [], topicPostsMap = {}, dmThreads = [], activeDmMsgs = [], gameWins = [], agencyRequests = [], invitationsList = [];
+let follows = loadJSON('lv_follow_cache', []);
+let cur = null, screen = 'lobby', backStack = [], tab = 'home', homeTab = 'party', momentTab = 'all';
+let inFilter = 'all', ptTab = 'cash', pdTab = 'all', tkTab = 'host', admTab = 'processing', connTab = 'following';
+let csTab = 'transfer', csSalesMethod = 'User', csPayMethod = 'Binance', lvTab = 'wealth', stTab = 'Frame', vipIdx = 1, rkTab = 'Gift', rkPeriod = 'Today', grkTab = 'coin', upTab = 'Profile';
+let csCheckedUser = null, csCheckedErr = '', csPresetRecharge = 990000, csPresetExchange = 1000000;
+let rcSellerCountry = 'ET', binancePackLabel = 'Senior Seller Upgrade ($500)', binanceUsdAmt = 500;
+let agInviteMode = 'host', agCheckedUser = null, agListTab = '';
+let admEditingUser = null;
+let country = 'ALL', searchQ = '', giftTab = 'Hot', giftIdx = null, giftTarget = '';
+let pendingAvatar = '', pendingMomentImg = '', profileNext = '', banI = 0, banPausedUntil = 0, mini = false, chatTab = 'all', lastSeatSig = '';
+let draft = { cover: '', tag: 'Emotion', mic: 'free', seats: 9 };
+let selCurCode = 'ETB', selMethodId = '', hideFrozen = false, activePeerUid = null, activeTopicId = 'wc2026', viewingProfileUid = null, connTargetUid = null, viewingMomentId = null;
+let trUnitsStr = '', trMethod = 'user', spinStake = 100, spinWheelDeg = 0, isWheelSpinning = false;
+let dmRecTimer = null, dmRecSecs = 0, dmRecRecorder = null, dmRecChunks = [];
+let lastGiftSend = null, comboTimer = null, comboCount = 0, inflightCoinDelta = 0;
+let seenGiftIds = new Set(), seenEntryIds = new Set(), seenMsgTimes = new Set(), seenWithdrawIds = new Set(), lastCleanRoomAt = 0, dismissedHostInvTs = 0, luckyTimerIv = null;
+let pendingJoinRoomId = null, activeGameName = 'Garo Gems', activeBet = 100, garoEx = false, jungleFreeSpins = 0, gameAuto = false, gameTurbo = false, gameAutoTimer = null, storeBuyItemObj = null, storeBuyDays = 30;
+let faceStream = null, faceStep = 0, faceCb = null, fxVideoTimer = null, deferredInstallPrompt = null, updateTimer = null, activeSpeakers = {};
+
+let unsubMe = null, unsubUsers = null, unsubRooms = null, unsubSpecialIds = null, unsubWithdraws = null, unsubMoments = null, unsubTopic = null, unsubThreads = null, unsubDmMsgs = null, unsubWins = null, unsubAgReqs = null, unsubInvites = null;
+let agoraClient = null, localAudioTrack = null, localMusicTrack = null, agoraJoinedRoom = null;
+
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = n => Number(n || 0).toLocaleString('en-US');
+
+// PROFILE COINS & DIAMONDS: < 100M normal full digits (100000, 1000000), >= 100M M, >= 1B B!
+const cfmt = n => {
+  const v = Math.floor(Number(n || 0));
+  if (v >= 1e9) return (v / 1e9).toFixed(1).replace(/\.0$/, '') + 'B';
+  if (v >= 1e8) return (v / 1e6).toFixed(1).replace(/\.0$/, '') + 'M';
+  return String(v);
+};
+// SEAT HEAT: < 10K exact (5940), >= 10K 10.0K, 10.1K, 29.3K, 100K
+const k1 = n => {
+  const v = Math.floor(Number(n || 0));
+  if (v < 10000) return String(v);
+  const k = Math.floor(v / 100) / 10;
+  return (k % 1 === 0 ? k.toFixed(0) : k.toFixed(1)) + 'K';
+};
+
+const two = n => String(n).padStart(2, '0');
+const dayKey = (ts = Date.now()) => { const d = new Date(ts); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`; };
+const monthKey = (ts = Date.now()) => { const d = new Date(ts); return `${d.getFullYear()}-${two(d.getMonth() + 1)}`; };
+const clock = ts => new Date(ts).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+const stamp = ts => { const d = new Date(ts); return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())} ${two(d.getHours())}:${two(d.getMinutes())}:${two(d.getSeconds())}`; };
+const chatTime = ts => { const d = new Date(ts), hm = `${two(d.getHours())}:${two(d.getMinutes())}`; return d.toDateString() === new Date().toDateString() ? hm : `${two(d.getMonth() + 1)}-${two(d.getDate())} ${hm}`; };
+const isAdmin = (u = me) => !!(u && (u.uid === ADMIN_UID || String(u.email || '').toLowerCase() === ADMIN_EMAIL));
+const isSeller = (u = me) => !!(u && (isAdmin(u) || u.sellerTier === 'senior' || u.sellerTier === 'standard' || u.sellerTier === 'beginner' || Number(u.totalRechargedUsd || 0) >= 200));
+const sellerTierOf = (u = me) => isAdmin(u) ? 'senior' : (u?.sellerTier || (Number(u?.totalRechargedUsd || 0) >= 200 ? 'standard' : ''));
+const room = id => rooms.find(r => r.id === id);
+
+function countryFlagEmoji(code) { const c = String(code || '').toUpperCase(); if (c === 'ALL' || !/^[A-Z]{2}$/.test(c)) return '🌍'; return String.fromCodePoint(127397 + c.charCodeAt(0), 127397 + c.charCodeAt(1)); }
+const flagOf = code => { const f = COUNTRIES.find(c => c.code === String(code || '').toUpperCase()); return f ? f.flag : countryFlagEmoji(code); };
+const countryName = code => { const c = String(code || '').toUpperCase(), f = COUNTRIES.find(x => x.code === c); if (f) return f.name; try { return new Intl.DisplayNames(['en'], { type: 'region' }).of(c) || c; } catch { return c || 'Ethiopia'; } };
+const layoutOf = n => (LAYOUTS[n] ? n : 9);
+const seatLabel = n => `${n} Seats${LAYOUTS[n][0] === 1 ? ' (Host Mic)' : ''}`;
+const dmKey = (a, b) => [a, b].sort().join('_');
+
+function isUserOnline(u) { if (!u) return false; if (me && u.uid === me.uid) return navigator.onLine && u.online !== false; return u.online !== false && !!u.lastSeen && (Date.now() - Number(u.lastSeen) < 55000); }
+function presenceBadgeHTML(u) { return isUserOnline(u) ? '<span class="st-pill st-ok">● Online</span>' : '<span class="st-pill st-off">● Offline</span>'; }
+function activePeopleCount(r) {
+  if (!r) return 0; const uids = new Set();
+  (r.seats || []).forEach(s => { if (!s) return; const u = findUser(s.uid); if (!u || isUserOnline(u)) uids.add(s.uid); });
+  Object.entries(r.viewerMap || {}).forEach(([uid, ts]) => { if (Date.now() - Number(ts || 0) < 60000) { const u = findUser(uid); if (!u || isUserOnline(u)) uids.add(uid); } });
+  return uids.size;
+}
+function idBadgeHTML(u, prefix = 'ID:') {
+  if (!u) return `${prefix}—`;
+  const st = u.specialIdColor;
+  if (st && st.bg) return `<span class="sid-badge ${st.isGold ? 'sid-gold' : ''}" style="--sid-bg:${st.bg};--sid-bd:${st.bd};--sid-sh:${st.sh}">${prefix}${esc(u.num || '—')}</span>`;
+  return `<span>${prefix}${esc(u.num || '—')}</span>`;
+}
+
+// LEVEL SYSTEM 1 TO 132 (100M+ STEEP PAST LV 5, FASTER SUB-CHILD CURVE)
+function levelThreshold(lv, isSubChild = false) {
+  if (lv <= 1) return 0;
+  if (lv <= 5) return (lv - 1) * 25000;
+  const base = 100000 + Math.pow(lv - 4, 3.35) * 420;
+  return Math.floor(isSubChild ? base * 0.78 : base);
+}
+function calcLevel(xp = 0, isSubChild = false) {
+  let lv = 1;
+  for (let l = 2; l <= 132; l++) { if (xp >= levelThreshold(l, isSubChild)) lv = l; else break; }
+  const c = levelThreshold(lv, isSubChild), nx = lv < 132 ? levelThreshold(lv + 1, isSubChild) : c;
+  return { lv, xp, need: Math.max(0, nx - xp), pct: lv >= 132 ? 100 : Math.min(100, Math.round(((xp - c) / Math.max(1, nx - c)) * 100)) };
+}
+function charmCrownSlots(lv) { return lv >= 40 ? 9 : lv >= 30 ? 6 : lv >= 20 ? 4 : lv >= 15 ? 3 : lv >= 10 ? 2 : 1; }
+function agentTierOf(p = 0) { return AGENCY_TIERS.find(x => p >= x.req) || AGENCY_TIERS[4]; }
+
+function getActiveFrameImg(u) {
+  if (!u) return '';
+  const now = Date.now();
+  if (u.equippedFrame && (!u.frameExpiry || u.frameExpiry > now)) {
+    const it = STORE_ITEMS.find(x => x.id === u.equippedFrame);
+    if (it && it.img) return it.img;
+  }
+  if (u.vipLevel && (!u.vipExp || u.vipExp > now) && VIP_FRAME_IMAGES[u.vipLevel]) {
+    return VIP_FRAME_IMAGES[u.vipLevel];
+  }
+  return '';
+}
+
+function getAgencyStats(u) {
+  const dm = u?.agencyDailyMap || {}, today = dayKey(), cutoff = Date.now() - 30 * 86400000;
+  let hostToday = 0, host30d = 0, subToday = 0, sub30d = 0;
+  Object.entries(dm).forEach(([dk, val]) => {
+    const ts = new Date(dk + 'T00:00:00').getTime();
+    if (!ts || ts < cutoff) return;
+    const h = Number(val?.host || 0), s = Number(val?.sub || 0);
+    host30d += h; sub30d += s;
+    if (dk === today) { hostToday += h; subToday += s; }
+  });
+  const total30d = Math.max(host30d + sub30d, Number(u?.host30dPts || 0));
+  return { hostToday, host30d, subToday, sub30d, total30d, todayIncome: Number((dm[today]?.comm) || 0) };
+}
+
+// CLEAN BADGES: "Seller" (NO "Standard Seller"), NO % number on AGENCY tag, NO Online tag!
+function getAgencyBadgesHTML(u) {
+  if (!u) return '';
+  let out = '';
+  const st = sellerTierOf(u);
+  if (isAdmin(u)) out += `<span class="tag t-senior">Senior Seller</span><span class="tag t-admin">Admin</span>`;
+  else if (st === 'senior') out += `<span class="tag t-senior">Senior Seller</span>`;
+  else if (st === 'standard' || st === 'beginner') out += `<span class="tag t-std-sell">Seller</span>`;
+
+  if (isAdmin(u)) {
+    out += `<span class="tag t-agent-red">AGENCY</span>`;
+  } else if (u.role === 'agent' || calcLevel(u.wealthXP || 0).lv >= 5) {
+    out += `<span class="tag t-agent-blue">AGENCY</span>`;
+  }
+  const ag = u.agentId ? findUser(u.agentId) : null;
+  const tagText = (u.role === 'agent' || isAdmin(u)) ? (u.showAgencyTag !== false ? u.agencyTag : '') : (ag && ag.showAgencyTag !== false ? ag.agencyTag : '');
+  if (tagText) out += `<span class="tag t-agtag">⚡ ${esc(tagText)}</span>`;
+  return out;
+}
+
+function vipImgHTML(u) { if (!u?.vipLevel || !VIP_TAG_IMAGES[u.vipLevel]) return ''; const num = u.vipLevel.replace('VIP', 'VIP '); return `<span class="vip-pill-tag"><img class="vip-img-tag" src="${VIP_TAG_IMAGES[u.vipLevel]}" alt="${u.vipLevel}"><span>${num}</span></span>`; }
+function ageTagHTML(u) { const age = u?.age || 20, fem = u?.gender === '♀'; return `<span class="age-tag ${fem ? 'fem' : ''}">${fem ? '♀' : '♂'} ${age}</span>`; }
+
+function findUser(uid) { return (me && uid === me.uid) ? me : (usersCache.find(u => u.uid === uid) || null); }
+function findUserByNum(num) { const n = Number(String(num || '').trim()); return !n ? null : (me && Number(me.num) === n) ? me : (usersCache.find(u => Number(u.num) === n) || null); }
+function getAdminUser() { return usersCache.find(u => isAdmin(u)) || { uid: ADMIN_UID, num: 10000, name: 'MAX VIP', email: ADMIN_EMAIL, avatar: '', country: 'ET', phone: '251977006155' }; }
+function coins() { return Math.max(0, Number((me && me.coins) || 0) + inflightCoinDelta); }
+function gCoins() { return Math.max(0, Number((me && me.gCoins) || 0)); }
+function sellerCoins() { return Number((me && me.sellerCoins) || 0); }
+function points() { return Number((me && me.points) || 0); }
+
+function defaultTaskData() { return { day: dayKey(), micSec: 0, crownSec: 0, crownGiftPts: 0, claim30: false, claim60: false, claimCrown: false, todayEarnedPts: 0, todayEarnedCoins: 0, weekEarnedPts: 0, weekEarnedCoins: 0, dailyCounts: {}, dailyClaimed: {}, userTaskClaimed: {}, giftHistory: [] }; }
+function ensureTaskData() {
+  if (!me) return defaultTaskData();
+  if (!me.taskData) me.taskData = defaultTaskData();
+  const td = me.taskData, today = dayKey();
+  if (td.day !== today) { td.day = today; td.micSec = 0; td.crownSec = 0; td.crownGiftPts = 0; td.claim30 = false; td.claim60 = false; td.claimCrown = false; td.todayEarnedPts = 0; td.todayEarnedCoins = 0; td.dailyCounts = {}; td.dailyClaimed = {}; td.userTaskClaimed = {}; db.collection('users').doc(me.uid).update({ taskData: td }).catch(() => {}); }
+  td.giftHistory = (td.giftHistory || []).filter(g => g.ts >= Date.now() - 6 * 86400000);
+  return td;
+}
+
+function avatarHTML(url, name, cls = '', frameImg = '') {
+  const opt = optImg(url, cls === 'big' ? 240 : 128);
+  const av = opt ? `<div class="avatar ${cls}" style="background-image:url('${esc(opt)}')"></div>` : `<div class="avatar ${cls}">${esc((name || '?')[0].toUpperCase())}</div>`;
+  return frameImg ? `<span class="av-wrap">${av}<img class="av-frame-ov" src="${esc(frameImg)}" alt=""></span>` : av;
+}
+function toast(msg) { const el = $('#toast'); el.textContent = msg; el.classList.add('show'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), 2500); }
+function show(id) { document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id)); window.__hideSplash?.(); }
+function goScreen(next) { if (screen !== next) backStack.push(screen); screen = next; render(); }
+function goBack() { screen = backStack.length ? backStack.pop() : 'lobby'; if (screen === 'room' && cur) mini = false; else if (screen === 'room' && !cur) screen = 'lobby'; render(); }
+function toDataURL(file, max) { return new Promise((res, rej) => { const img = new Image(); img.onload = () => { const s = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement('canvas'); c.width = Math.round(img.width * s); c.height = Math.round(img.height * s); c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(img.src); res(c.toDataURL('image/jpeg', 0.85)); }; img.onerror = rej; img.src = URL.createObjectURL(file); }); }
+
+let cropImgObj = null, cropX = 0, cropY = 0, cropZoom = 1.2, cropCb = null;
+function openCropper(file, cb) { const u = URL.createObjectURL(file), img = new Image(); img.onload = () => { cropImgObj = img; cropX = 0; cropY = 0; cropZoom = 1.2; cropCb = cb; $('#cropZoom').value = '1.2'; drawCropCanvas(); $('#cropModal').classList.add('show'); }; img.src = u; }
+function drawCropCanvas() { const c = $('#cropCanvas'), ctx = c?.getContext('2d'); if (!ctx || !cropImgObj) return; ctx.clearRect(0, 0, 260, 260); const b = Math.max(260 / cropImgObj.width, 260 / cropImgObj.height) * cropZoom, w = cropImgObj.width * b, h = cropImgObj.height * b; ctx.drawImage(cropImgObj, (260 - w) / 2 + cropX, (260 - h) / 2 + cropY, w, h); }
+
+async function uploadToCloudinary(fileOrBlob, resourceType = 'image') {
+  const fd = new FormData(); fd.append('file', fileOrBlob); fd.append('upload_preset', CLOUDINARY_PRESET);
+  const res = await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD}/${resourceType}/upload`, { method: 'POST', body: fd });
+  const data = await res.json(); if (!res.ok || !data.secure_url) throw new Error(data.error?.message || 'Upload failed');
+  return data.secure_url;
+}
+
+async function ensureFirebaseUser(fbUser, customName = '', invCode = '', gender = '♂', age = 20) {
+  detectNetworkCountry();
+  const userRef = db.collection('users').doc(fbUser.uid), counterRef = db.collection('counters').doc('users');
+  const snap = await userRef.get();
+  if (!snap.exists) {
+    const effectiveInv = String(invCode || localStorage.getItem('lv_ref_code') || '').trim();
+    let assignedAgent = ADMIN_UID, inviterDoc = null;
+    if (effectiveInv && Number(effectiveInv) >= 10000) {
+      const s = await db.collection('users').where('num', '==', Number(effectiveInv)).limit(1).get();
+      if (!s.empty) { inviterDoc = s.docs[0]; assignedAgent = inviterDoc.id; }
+    }
+    const newNum = await db.runTransaction(async tx => {
+      const uCheck = await tx.get(userRef); if (uCheck.exists) return uCheck.data().num;
+      const cSnap = await tx.get(counterRef), next = cSnap.exists ? Number(cSnap.data().nextNum || 10000) : 10000;
+      tx.set(counterRef, { nextNum: next + 1 }, { merge: true });
+      const adminFlag = fbUser.uid === ADMIN_UID || String(fbUser.email || '').toLowerCase() === ADMIN_EMAIL;
+      tx.set(userRef, {
+        uid: fbUser.uid, num: next, email: fbUser.email || '',
+        name: customName || fbUser.displayName || (adminFlag ? 'MAX VIP' : `User ${next}`),
+        avatar: fbUser.photoURL || '', joined: Date.now(), gender: gender || '♂', age: Number(age) || 20,
+        country: detectedCountry || 'ET', countryName: detectedCountryName || 'Ethiopia',
+        online: true, lastSeen: Date.now(),
+        bio: '', coins: 500, gCoins: 0, sellerCoins: adminFlag ? 100000 : 0, points: 0, frozenPoints: 0,
+        giftDiamondsEarned: 0, wealthXP: 0, charmXP: 0, isAdmin: adminFlag,
+        role: adminFlag ? 'agent' : 'host', sellerTier: adminFlag ? 'senior' : '', seller30d: 0, totalRechargedUsd: 0,
+        agentId: adminFlag ? '' : assignedAgent, agencyName: adminFlag ? 'MAX FAMILY' : '', agencyTag: '', showAgencyTag: true,
+        host30dPts: 0, agencyDailyMap: {},
+        faceVerified: false, facePhoto: '', vipLevel: '', vipExp: 0, vipLastClaim: '',
+        gcoinDayIdx: 0, gcoinLastDay: '', gcoinVipUsedOnce: false,
+        equippedFrame: '', frameExpiry: 0, activeThemeBg: '', equippedEntry: '', entryExpiry: 0, specialIdColor: null,
+        backpack: [], badges: ['rising'], cpUid: '', blocked: [], mystery: false,
+        invitedBy: inviterDoc ? String(inviterDoc.data().num) : '', inviteCount: 0, inviteCoins: 0,
+        follows: [], followers: [], giftWall: [], pointLog: [], taskData: defaultTaskData(),
+        notifs: [{ id: 'w1', title: 'Welcome to Lusi Voice!', body: '+500 Welcome Coins credited!', time: Date.now(), unread: true }]
+      });
+      return next;
+    });
+    if (inviterDoc) {
+      localStorage.removeItem('lv_ref_code');
+      await db.collection('invitations').add({ inviterUid: inviterDoc.id, invitedUid: fbUser.uid, invitedNum: newNum, invitedName: customName || fbUser.displayName || `User ${newNum}`, invitedAvatar: fbUser.photoURL || '', claimed: false, time: Date.now() }).catch(() => {});
+    }
+    toast(`✓ Welcome! ID: ${newNum} (+500 🪙)`);
+  } else {
+    const d = snap.data(), upd = { online: navigator.onLine, lastSeen: Date.now() };
+    if (!d.email && fbUser.email) upd.email = fbUser.email;
+    if (detectedCountry && !d.countryLockedByAdmin) { upd.country = detectedCountry; upd.countryName = detectedCountryName; }
+    if ((fbUser.uid === ADMIN_UID || String(fbUser.email || '').toLowerCase() === ADMIN_EMAIL) && d.role !== 'agent') { upd.role = 'agent'; upd.sellerTier = 'senior'; }
+    await userRef.update(upd).catch(() => {});
+  }
+}
+
+async function applyInviteCode(newUid, codeNum) {
+  const s = await db.collection('users').where('num', '==', Number(codeNum)).limit(1).get();
+  if (s.empty || s.docs[0].id === newUid) return false;
+  const invDoc = s.docs[0];
+  await invDoc.ref.update({ coins: firebase.firestore.FieldValue.increment(500), inviteCount: firebase.firestore.FieldValue.increment(1), inviteCoins: firebase.firestore.FieldValue.increment(500) });
+  await db.collection('users').doc(newUid).update({ invitedBy: String(codeNum), agentId: invDoc.id });
+  return true;
+}
+
+function cleanOfflineFromRoom(r) {
+  if (!r || !me || !navigator.onLine || Date.now() - lastCleanRoomAt < 10000) return;
+  const offSeat = (r.seats || []).some(s => { if (!s || s.uid === me.uid) return false; const u = findUser(s.uid); return u && !isUserOnline(u); });
+  const now = Date.now(), vm = r.viewerMap || {};
+  const offView = Object.entries(vm).some(([uid, ts]) => { if (uid === me.uid) return false; const u = findUser(uid); return (now - Number(ts || 0) > 65000) || (u && !isUserOnline(u)); });
+  if (!offSeat && !offView) return;
+  lastCleanRoomAt = now;
+  const nxSeats = (r.seats || []).map(s => { if (!s || s.uid === me.uid) return s; const u = findUser(s.uid); return (u && !isUserOnline(u)) ? null : s; });
+  const nxMap = {}; Object.entries(vm).forEach(([uid, ts]) => { const u = findUser(uid); if ((uid === me.uid || !u || isUserOnline(u)) && (now - Number(ts || 0) <= 65000)) nxMap[uid] = ts; });
+  db.collection('rooms').doc(r.id).update({ seats: nxSeats, viewerMap: nxMap }).catch(() => {});
+}
+
+function showAppUpdatePopup(ver, notes, sec = 4) {
+  clearInterval(updateTimer);
+  $('#updTitle').textContent = `🚀 Update v${ver} Ready!`;
+  $('#updNotes').textContent = notes || 'New features & faster performance!';
+  let left = Math.max(2, Number(sec) || 4);
+  $('#updCountdown').textContent = `Refreshing in ${left}s...`;
+  $('#appUpdateModal').classList.add('show');
+  updateTimer = setInterval(() => {
+    left--;
+    if (left <= 0) { clearInterval(updateTimer); location.reload(); }
+    else $('#updCountdown').textContent = `Refreshing in ${left}s...`;
+  }, 1000);
+}
+
+function detachListeners() { [unsubMe, unsubUsers, unsubRooms, unsubSpecialIds, unsubWithdraws, unsubMoments, unsubTopic, unsubThreads, unsubDmMsgs, unsubWins, unsubAgReqs, unsubInvites].forEach(u => { if (typeof u === 'function') u(); }); unsubMe = unsubUsers = unsubRooms = unsubSpecialIds = unsubWithdraws = unsubMoments = unsubTopic = unsubThreads = unsubDmMsgs = unsubWins = unsubAgReqs = unsubInvites = null; }
+function attachListeners(uid) {
+  detachListeners();
+  unsubMe = db.collection('users').doc(uid).onSnapshot(doc => {
+    if (!doc.exists) return;
+    me = { uid: doc.id, ...doc.data() };
+    if (Array.isArray(me.follows)) { follows = me.follows; localStorage.setItem('lv_follow_cache', JSON.stringify(follows)); }
+    if (!me.country) me.country = detectedCountry;
+    rcSellerCountry = rcSellerCountry || me.country || 'ET';
+    ensureTaskData();
+    if (!isAdmin() && me.role !== 'agent' && calcLevel(me.wealthXP || 0).lv >= 5) {
+      db.collection('users').doc(me.uid).update({ role: 'agent', agencyName: me.agencyName || me.name, badges: firebase.firestore.FieldValue.arrayUnion('bronze_ag') }).catch(() => {});
+    }
+    if (me.pendingAgencyInvite && me.pendingAgencyInvite.time !== dismissedHostInvTs && !$('#hostInviteModal').classList.contains('show')) {
+      openHostInvitePopup(me.pendingAgencyInvite);
+    }
+    render();
+  });
+  unsubUsers = db.collection('users').limit(350).onSnapshot(snap => {
+    usersCache = snap.docs.map(d => ({ uid: d.id, ...d.data() }));
+    if (['search', 'inbox', 'coinSeller', 'dm', 'agency', 'room', 'connections', 'userProfile', 'lobby', 'admin', 'globalRank'].includes(screen)) render();
+  });
+  unsubSpecialIds = db.collection('specialIds').onSnapshot(snap => { claimedSpecialIds = {}; snap.docs.forEach(d => { claimedSpecialIds[d.id] = d.data(); }); if (screen === 'store') renderStore(); });
+  unsubRooms = db.collection('rooms').onSnapshot(snap => {
+    rooms = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => { const cb = activePeopleCount(b), ca = activePeopleCount(a); return cb !== ca ? cb - ca : (b.views || 0) - (a.views || 0); });
+    if (cur) {
+      const r = room(cur);
+      if (r) {
+        cleanOfflineFromRoom(r);
+        if (r.lastGiftEvent?.id && !seenGiftIds.has(r.lastGiftEvent.id)) {
+          seenGiftIds.add(r.lastGiftEvent.id); const ev = r.lastGiftEvent;
+          if (ev.senderUid !== me.uid && Date.now() - ev.ts < 8000) {
+            showGiftBanner(ev.senderName, ev.senderAv, ev.giftName, ev.giftIco, ev.qty, ev.recipLabel, 1, ev.giftImg);
+            if (ev.video || ev.fullScreen) playRoomVideoFx(ev.video, '', ev.giftImg);
+            playSFX('gift');
+          }
+        }
+        if (r.lastEntryEvent?.id && !seenEntryIds.has(r.lastEntryEvent.id)) {
+          seenEntryIds.add(r.lastEntryEvent.id); const ee = r.lastEntryEvent;
+          if (ee.uid !== me.uid && Date.now() - ee.ts < 9000 && ee.video) playRoomVideoFx(ee.video, `✨ ${ee.name} entered the room!`);
+        }
+      }
+    }
+    if (screen === 'room' || (screen === 'lobby' && tab === 'home') || screen === 'dm') render();
+  });
+  unsubMoments = db.collection('moments').orderBy('time', 'desc').limit(60).onSnapshot(snap => { moments = snap.docs.map(d => ({ id: d.id, ...d.data() })); if (screen === 'lobby' && tab === 'moment') renderMoment(); });
+  unsubThreads = db.collection('dms').where('participants', 'array-contains', uid).onSnapshot(snap => {
+    dmThreads = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.lastTime || 0) - (a.lastTime || 0));
+    let totUnr = 0; dmThreads.forEach(th => { totUnr += Number(th.unread?.[uid] || 0); });
+    const ib = $('#inboxNavBdg'); if (ib) { ib.textContent = totUnr > 99 ? '99+' : String(totUnr); ib.hidden = totUnr <= 0; }
+    const lt = dmThreads[0];
+    if (lt && lt.unread?.[uid] > 0 && lt.lastTime && !seenMsgTimes.has(lt.lastTime) && Date.now() - lt.lastTime < 10000) { seenMsgTimes.add(lt.lastTime); playSFX('msg'); }
+    if (screen === 'lobby' && tab === 'inbox') renderInbox();
+  });
+  unsubWins = db.collection('gameWins').orderBy('time', 'desc').limit(15).onSnapshot(snap => { gameWins = snap.docs.map(d => ({ id: d.id, ...d.data() })); if (screen === 'lobby' && tab === 'game') renderGame(); });
+  unsubInvites = db.collection('invitations').where('inviterUid', '==', uid).onSnapshot(snap => { invitationsList = snap.docs.map(d => ({ id: d.id, ...d.data() })); if (screen === 'invite') renderInviteScreen(); });
+  const wRef = isAdmin() ? db.collection('withdrawals').orderBy('createdAt', 'desc').limit(100) : db.collection('withdrawals').where('uid', '==', uid);
+  unsubWithdraws = wRef.onSnapshot(snap => {
+    withdrawals = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+    if (isAdmin()) {
+      const newly = withdrawals.find(w => w.status === 'processing' && !seenWithdrawIds.has(w.id) && Date.now() - (w.createdAt || 0) < 12000);
+      withdrawals.forEach(w => seenWithdrawIds.add(w.id));
+      if (newly) { playSFX('coin'); toast(`🧾 New Withdraw: ${newly.fullName} (ID:${newly.num}) · ${fmt(newly.points)} 💎`); }
+    }
+    if (['admin', 'points', 'pointsDetail', 'settings'].includes(screen) || tab === 'inbox') render();
+  });
+  if (isAdmin()) unsubAgReqs = db.collection('agencyRequests').orderBy('time', 'desc').limit(50).onSnapshot(snap => { agencyRequests = snap.docs.map(d => ({ id: d.id, ...d.data() })); if (screen === 'admin') renderAdmin(); });
+  db.collection('config').doc('app').onSnapshot(d => { if (d.exists && d.data().ver && d.data().ver !== APP_VERSION) showAppUpdatePopup(d.data().ver, d.data().notes, d.data().autoSec); });
+}
+
+auth.onAuthStateChanged(async fbUser => {
+  if (!fbUser) {
+    localStorage.removeItem('lv_has_uid');
+    await leaveAgora(); detachListeners(); me = null; cur = null; mini = false; screen = 'lobby';
+    return render();
+  }
+  localStorage.setItem('lv_has_uid', '1');
+  try { await ensureFirebaseUser(fbUser); attachListeners(fbUser.uid); setTimeout(() => ensureAgoraSDK(), 1200); } catch (e) { toast('Firebase error: ' + (e.message || e)); window.__hideSplash?.(); }
+});
+auth.getRedirectResult().catch(() => {});
+
+function handleOfflineState() {
+  const ov = $('#offlineOverlay'); if (ov) ov.hidden = navigator.onLine;
+  if (!navigator.onLine && me) {
+    if (cur) { const r = room(cur); if (r) { const nx = (r.seats || []).map(s => s && s.uid === me.uid ? null : s), vm = { ...(r.viewerMap || {}) }; delete vm[me.uid]; db.collection('rooms').doc(r.id).update({ seats: nx, viewerMap: vm }).catch(() => {}); } leaveAgora(); cur = null; mini = false; screen = 'lobby'; }
+    db.collection('users').doc(me.uid).update({ online: false, lastSeen: Date.now() }).catch(() => {});
+    render();
+  } else if (navigator.onLine && me) { detectNetworkCountry(); db.collection('users').doc(me.uid).update({ online: true, lastSeen: Date.now() }).catch(() => {}); }
+}
+window.addEventListener('online', handleOfflineState);
+window.addEventListener('offline', handleOfflineState);
+function markOfflineOnExit() {
+  if (!me) return;
+  db.collection('users').doc(me.uid).update({ online: false, lastSeen: Date.now() }).catch(() => {});
+  if (cur) { const r = room(cur); if (r) { const nx = (r.seats || []).map(s => s && s.uid === me.uid ? null : s), vm = { ...(r.viewerMap || {}) }; delete vm[me.uid]; db.collection('rooms').doc(r.id).update({ seats: nx, viewerMap: vm }).catch(() => {}); } }
+}
+window.addEventListener('pagehide', markOfflineOnExit);
+window.addEventListener('beforeunload', markOfflineOnExit);
+
+async function fetchAgoraToken(channel, uidNum) { try { const r = await fetch(`${AGORA_TOKEN_URL}?channel=${encodeURIComponent(channel)}&uid=${uidNum}`); if (r.ok) { const d = await r.json(); if (d?.token) return d.token; } } catch {} return null; }
+async function joinAgoraChannel(roomId) {
+  await ensureAgoraSDK();
+  if (typeof AgoraRTC === 'undefined' || !AGORA_APP_ID) return;
+  if (agoraJoinedRoom === roomId && agoraClient) return;
+  await leaveAgora();
+  try {
+    agoraClient = AgoraRTC.createClient({ mode: 'rtc', codec: 'vp8' });
+    agoraClient.enableAudioVolumeIndicator();
+    agoraClient.on('volume-indicator', vols => {
+      activeSpeakers = {};
+      vols.forEach(v => {
+        if (v.level > 8) {
+          if (v.uid === 0 || Number(v.uid) === Number(me?.num)) activeSpeakers[myUidSafe()] = true;
+          else { const st = (room(cur)?.seats || []).find(s => s && Number(s.num || 0) === Number(v.uid)); if (st) activeSpeakers[st.uid] = true; }
+        }
+      });
+      if (screen === 'room' && cur) syncSpeakingRings();
+    });
+    agoraClient.on('user-published', async (u, m) => { if (m === 'audio') { await agoraClient.subscribe(u, m); u.audioTrack?.play(); } });
+    const uidNum = Number(me.num) || Math.floor(Math.random() * 900000 + 10000), ch = 'lusi_' + roomId;
+    await agoraClient.join(AGORA_APP_ID, ch, await fetchAgoraToken(ch, uidNum), uidNum);
+    agoraJoinedRoom = roomId;
+  } catch (e) { console.warn('Agora:', e); }
+}
+function myUidSafe() { return me?.uid || ''; }
+function syncSpeakingRings() {
+  const r = room(cur); if (!r) return;
+  $$('#stage .seatw').forEach((w, idx) => {
+    const s = (r.seats || [])[idx], c = w.querySelector('.circ');
+    if (c && s) c.classList.toggle('speaking', !!(s.mic && activeSpeakers[s.uid]));
+  });
+}
+async function publishAgoraMic() { if (location.protocol !== 'https:' && !['localhost', '127.0.0.1'].includes(location.hostname)) throw new Error('HTTPS required'); await ensureAgoraSDK(); if (!agoraClient || !agoraJoinedRoom) await joinAgoraChannel(cur); if (!agoraClient) throw new Error('Agora unavailable'); if (!localAudioTrack) localAudioTrack = await AgoraRTC.createMicrophoneAudioTrack(); await agoraClient.publish([localAudioTrack]); }
+async function unpublishAgoraMic() { try { if (localAudioTrack) { if (agoraClient && agoraJoinedRoom) await agoraClient.unpublish([localAudioTrack]).catch(() => {}); localAudioTrack.stop(); localAudioTrack.close(); localAudioTrack = null; } } catch {} }
+async function leaveAgora() { await unpublishAgoraMic(); try { if (localMusicTrack) { localMusicTrack.stopProcessAudioBuffer(); localMusicTrack.close(); localMusicTrack = null; } } catch {} try { if (agoraClient && agoraJoinedRoom) await agoraClient.leave(); } catch {} agoraClient = null; agoraJoinedRoom = null; }
+
+function bannerSlidesHTML() { return `<div class="ban-track"><div class="ban-slide"><img class="ban-img" src="${BANNER_URLS[0]}" alt="Spin"></div><div class="ban-slide"><img class="ban-img" src="${BANNER_URLS[1]}" alt="Invite"></div></div><span class="bdots"><i class="on" data-bdot="0"></i><i data-bdot="1"></i></span>`; }
+function syncBannerEl(el) { if (!el) return; const tr = el.querySelector('.ban-track'); if (tr) tr.style.transform = `translateX(-${banI * 50}%)`; el.querySelectorAll('.bdots i').forEach((d, i) => d.classList.toggle('on', i === banI)); }
+function syncAllBanners() { syncBannerEl($('#hban')); syncBannerEl($('#profAnn')); }
+function mountBanner(el) { if (!el) return; if (!el.querySelector('.ban-track')) { el.innerHTML = bannerSlidesHTML(); bindBannerSwipe(el); } syncBannerEl(el); }
+function bindBannerSwipe(el) {
+  if (!el || el.dataset.bound) return; el.dataset.bound = '1'; let sx = 0, sy = 0, dx = 0, trk = false, drg = false, pid = null;
+  el.addEventListener('pointerdown', e => { if (e.target.closest('[data-bdot]')) return; pid = e.pointerId; sx = e.clientX; sy = e.clientY; dx = 0; trk = true; drg = false; banPausedUntil = Date.now() + 4500; el.querySelector('.ban-track')?.classList.add('dragging'); });
+  el.addEventListener('pointermove', e => { if (!trk || e.pointerId !== pid) return; dx = e.clientX - sx; if (!drg && Math.abs(e.clientY - sy) > Math.abs(dx) && Math.abs(e.clientY - sy) > 10) { trk = false; el.querySelector('.ban-track')?.classList.remove('dragging'); return syncBannerEl(el); } if (Math.abs(dx) > 6) { drg = true; const tr = el.querySelector('.ban-track'), w = el.offsetWidth || 320; if (tr) tr.style.transform = `translateX(${Math.max(-58, Math.min(8, -banI * 50 + (dx / w) * 50))}%)`; } });
+  const end = e => { if (!trk || (pid !== null && e.pointerId !== pid)) return; trk = false; pid = null; el.querySelector('.ban-track')?.classList.remove('dragging'); if (Math.abs(dx) > 32) { banI = (banI + 1) % 2; banPausedUntil = Date.now() + 4000; syncAllBanners(); } else { syncBannerEl(el); if (!drg) { const dot = e.target.closest('[data-bdot]'); if (dot) { banI = Number(dot.dataset.bdot) % 2; banPausedUntil = Date.now() + 4000; syncAllBanners(); } else if (banI === 0) goScreen('spin'); else goScreen('invite'); } } };
+  el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
+}
+
+function render() {
+  applyLanguage();
+  const ov = $('#offlineOverlay'); if (ov) ov.hidden = navigator.onLine;
+  if (!me) {
+    if (screen === 'legalDoc') { show('legalDocScreen'); return; }
+    if (localStorage.getItem('lv_has_uid') === '1') return;
+    ensureLoginVideo();
+    show('nameScreen');
+    return;
+  }
+  ensureTaskData();
+  if (cur) {
+    const r = room(cur);
+    if (!r) { cur = null; leaveAgora(); }
+    else if ((r.kicked || []).includes(me.uid)) {
+      db.collection('rooms').doc(r.id).update({ kicked: firebase.firestore.FieldValue.arrayRemove(me.uid) }).catch(() => {});
+      leaveAgora(); cur = null; mini = false; screen = 'lobby';
+      toast('You were kicked from this room');
+    }
+  }
+  paintMini();
+  if ((screen === 'lobby' || screen === 'room') && cur && !mini) { renderRoom(); show('roomScreen'); renderLog(); return; }
+  if (screen === 'spin') { renderSpinScreen(); show('spinScreen'); return; }
+  if (screen === 'globalRank') { renderGlobalRankScreen(); show('globalRankScreen'); return; }
+  if (screen === 'transfer') { renderTransferScreen(); show('transferScreen'); return; }
+  if (screen === 'momentInbox') { renderMomentInbox(); show('momentInboxScreen'); return; }
+  if (screen === 'momentDetail') { renderMomentDetail(); show('momentDetailScreen'); return; }
+  if (screen === 'userProfile') { renderUserProfile(); show('userProfileScreen'); return; }
+  if (screen === 'invite') { renderInviteScreen(); show('inviteScreen'); return; }
+  if (screen === 'connections') { renderConnections(); show('connectionsScreen'); return; }
+  if (screen === 'search') { renderSearch(); show('searchScreen'); return; }
+  if (screen === 'create') { show('createScreen'); return; }
+  if (screen === 'settings') { renderSettings(); show('settingsScreen'); return; }
+  if (screen === 'accountMgr') { renderAccountMgr(); show('accountMgrScreen'); return; }
+  if (screen === 'msgSettings') { renderMsgSettings(); show('msgSettingsScreen'); return; }
+  if (screen === 'privSettings') { renderPrivSettings(); show('privSettingsScreen'); return; }
+  if (screen === 'blocked') { renderBlocked(); show('blockedScreen'); return; }
+  if (screen === 'about') { renderAbout(); show('aboutScreen'); return; }
+  if (screen === 'legalDoc') { show('legalDocScreen'); return; }
+  if (screen === 'deleteAcc') { renderDeleteAcc(); show('deleteAccScreen'); return; }
+  if (screen === 'store') { renderStore(); show('storeScreen'); return; }
+  if (screen === 'vip') { renderVIP(); show('vipScreen'); return; }
+  if (screen === 'badge') { renderBadges(); show('badgeScreen'); return; }
+  if (screen === 'hostCenter') { renderHostCenter(); show('hostCenterScreen'); return; }
+  if (screen === 'agency') { renderAgencyScreen(); show('agencyScreen'); return; }
+  if (screen === 'agencyPolicy') { renderAgencyPolicy(); show('agencyPolicyScreen'); return; }
+  if (screen === 'roomSettings') { renderRoomSettings(); show('roomSettingsScreen'); return; }
+  if (screen === 'coinSeller') { if (!isSeller()) { screen = 'lobby'; return render(); } renderCoinSeller(); show('coinSellerScreen'); return; }
+  if (screen === 'level') { renderLevelScreen(); show('levelScreen'); return; }
+  if (screen === 'points') { renderPoints(); show('pointsScreen'); return; }
+  if (screen === 'pointsDetail') { renderPointsDetail(); show('pointsDetailScreen'); return; }
+  if (screen === 'task') { renderTask(); show('taskScreen'); return; }
+  if (screen === 'policy') { renderPolicy(); show('policyScreen'); return; }
+  if (screen === 'topics') { renderTopicsPage(); show('topicsScreen'); return; }
+  if (screen === 'topicRoom') { renderTopicRoom(); show('topicRoomScreen'); return; }
+  if (screen === 'dm') { renderDM(); show('dmScreen'); return; }
+  if (screen === 'admin') { if (!isAdmin()) { screen = 'lobby'; return render(); } renderAdmin(); show('adminScreen'); return; }
+  screen = 'lobby'; renderTabs(); show('lobby');
+}/* =========================================================
+   LUSI VOICE v0.10.3 — PART 2/3
+   LOBBY, MOMENTS, DM TRANSFER, GARO/JUNGLE + SPIN WHEEL,
+   STORE FRAMES, AGENCY, WITHDRAW (ETHIOPIA) & ADMIN
+   ========================================================= */
+
+function renderTabs() {
+  document.querySelectorAll('.tab').forEach(el => { el.hidden = el.id !== 'tab-' + tab; });
+  $$('.tabbar button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
+  const lb = $('#lobby'); lb.classList.toggle('hero', ['home', 'inbox', 'moment'].includes(tab)); lb.classList.toggle('prof', tab === 'profile'); lb.classList.toggle('game', tab === 'game');
+  $('#fab').hidden = tab !== 'home';
+  if (tab === 'home') renderHome(); if (tab === 'moment') renderMoment(); if (tab === 'inbox') renderInbox(); if (tab === 'game') renderGame(); if (tab === 'profile') renderProfile();
+}
+
+function renderHome() {
+  $$('#homeSeg button').forEach(b => b.classList.toggle('on', b.dataset.h === homeTab));
+  $('#tab-home').classList.toggle('follow', homeTab === 'follow');
+  const dynCountries = [...COUNTRIES], seenC = new Set(dynCountries.map(c => c.code));
+  if (detectedCountry && !seenC.has(detectedCountry)) { seenC.add(detectedCountry); dynCountries.splice(1, 0, { code: detectedCountry, name: detectedCountryName || countryName(detectedCountry), flag: countryFlagEmoji(detectedCountry) }); }
+  rooms.forEach(r => { const rc = String(r.country || '').toUpperCase(); if (rc && !seenC.has(rc)) { seenC.add(rc); dynCountries.push({ code: rc, name: countryName(rc), flag: countryFlagEmoji(rc) }); } });
+  $('#flags').innerHTML = dynCountries.map(c => `<button class="chip ${c.code === country ? 'on' : ''}" data-country="${c.code}">${c.code === 'ALL' ? t('all') : c.flag + ' ' + esc(c.name)}</button>`).join('');
+  mountBanner($('#hban'));
+  const list = rooms.filter(r => homeTab === 'follow' ? follows.includes(r.host) : (country === 'ALL' || String(r.country || '').toUpperCase() === country))
+    .sort((a, b) => { const cb = activePeopleCount(b), ca = activePeopleCount(a); return cb !== ca ? cb - ca : (b.views || 0) - (a.views || 0); });
+  const cards = list.map(roomCard);
+  const gb = `<div class="gban" data-open="spin" role="button"><img src="${ASSETS_NEW.gameRankBan}" alt="Game Betting Rank"></div>`;
+  const ib = `<div class="inv-home-ban" data-open="invite" role="button"><img src="${ASSETS_NEW.inviteBan}" alt="Invitation Event"></div>`;
+  $('#roomList').innerHTML = homeTab === 'follow' ? (cards.join('') || `<p class="hint">${t('no_follow_rooms')}</p>`) : (list.length ? [...cards.slice(0, 2), gb, ...cards.slice(2, 4), ib, ...cards.slice(4)].join('') : `<p class="hint">${t('no_rooms')}</p>${gb}${ib}`);
+}
+
+function roomCard(r) {
+  const seated = (r.seats || []).filter(Boolean), ppl = activePeopleCount(r), isMe = r.host === me.uid, f = follows.includes(r.host), tag = TAGS.includes(r.tag) ? r.tag : 'Chatting', img = optImg(r.cover || r.bg, 200);
+  return `<div class="rc tg-${tag}" data-join="${r.id}" role="button"><div class="rcov" style="${img ? `background-image:url('${esc(img)}')` : ''}">${img ? '' : esc((r.name || '?')[0].toUpperCase())}</div><div class="rmid2"><b class="rtt">${r.pass ? '🔒 ' : ''}${flagOf(r.country)} ${esc(r.name)}</b><div class="rmeta"><span class="rtag">${tag}</span><span class="rav">${seated.slice(0, 6).map(s => avatarHTML(s.avatar, s.name)).join('')}<i class="cnt">${ppl}</i></span></div></div><span class="rhot"><span class="eq-bars" aria-hidden="true"><i></i><i></i><i></i></span> ${ppl}</span>${isMe ? '' : `<button class="rfol ${f ? 'on' : ''}" data-follow="${esc(r.host)}">${f ? '✓' : '+'}</button>`}</div>`;
+}
+
+function topicStripHTML() { return TOPICS.map(tp => `<button class="tpchip" data-topic-enter="${tp.id}"><span class="tpico"><img src="${tp.img}" alt=""></span><span><b>${esc(tp.title)}</b><small># Join</small></span></button>`).join(''); }
+function renderMoment() {
+  $$('#momentSeg button').forEach(b => b.classList.toggle('on', b.dataset.ms === momentTab)); $('#mTopics').innerHTML = topicStripHTML();
+  const list = moments.filter(m => momentTab === 'all' || follows.includes(m.uid));
+  $('#momentList').innerHTML = list.length ? list.map(m => {
+    const tp = TOPICS.find(x => x.id === m.topicId) || TOPICS[1], liked = (m.likes || []).includes(me.uid), mImg = optImg(m.img, 640);
+    return `<div class="mcard"><div class="mhd">${avatarHTML(m.avatar, m.name, 'sm')}<div class="grow" data-open-up="${esc(m.uid)}" style="cursor:pointer"><b>${esc(m.name)}</b><small>${flagOf(m.country || 'ET')} ${chatTime(m.time)}</small></div>${m.uid === me.uid ? '' : `<button class="mini ${follows.includes(m.uid) ? 'on' : ''}" data-follow="${esc(m.uid)}">${follows.includes(m.uid) ? '✓' : '+ Follow'}</button>`}</div><span class="mtag" data-topic-enter="${tp.id}"># ${esc(tp.title)} ›</span><p class="mtxt" data-open-moment="${m.id}">${esc(m.text)}</p>${mImg ? `<img class="mimg" data-mm-full="${esc(m.img)}" src="${esc(mImg)}">` : ''}<div class="mft"><span>${stamp(m.time).slice(5, 16)}</span><div class="macts"><button class="${liked ? 'liked' : ''}" data-like-moment="${m.id}">${liked ? '❤️' : '🤍'} ${(m.likes || []).length}</button><button data-open-moment="${m.id}">💬 ${m.commentCount || 0}</button><button data-dm-open="${esc(m.uid)}">✉️ DM</button></div></div></div>`;
+  }).join('') : '<p class="hint">No Moments yet — Tap ✏️ to post!</p>';
+}
+function renderTopicsPage() { $('#topicsList').innerHTML = TOPICS.map(tp => `<div class="tprow-card"><div class="tprow-ico"><img src="${tp.img}" alt=""></div><div class="tprow-mid"><b>${esc(tp.title)}</b><p>${esc(tp.desc)}</p></div><button class="tp-ent" data-topic-enter="${tp.id}">Enter</button></div>`).join(''); }
+function openTopicRoom(id) { activeTopicId = id; if (unsubTopic) { unsubTopic(); unsubTopic = null; } unsubTopic = db.collection('topicPosts').doc(id).collection('posts').orderBy('time', 'desc').limit(50).onSnapshot(s => { topicPostsMap[id] = s.docs.map(d => ({ id: d.id, ...d.data() })); if (screen === 'topicRoom' && activeTopicId === id) renderTopicRoom(); }); goScreen('topicRoom'); }
+function renderTopicRoom() { const tp = TOPICS.find(x => x.id === activeTopicId) || TOPICS[0], posts = topicPostsMap[tp.id] || []; $('#trTitle').textContent = tp.title; $('#trDesc').innerHTML = `<b># ${esc(tp.title)}</b><small>${esc(tp.desc)}</small>`; $('#trFeed').innerHTML = posts.length ? posts.map(p => `<div class="mcard"><div class="mhd">${avatarHTML(p.avatar, p.name, 'sm')}<div class="grow"><b>${esc(p.name)}</b><small>${chatTime(p.time)}</small></div></div><p class="mtxt">${esc(p.text)}</p></div>`).join('') : '<p class="hint">Be the first to share!</p>'; }
+
+function renderMomentInbox() {
+  const mine = moments.filter(m => m.uid === myUidSafe());
+  $('#momentInboxBody').innerHTML = mine.length ? mine.map(m => `<div class="card row" style="cursor:pointer" data-open-moment="${m.id}"><div class="grow"><b>${esc(m.text || 'Photo Moment')}</b><small>💬 ${m.commentCount || 0} Comments · ❤️ ${(m.likes || []).length} Likes</small></div><span>›</span></div>`).join('') : '<p class="hint">No comments on your moments yet</p>';
+}
+async function openMomentDetail(mId) { viewingMomentId = mId; goScreen('momentDetail'); }
+async function renderMomentDetail() {
+  const m = moments.find(x => x.id === viewingMomentId);
+  if (!m) { $('#momentDetailBody').innerHTML = '<p class="hint">Post not found</p>'; return; }
+  const cSnap = await db.collection('moments').doc(m.id).collection('comments').orderBy('time', 'asc').get();
+  const coms = cSnap.docs.map(d => d.data());
+  $('#momentDetailBody').innerHTML = `<div class="mcard"><div class="mhd">${avatarHTML(m.avatar, m.name, 'sm')}<div class="grow"><b>${esc(m.name)}</b><small>${chatTime(m.time)}</small></div></div><p class="mtxt">${esc(m.text)}</p>${m.img ? `<img class="mimg" src="${esc(optImg(m.img, 640))}">` : ''}</div><div class="card"><b>Comments (${coms.length})</b><div style="margin-top:8px">${coms.map(c => `<div style="padding:8px 0;border-bottom:1px solid #f0f2f6"><b>${esc(c.name)}:</b> ${esc(c.text)}</div>`).join('') || '<small>No comments yet</small>'}</div><div class="row" style="margin-top:10px"><input id="mdComIn" class="sin" placeholder="Write a comment..."><button class="btn small" id="mdComSendBtn">Send</button></div></div>`;
+}
+
+/* ---------- Inbox & Fast DM & Full-Screen Transfer ---------- */
+function openSupportSheet() { $('#msgList').innerHTML = `<div class="card center" style="display:flex;flex-direction:column;gap:10px"><h3>🎧 Lusi Customer Service</h3>${me ? `<button class="btn" id="supChatAdminBtn">💬 Chat Admin Support (In-App)</button>` : ''}<a class="btn teal-btn" href="${SUPPORT_TG}" target="_blank" style="text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px"><img class="ico-sm" src="${TELEGRAM_LOGO}" alt=""> Telegram (@maxvip78)</a><a class="btn pink-btn" href="${SUPPORT_WA}" target="_blank" style="text-decoration:none;display:flex;align-items:center;justify-content:center;gap:8px"><img class="ico-sm" src="${WHATSAPP_LOGO}" alt=""> WhatsApp (+251 977006155)</a></div>`; $('#msgSheet').classList.add('show'); }
+function renderInbox() {
+  $$('#inPills button').forEach(b => b.classList.toggle('on', b.dataset.inf === inFilter));
+  const lt = (me.notifs || [])[0], unN = (me.notifs || []).filter(n => n.unread).length;
+  const sys = [['System Message', 'mail', 'linear-gradient(135deg,#38bdf8,#0284c7)', lt ? lt.body : 'Welcome to Lusi Voice', lt ? lt.time : me.joined, unN], ['Official Notification', 'bell', 'linear-gradient(135deg,#00c4a7,#009688)', 'Host events & lucky prizes', 0, 0], ['Order Messages', 'doc', 'linear-gradient(135deg,#fb923c,#ea580c)', 'Withdrawals & Gift records', 0, 0], ['Customer Service', 'head', 'linear-gradient(135deg,#10b981,#059669)', 'Ask Support / Send Payment Receipt', 0, 0]].map(([n, k, g, sub, tm, un]) => `<div class="irow" ${n === 'System Message' ? 'data-sys-notifs="1"' : n === 'Order Messages' ? 'data-open="pointsDetail"' : n === 'Customer Service' ? 'data-open-support="1"' : `data-pm="${n}"`}><span class="sico" style="background:${g}">${ICONS[k]}</span><div class="imid"><b>${n}<i class="vb">✓</i></b><small>${esc(sub)}</small></div>${tm ? `<span class="itime">${stamp(tm).slice(5, 16)}</span>` : ''}${un > 0 ? `<i class="ubd">${un}</i>` : ''}</div>`).join('');
+  const adm = getAdminUser(), pwd = withdrawals.filter(w => w.status === 'processing');
+  const admWd = isAdmin() ? `<div class="irow adm-wd" data-open="admin"><span class="sico" style="background:linear-gradient(135deg,#ef4444,#b91c1c)">🧾</span><div class="imid"><b>Withdraw Message <span class="pin-tag">Admin Receipt Box</span></b><small>${pwd.length ? `⏳ ${pwd[0].fullName} (ID:${pwd[0].num}) · 📞${pwd[0].phone} · ${fmt(pwd[0].points)} 💎` : 'No pending receipts'}</small></div>${pwd.length ? `<i class="ubd">${pwd.length}</i>` : ''}</div>` : '';
+  const admTh = dmThreads.find(th => (th.participants || []).includes(adm.uid)), admUn = (admTh?.unread?.[me.uid]) || 0;
+  const pinAdm = !isAdmin() ? `<div class="irow adm-pin" data-dm-open="${esc(adm.uid)}">${avatarHTML(adm.avatar, adm.name, 'sm')}<div class="imid"><b>📌 ${esc(adm.name)} <span class="pin-tag">Official Coin Seller</span></b><small>${esc(admTh?.lastMsg || 'Tap to buy coins / send Binance receipt')}</small></div>${admTh?.lastTime ? `<span class="itime">${chatTime(admTh.lastTime)}</span>` : ''}${admUn > 0 ? `<i class="ubd">${admUn}</i>` : ''}</div>` : '';
+  const rows = dmThreads.map(th => { const pid = (th.participants || []).find(p => p !== me.uid) || me.uid; if (!isAdmin() && pid === adm.uid) return null; if ((me.blocked || []).includes(pid)) return null; const pr = findUser(pid) || { uid: pid, name: 'User', avatar: '' }; return { uid: pid, name: pr.name, avatar: pr.avatar || '', last: th.lastMsg || '', time: th.lastTime || Date.now(), unread: th.unread?.[me.uid] || 0 }; }).filter(c => c && (inFilter === 'all' || c.unread > 0)).map(c => `<div class="irow" data-dm-open="${esc(c.uid)}">${avatarHTML(c.avatar, c.name, 'sm')}<div class="imid"><b>${esc(c.name)}</b><small>${esc(c.last)}</small></div><span class="itime">${chatTime(c.time)}</span>${c.unread > 0 ? `<i class="ubd">${c.unread}</i>` : ''}</div>`).join('');
+  $('#inList').innerHTML = sys + admWd + pinAdm + rows;
+}
+function openDM(pid) {
+  if (!pid || pid === me.uid) return toast('Cannot chat with yourself');
+  const peer = findUser(pid) || (pid === ADMIN_UID ? getAdminUser() : null); if (!peer) return toast('User not found');
+  activePeerUid = pid; const key = dmKey(me.uid, pid);
+  db.collection('dms').doc(key).set({ participants: [me.uid, pid].sort(), [`unread.${me.uid}`]: 0 }, { merge: true }).catch(() => {});
+  if (unsubDmMsgs) { unsubDmMsgs(); unsubDmMsgs = null; }
+  unsubDmMsgs = db.collection('dms').doc(key).collection('messages').orderBy('time', 'asc').limitToLast(100).onSnapshot(s => { activeDmMsgs = s.docs.map(d => ({ id: d.id, ...d.data() })); if (screen === 'dm' && activePeerUid === pid) { renderDM(); const l = $('#dmLog'); if (l) l.scrollTop = l.scrollHeight; } });
+  if (cur && !mini) { mini = true; backStack.push('room'); } else if (screen !== 'dm') backStack.push(screen);
+  screen = 'dm'; render();
+}
+function renderDM() {
+  const peer = findUser(activePeerUid) || getAdminUser(), msgs = activeDmMsgs || [], onl = isUserOnline(peer);
+  $('#dmTitle').textContent = `${peer.name} ˄`;
+  $('#dmStatus').innerHTML = onl ? '<i style="color:#22c55e">●</i> Online' : '<i style="color:#9ca3af">●</i> Offline';
+  $('#dmIntimacy').innerHTML = `💗 <b>${Math.max(1, msgs.length)}</b> <small>Intimacy</small>`;
+  $('#dmIn').placeholder = `Sending to ${peer.name}`;
+  const waBar = (isSeller(peer) && peer.phone) ? `<a href="https://wa.me/${String(peer.phone).replace(/\D/g, '')}" target="_blank" style="margin-left:6px;padding:2px 8px;border-radius:10px;background:#22c55e;color:#fff;font-size:11px;text-decoration:none">WhatsApp</a>` : '';
+  $('#dmPeerRow').innerHTML = `${avatarHTML(peer.avatar, peer.name, 'sm')}<div class="dm-peer-info"><b>${esc(peer.name)} ${isAdmin(peer) ? '<span class="tag t-admin">Admin</span>' : ''} ${waBar}</b><div class="dm-peer-sub">${idBadgeHTML(peer)}<button class="copy" data-copy-num="${peer.num || ''}">📋</button><span>${flagOf(peer.country || 'ET')}</span>${ageTagHTML(peer)}</div></div><button class="dm-prof-btn" data-open-up="${esc(peer.uid)}">Profile ›</button>`;
+  const pr = rooms.find(r => r.host === peer.uid || (r.seats || []).some(s => s && s.uid === peer.uid)), inv = $('#dmInviteRow');
+  if (pr) { inv.hidden = false; inv.innerHTML = `<span>🎙️ In <b>${esc(pr.name)}</b></span><button data-join="${pr.id}">Join ›</button>`; } else inv.hidden = true;
+  let lastTs = 0;
+  $('#dmLog').innerHTML = msgs.length ? msgs.map(m => {
+    const isMe = m.from === me.uid; let dv = '';
+    if (m.time - lastTs > 300000) { dv = `<div class="dm-ts">${stamp(m.time).slice(5, 16)}</div>`; lastTs = m.time; }
+    if (m.kind === 'transfer') {
+      return `${dv}<div class="dm-msg ${isMe ? 'me' : ''}">${avatarHTML(isMe ? me.avatar : peer.avatar, isMe ? me.name : peer.name, 'sm')}<div class="dm-tr-card"><div class="dm-tr-top"><div class="dm-tr-ico">⇄</div><div><div class="dm-tr-amt">${fmt(m.coins)}</div><div class="dm-tr-sub">${isMe ? 'You initiated a transfer' : 'Coins received!'}</div></div></div><div class="dm-tr-foot">Transfer to ${m.method === 'coinseller' ? 'Coinseller wallet' : 'user wallet'}</div></div></div>`;
+    }
+    const c = m.kind === 'img' ? `<img src="${esc(optImg(m.img, 540))}">` : m.kind === 'voice' ? `<span class="dm-voice" data-play-voice="${esc(m.audio || '')}">▶ ${m.dur || 2}s 🔊</span>` : m.kind === 'gift' ? `<div>🎁 Sent <b>${esc(m.giftName)}</b> ${m.giftIco || ''} (🪙 ${fmt(m.coins)})</div>` : esc(m.text);
+    return `${dv}<div class="dm-msg ${isMe ? 'me' : ''}">${avatarHTML(isMe ? me.avatar : peer.avatar, isMe ? me.name : peer.name, 'sm')}<div><div class="dm-bub">${c}</div>${isMe ? '<div class="dm-chk">✓</div>' : ''}</div></div>`;
+  }).join('') : `<p class="hint">Say hello to ${esc(peer.name)} 👋</p>`;
+  $('#dmQuickChips').innerHTML = DM_QUICK.map(q => `<button data-dm-quick="${esc(q)}">${esc(q)}</button>`).join('');
+  $('#dmEmojiBox').innerHTML = DM_EMOJIS.map(e => `<button data-dm-emo="${e}">${e}</button>`).join('');
+}
+async function sendDM(payload) {
+  if (!activePeerUid) return;
+  const key = dmKey(me.uid, activePeerUid), now = Date.now(), prev = payload.kind === 'img' ? '📷 Photo' : payload.kind === 'voice' ? `🎙️ Voice ${payload.dur || 2}s` : payload.kind === 'transfer' ? `🪙 Transfer ${fmt(payload.coins)}` : payload.kind === 'gift' ? `🎁 ${payload.giftName}` : payload.text;
+  activeDmMsgs = [...activeDmMsgs, { from: me.uid, to: activePeerUid, time: now, ...payload }]; renderDM();
+  const l = $('#dmLog'); if (l) l.scrollTop = l.scrollHeight;
+  const ref = db.collection('dms').doc(key);
+  await ref.set({ participants: [me.uid, activePeerUid].sort(), lastMsg: prev, lastTime: now, [`unread.${activePeerUid}`]: firebase.firestore.FieldValue.increment(1), [`unread.${me.uid}`]: 0 }, { merge: true });
+  await ref.collection('messages').add({ from: me.uid, to: activePeerUid, time: now, ...payload });
+}
+
+// FULL-SCREEN DM COIN TRANSFER (X 1000 + SAFE CUSTOM KEYPAD)
+function openFullTransfer() { trUnitsStr = ''; trMethod = 'user'; goScreen('transfer'); }
+function renderTransferScreen() {
+  const peer = findUser(activePeerUid) || getAdminUser();
+  const units = Number(trUnitsStr || 0), totalCoins = units * 1000, myTier = sellerTierOf(me);
+  $('#transferScreenBody').innerHTML = `
+    <div class="tr-target">
+      <div style="font-size:13px;font-weight:600;margin-bottom:8px">⇄ Transfer to</div>
+      <div class="row">${avatarHTML(peer.avatar, peer.name, 'sm')}<div><b style="color:#fff">${esc(peer.name)}</b><small style="color:rgba(255,255,255,.9)">Lusi ID: ${peer.num || '10000'}</small></div></div>
+    </div>
+    <div class="card">
+      <div class="row" style="justify-content:space-between;padding-bottom:10px;border-bottom:1px solid #f0f2f6">
+        <div><small>Balance:</small><b style="font-size:20px;color:#ff6b00">🪙 ${fmt(coins())}</b></div>
+        <button class="mini" data-open-recharge="1">Recharge &gt;</button>
+      </div>
+      <div style="font-size:13px;font-weight:600;margin:10px 0 6px"><span style="color:#ef4444">*</span> Sales Method</div>
+      <div class="row">
+        <button class="mini ${trMethod === 'user' ? 'on' : ''}" data-tr-meth="user">User (Min 1)</button>
+        ${(myTier === 'senior' || isAdmin()) ? `<button class="mini ${trMethod === 'coinseller' ? 'on' : ''}" data-tr-meth="coinseller">Coinseller (Min 100)</button>` : ''}
+      </div>
+      <div style="font-size:13px;font-weight:600;margin:12px 0 6px"><span style="color:#ef4444">*</span> Transfer Amount</div>
+      <div class="tr-amt-box">
+        <span style="font-size:16px;font-weight:600;color:${trUnitsStr ? '#1c1f24' : '#9ca3af'}">${trUnitsStr || (trMethod === 'coinseller' ? 'Min 100 (100,000 Coins)' : 'Enter multiple of 1')}</span>
+        <b>X 1000 🪙</b>
+      </div>
+      <div style="margin-top:8px;font-size:13px;color:#6b7280">Total amount: <b style="color:#ff6b00">🪙 ${fmt(totalCoins)}</b></div>
+    </div>
+    <div class="tr-keypad">
+      ${['1', '2', '3', '4', '5', '6', '7', '8', '9', 'C', '0', '⌫'].map(k => `<button class="tr-kp-btn ${k === 'C' || k === '⌫' ? 'del' : ''}" data-tr-kp="${k}">${k}</button>`).join('')}
+    </div>
+    <button class="btn" id="trSubmitGoBtn">Send Coins</button>`;
+}
+async function submitTransferCoins() {
+  const peer = findUser(activePeerUid) || getAdminUser();
+  const units = Number(trUnitsStr || 0), totalCoins = units * 1000;
+  if (!units || units < 1) return toast('Enter amount');
+  const myTier = sellerTierOf(me), peerTier = sellerTierOf(peer);
+  if (trMethod === 'coinseller') {
+    if (myTier !== 'senior' && !isAdmin()) return toast('Senior Seller only!');
+    if (units < 100) return toast('Coinseller minimum is 100 (100,000 Coins)!');
+  } else if (myTier === 'standard' && peerTier === 'senior') {
+    return toast('Seller cannot transfer directly to Senior Seller!');
+  }
+  const useSellerBal = isSeller() && sellerCoins() >= totalCoins;
+  if (!useSellerBal && coins() < totalCoins) return toast('Insufficient Coins!');
+  const field = useSellerBal ? 'sellerCoins' : 'coins';
+  await updMe({ [field]: firebase.firestore.FieldValue.increment(-totalCoins), seller30d: firebase.firestore.FieldValue.increment(totalCoins) });
+  await db.collection('users').doc(peer.uid).update({ [trMethod === 'coinseller' ? 'sellerCoins' : 'coins']: firebase.firestore.FieldValue.increment(totalCoins) });
+  propagateAgencyVolume(me.uid, totalCoins, false);
+  await sendDM({ kind: 'transfer', coins: totalCoins, method: trMethod });
+  playSFX('coin');
+  goBack();
+  toast(`✓ Sent ${fmt(totalCoins)} 🪙!`);
+}
+
+/* ---------- 2 Real Games (Garo Gems & Jungle Delight) + New Spin Wheel ---------- */
+const BET_STEPS = [50, 100, 200, 500, 1000, 2500, 5000, 10000];
+function renderGame() {
+  const av = avatarHTML(me.avatar, me.name, '', getActiveFrameImg(me)); $('#gAv').innerHTML = av;
+  $('#gAcc').innerHTML = `<div class="gpic">${av}</div><div class="gmi"><div class="gnm"><span class="nm2">${esc(me.name)}</span><span class="gvip">G-VIP <u data-open="vip">VIP</u></span></div><div class="gbal"><span class="bpill bpp"><i>${DMND_HTML}</i><span>${cfmt(points())}</span><button data-open="points">⇄</button></span><span class="bpill bgd"><i>🪙</i><span>${cfmt(coins())}</span><button data-open-recharge="1">+</button></span></div></div>`;
+  const sq = gameWins.length ? gameWins.slice(0, 3) : [{ userName: 'Hanu🌺', game: 'Garo Gems', mult: '16x' }, { userName: 'Teshe', game: 'Jungle Delight', mult: '15x' }];
+  $('#gSquareList').innerHTML = sq.map(w => { const g = GAMES.find(x => x.n === w.game) || GAMES[0]; return `<div class="gsc-row"><span class="gi"><img src="${esc(g.img)}"></span><p><b>${esc(w.userName)}</b> won <em>${esc(w.mult)}</em> in ${esc(g.n)}!</p><button data-play-game="${esc(g.n)}">Play</button></div>`; }).join('');
+  $('#gGrid').innerHTML = GAMES.map(g => `<button class="gt" data-play-game="${esc(g.n)}"><span class="gimg"><img class="greal" src="${esc(g.img)}"><b class="rib lv">PLAY</b></span><span class="gn">${esc(g.n)}</span></button>`).join('');
+}
+function syncGameAudio() {
+  const bgm = $('#gameBgmPlayer'), spn = $('#gameSpinPlayer'); if (!bgm) return;
+  if (!msgPrefs.sound || !$('#gamePlayModal').classList.contains('show')) { bgm.pause(); if (spn) spn.pause(); }
+  else { const src = GAME_SOUNDS[activeGameName]; if (src) { if (bgm.getAttribute('data-g') !== activeGameName) { bgm.src = src; bgm.setAttribute('data-g', activeGameName); } bgm.volume = 0.55; bgm.play().catch(() => {}); } }
+}
+function playSpinSound() { if (!msgPrefs.sound) return; const spn = $('#gameSpinPlayer'); if (!spn) return; if (!spn.src) spn.src = GAME_SOUNDS.spin; spn.volume = 0.85; spn.currentTime = 0; spn.play().catch(() => {}); }
+function closeGamePlayModal() { gameAuto = false; clearTimeout(gameAutoTimer); $('#gpDropdown').hidden = true; $('#gamePlayModal').classList.remove('show'); const bgm = $('#gameBgmPlayer'), spn = $('#gameSpinPlayer'); if (bgm) { bgm.pause(); bgm.currentTime = 0; } if (spn) { spn.pause(); spn.currentTime = 0; } }
+function openCoinGame(name) {
+  activeGameName = name === 'Jungle Delight' ? 'Jungle Delight' : 'Garo Gems'; jungleFreeSpins = 0; gameAuto = false; clearTimeout(gameAutoTimer);
+  $('#roomGamesSheet').classList.remove('show'); $('#gpDropdown').hidden = true;
+  const g = GAMES.find(x => x.n === activeGameName) || GAMES[0];
+  $('#gpTitle').textContent = `🎰 ${activeGameName}`; $('#gpCoins').textContent = `🪙 ${fmt(coins())}`; $('#gpStage').innerHTML = ''; $('#gpLoading').hidden = false;
+  $('#gpLoadScreen').style.backgroundImage = `url('${g.loadImg}')`; $('#gpLoadIcon').src = g.img;
+  $('#gamePlayModal .gp-box').style.backgroundImage = `linear-gradient(rgba(10,7,4,.74),rgba(10,7,4,.84)),url('${g.bgImg}')`;
+  $('#gamePlayModal').classList.add('show'); syncGameAudio();
+  let pct = 1; const iv = setInterval(() => { pct = Math.min(100, pct + 25); $('#gpLoadFill').style.width = pct + '%'; $('#gpLoadPct').textContent = pct < 55 ? `load base config... ${pct}%` : `load game... ${pct}%`; if (pct >= 100) { clearInterval(iv); $('#gpLoading').hidden = true; renderGameStage(0, ''); syncGameAudio(); } }, 65);
+}
+function renderGameStage(lastWin = 0, msg = '') {
+  $('#gpTitle').textContent = `🎰 ${activeGameName}`; $('#gpCoins').textContent = `🪙 ${fmt(coins())}`;
+  const isGaro = activeGameName === 'Garo Gems', totCost = isGaro ? (garoEx ? Math.round(activeBet * 1.5) : activeBet) : activeBet;
+  const ctrl = `<div class="gp-ctrl"><button class="gp-auto-btn ${gameAuto ? 'on' : ''}" id="gpAutoBtn" title="Auto Spin">⟳</button><div class="gp-bet-box"><button class="gp-pm" id="gpBetDec">−</button><div class="gp-bet-mid"><small>${isGaro ? 'TOTAL BET' : (jungleFreeSpins ? `FREE: ${jungleFreeSpins}` : 'TOTAL BET')}</small><b>${fmt(totCost)}</b></div><button class="gp-pm" id="gpBetInc">+</button><button class="gp-turbo ${gameTurbo ? 'on' : ''}" id="gpTurboBtn">⚡</button></div><button class="gp-spin-btn" id="gpSpinBtn">${jungleFreeSpins ? 'FREE' : 'SPIN'}</button></div>`;
+  if (isGaro) {
+    const cols = [0, 1, 2].map(c => `<div class="reel-col" id="rc_${c}">${[0, 1, 2].map(r => `<div class="slot-cell"><img src="${GARO_SYMBOLS[(c * 3 + r) % GARO_SYMBOLS.length]}"></div>`).join('')}</div>`).join('');
+    const spCol = `<div class="reel-col spec" id="rc_3"><div class="slot-cell">1x</div><div class="slot-cell" style="border-color:#fde047;background:rgba(180,83,9,.6)">10x</div><div class="slot-cell">3x</div></div>`;
+    $('#gpStage').innerHTML = `<div class="garo-wheel-peek">🎡 Win multiplier points (top 15x)</div><div class="garo-exbar"><button class="ex-btn ${garoEx ? 'on' : ''}" id="garoExBtn">EX Extra Bets: ${garoEx ? 'ON' : 'OFF'}</button><small style="color:#fde047">${garoEx ? '1x removed!' : '1.5x Bet Mode'}</small></div><div class="slot-4">${cols}${spCol}</div><div class="gp-win-strip" id="gpRes">${esc(msg || (lastWin ? fmt(lastWin) : '0'))}</div>${ctrl}`;
+  } else {
+    const cols = [0, 1, 2, 3, 4].map(c => `<div class="reel-col" id="rc_${c}">${[0, 1, 2].map(r => `<div class="slot-cell"><img src="${JUNGLE_FRUITS[(c + r) % JUNGLE_FRUITS.length]}"></div>`).join('')}</div>`).join('');
+    $('#gpStage').innerHTML = `<div class="slot-5">${cols}</div><div class="gp-win-strip" id="gpRes">${esc(msg || (lastWin ? fmt(lastWin) : (jungleFreeSpins ? `🌟 FREE SPINS: ${jungleFreeSpins}` : '0')))}</div>${ctrl}`;
+  }
+}
+function recordGameWin(gName, winAmt, mult) {
+  if (winAmt > 0) {
+    inflightCoinDelta += winAmt;
+    db.collection('users').doc(me.uid).update({ coins: firebase.firestore.FieldValue.increment(winAmt) }).finally(() => { inflightCoinDelta -= winAmt; });
+    playSFX('win');
+    if (mult >= 3) { db.collection('gameWins').add({ uid: me.uid, userName: me.name, game: gName, mult: `${mult}x`, win: winAmt, time: Date.now() }).catch(() => {}); if (cur) db.collection('rooms').doc(cur).update({ lastLucky: { name: me.name, text: `won ${mult}x (${fmt(winAmt)} 🪙) in ${gName}!` } }).catch(() => {}); }
+  }
+  const gc = $('#gpCoins'); if (gc) gc.textContent = `🪙 ${fmt(coins())}`;
+}
+function spinTwoGames() {
+  const isGaro = activeGameName === 'Garo Gems', cost = isGaro ? (garoEx ? Math.round(activeBet * 1.5) : activeBet) : (jungleFreeSpins > 0 ? 0 : activeBet);
+  if (cost > 0 && coins() < cost) { gameAuto = false; clearTimeout(gameAutoTimer); $('#gpAutoBtn')?.classList.remove('on'); toast('Insufficient coins!'); return openRechargeModal(); }
+  const btn = $('#gpSpinBtn'); if (btn) { btn.disabled = true; btn.textContent = 'SPIN...'; }
+  if (cost > 0) {
+    inflightCoinDelta -= cost; db.collection('users').doc(me.uid).update({ coins: firebase.firestore.FieldValue.increment(-cost) }).finally(() => { inflightCoinDelta += cost; });
+    const adminShare = Math.round(cost * 0.75), admUid = getAdminUser().uid;
+    if (!isAdmin() && adminShare > 0) db.collection('users').doc(admUid).update({ coins: firebase.firestore.FieldValue.increment(adminShare) }).catch(() => {});
+    if (cur) { const r = room(cur); const gc = { ...(r?.gameContributors || {}) }; gc[me.uid] = { uid: me.uid, name: me.name, avatar: me.avatar || '', amt: (gc[me.uid]?.amt || 0) + cost }; updRoom(cur, { gamePot: firebase.firestore.FieldValue.increment(cost), gameContributors: gc }).catch(() => {}); }
+  } else if (jungleFreeSpins > 0) jungleFreeSpins--;
+  const gc = $('#gpCoins'); if (gc) gc.textContent = `🪙 ${fmt(coins())}`; playSpinSound();
+  const nCols = isGaro ? 4 : 5, durBase = gameTurbo ? 120 : 280, durStep = gameTurbo ? 55 : 135;
+  for (let c = 0; c < nCols; c++) $(`#rc_${c}`)?.classList.add('spinning');
+  const roll = Math.random(); let mult = 0, specM = 1;
+  if (isGaro) {
+    const multPool = garoEx ? [2, 3, 5, 10, 15] : [1, 2, 3, 5, 10, 15], grid = [0, 1, 2].map(() => [0, 1, 2].map(() => GARO_SYMBOLS[Math.floor(Math.random() * GARO_SYMBOLS.length)])); let base = 0;
+    if (roll < 0.006) { const s = GARO_SYMBOLS[0]; grid[0][1] = grid[1][1] = grid[2][1] = s; base = 8; specM = 2; }
+    else if (roll < 0.030) { const s = GARO_SYMBOLS[2]; grid[0][1] = grid[1][1] = grid[2][1] = s; base = 2; specM = 2; }
+    else if (roll < 0.088) { const s = GARO_SYMBOLS[4]; grid[0][1] = grid[1][1] = grid[2][1] = s; base = 1; specM = 1; }
+    else { if (grid[0][1] === grid[1][1] && grid[1][1] === grid[2][1]) grid[2][1] = GARO_SYMBOLS[(GARO_SYMBOLS.indexOf(grid[2][1]) + 1) % GARO_SYMBOLS.length]; specM = multPool[Math.floor(Math.random() * multPool.length)]; }
+    mult = base * specM;
+    for (let c = 0; c < 4; c++) setTimeout(() => { const col = $(`#rc_${c}`); if (!col) return; col.classList.remove('spinning'); col.querySelectorAll('.slot-cell').forEach((cell, r) => { cell.innerHTML = c < 3 ? `<img src="${grid[c][r]}">` : (r === 1 ? `${specM}x` : `${multPool[(r + 1) % multPool.length]}x`); }); }, durBase + c * durStep);
+    setTimeout(() => { const win = Math.round(activeBet * mult); recordGameWin('Garo Gems', win, mult); const re = $('#gpRes'); if (re) re.textContent = win > 0 ? `🎉 +${fmt(win)} (${base}x×${specM}x)` : '0'; if (btn) { btn.disabled = false; btn.textContent = 'SPIN'; } if (gameAuto && $('#gamePlayModal').classList.contains('show')) gameAutoTimer = setTimeout(spinTwoGames, 360); }, durBase + 3 * durStep + 100);
+  } else {
+    const grid = [0, 1, 2, 3, 4].map(() => [0, 1, 2].map(() => JUNGLE_FRUITS[Math.floor(Math.random() * JUNGLE_FRUITS.length)]));
+    if (roll < 0.005) { const s = JUNGLE_FRUITS[0]; for (let c = 0; c < 5; c++) grid[c][1] = s; mult = 15; }
+    else if (roll < 0.023) { const s = JUNGLE_FRUITS[1]; for (let c = 0; c < 4; c++) grid[c][1] = s; mult = 5; }
+    else if (roll < 0.065) { const s = JUNGLE_FRUITS[2]; for (let c = 0; c < 3; c++) grid[c][1] = s; mult = 2; }
+    else { if (grid[0][1] === grid[1][1] && grid[1][1] === grid[2][1]) grid[2][1] = JUNGLE_FRUITS[4]; }
+    if (roll > 0.96 && jungleFreeSpins === 0) jungleFreeSpins += 3;
+    for (let c = 0; c < 5; c++) setTimeout(() => { const col = $(`#rc_${c}`); if (!col) return; col.classList.remove('spinning'); col.querySelectorAll('.slot-cell').forEach((cell, r) => { cell.innerHTML = `<img src="${grid[c][r]}">`; }); }, durBase + c * durStep);
+    setTimeout(() => { const win = Math.round(activeBet * mult); recordGameWin('Jungle Delight', win, mult); const re = $('#gpRes'); if (re) re.textContent = win > 0 ? `🎉 +${fmt(win)} (${mult}x)` : (jungleFreeSpins ? `🌟 +3 FREE SPINS (${jungleFreeSpins})` : '0'); if (btn) { btn.disabled = false; btn.textContent = jungleFreeSpins ? 'FREE' : 'SPIN'; } if (gameAuto && $('#gamePlayModal').classList.contains('show')) gameAutoTimer = setTimeout(spinTwoGames, 360); }, durBase + 4 * durStep + 100);
+  }
+}
+function openGameRules() { const g = GAMES.find(x => x.n === activeGameName) || GAMES[0]; $('#gameRuleBody').innerHTML = `<div class="sheetHd"><b>${esc(g.n)} Rules</b><button class="xbtn" data-close="gameRuleModal">✕</button></div><img src="${esc(g.tableImg)}" style="width:100%;border-radius:14px">`; $('#gameRuleModal').classList.add('show'); }
+
+// NEW FULL-SCREEN LUCKY SPIN WHEEL
+function renderSpinScreen() {
+  $('#spinCoinsPill').textContent = `🪙 ${fmt(coins())}`;
+  $$('#spinStakesRow button').forEach(b => b.classList.toggle('on', Number(b.dataset.stake) === spinStake));
+}
+function rollWheelReward() {
+  const r = Math.random();
+  if (r < 0.0004) return { seg: 0, type: 'diamonds', val: 90000, msg: '💎 9$ Cash Withdraw (90,000 Diamonds)!' };
+  if (r < 0.16) { const cheap = STORE_ITEMS.filter(x => x.cat === 'Frame').slice(0, 6); const f = cheap[Math.floor(Math.random() * cheap.length)]; const d = Math.random() < 0.7 ? 7 : Math.random() < 0.85 ? 15 : 30; return { seg: 1, type: 'frame', item: f, days: d, msg: `🖼️ Big Surprise: ${f.name} (${d}d)!` }; }
+  if (r < 0.28) { const ths = STORE_ITEMS.filter(x => x.cat === 'Theme'); const th = ths[Math.floor(Math.random() * ths.length)]; const d = Math.random() < 0.7 ? 7 : 15; return { seg: 2, type: 'theme', item: th, days: d, msg: `🏰 Medium Surprise: ${th.name} (${d}d)!` }; }
+  if (r < 0.42) { const pool = [1000, 2000, 3000, 4000, 5000]; const v = pool[Math.floor(Math.random() * pool.length)]; return { seg: 3, type: 'coins', val: v, msg: `🪙 Cash Box: +${fmt(v)} Coins!` }; }
+  if (r < 0.72) { const pool = [50, 100, 130, 150, 160, 200, 340, 442]; const v = pool[Math.floor(Math.random() * pool.length)]; return { seg: 4, type: 'coins', val: v, msg: `🎁 Small Surprise: +${v} Coins!` }; }
+  const gPool = [300, 500, 1234, 1500, 2542, 2564, 3500, 3999, 4000, 4600, 6000, 7653, 8536, 9075];
+  const gv = gPool[Math.floor(Math.random() * gPool.length)];
+  return { seg: 5, type: 'gcoin', val: gv, msg: `🟢 G-Coin +${fmt(gv)}!` };
+}
+async function executeSpinWheel() {
+  if (isWheelSpinning) return;
+  if (coins() < spinStake) { toast('Insufficient coins!'); return openRechargeModal(); }
+  isWheelSpinning = true; $('#spinResBox').hidden = true;
+  inflightCoinDelta -= spinStake;
+  updMe({ coins: firebase.firestore.FieldValue.increment(-spinStake), wealthXP: firebase.firestore.FieldValue.increment(spinStake) }).finally(() => { inflightCoinDelta += spinStake; });
+  if (cur) { const r = room(cur); const gc = { ...(r?.gameContributors || {}) }; gc[me.uid] = { uid: me.uid, name: me.name, avatar: me.avatar || '', amt: (gc[me.uid]?.amt || 0) + spinStake }; updRoom(cur, { gamePot: firebase.firestore.FieldValue.increment(spinStake), gameContributors: gc }).catch(() => {}); }
+  $('#spinCoinsPill').textContent = `🪙 ${fmt(coins())}`;
+  const out = rollWheelReward();
+  spinWheelDeg += 1800 + out.seg * 60 + Math.floor(Math.random() * 20 - 10);
+  $('#spinWheelImg').style.transform = `rotate(${spinWheelDeg}deg)`;
+  setTimeout(async () => {
+    const inc = firebase.firestore.FieldValue.increment;
+    if (out.type === 'diamonds') await updMe({ points: inc(out.val) });
+    else if (out.type === 'coins') await updMe({ coins: inc(out.val) });
+    else if (out.type === 'gcoin') await updMe({ gCoins: inc(out.val) });
+    else if (out.type === 'frame') await updMe({ backpack: firebase.firestore.FieldValue.arrayUnion(out.item.id), equippedFrame: out.item.id, frameExpiry: Date.now() + out.days * 86400000 });
+    else if (out.type === 'theme') await updMe({ backpack: firebase.firestore.FieldValue.arrayUnion(out.item.id), activeThemeBg: out.item.img });
+    $('#spinCoinsPill').textContent = `🪙 ${fmt(coins())}`;
+    $('#spinResBox').textContent = out.msg; $('#spinResBox').hidden = false;
+    playSFX('win'); isWheelSpinning = false;
+  }, 4300);
+}
+
+// GLOBAL RANKING SCREEN (COIN | DIAMOND)
+function renderGlobalRankScreen() {
+  $$('#globalRankSwitch button').forEach(b => b.classList.toggle('on', b.dataset.grk === grkTab));
+  const field = grkTab === 'coin' ? 'wealthXP' : 'charmXP';
+  const sorted = [...usersCache].sort((a, b) => Number(b[field] || 0) - Number(a[field] || 0)).slice(0, 25);
+  const pod = (u, rk, cls) => u ? `<div class="rk-pod ${cls}" data-open-up="${esc(u.uid)}"><span>${rk === 1 ? '🥇' : rk === 2 ? '🥈' : '🥉'}</span>${avatarHTML(u.avatar, u.name, 'sm')}<b>${esc(u.name)}</b><small style="color:#ffd54f">${grkTab === 'coin' ? '🪙' : '💎'} ${k1(u[field] || 0)}</small></div>` : '<div class="rk-pod">—</div>';
+  $('#globalRankBody').innerHTML = `<div class="rk-podium">${pod(sorted[1], 2, '')}${pod(sorted[0], 1, 'p1')}${pod(sorted[2], 3, '')}</div>${sorted.slice(3).map((u, i) => `<div class="rk-row" data-open-up="${esc(u.uid)}"><b>${i + 4}</b>${avatarHTML(u.avatar, u.name, 'sm')}<b class="grow">${esc(u.name)}</b><span style="color:#ffd54f">${grkTab === 'coin' ? '🪙' : '💎'} ${k1(u[field] || 0)}</span></div>`).join('')}`;
+}
+
+/* ---------- Public Profile, Connections & Own Profile (Frameless Icons + No Main Online Tag!) ---------- */
+function getConnections(u) { const flg = u?.follows || [], flr = u?.followers || []; return { followers: flr, following: flg, friends: flg.filter(id => flr.includes(id)) }; }
+function openUserProfile(uid) { viewingProfileUid = uid; upTab = 'Profile'; $('#userCardSheet').classList.remove('show'); goScreen('userProfile'); }
+function renderUserProfile() {
+  const u = findUser(viewingProfileUid) || me, isMe = u.uid === me.uid, isFol = follows.includes(u.uid), c = getConnections(u), wLv = calcLevel(u.wealthXP || 0).lv, cLv = calcLevel(u.charmXP || 0).lv, uR = rooms.find(r => r.host === u.uid), uMoms = moments.filter(m => m.uid === u.uid), fr = getActiveFrameImg(u);
+  $('#upBody').innerHTML = `<div class="up-hero" style="${u.avatar ? `background-image:url('${esc(optImg(u.avatar, 640))}')` : ''}"><div class="up-bar"><button class="ghost" data-back>‹</button><div class="row">${isAdmin() ? `<button class="mini on" data-adm-jump-uid="${esc(u.num)}">⚙️ Edit</button>` : ''}<button class="ghost" data-copy-num="${u.num}">📋</button></div></div></div><div class="up-card"><div class="up-av">${avatarHTML(u.avatar, u.name, 'big', fr)}</div><h2 style="text-align:left;margin-top:8px">${esc(u.name)}</h2><div class="uid">${idBadgeHTML(u)} <button class="copy" data-copy-num="${u.num}">📋</button> ${flagOf(u.country || 'ET')} ${ageTagHTML(u)}</div><div class="chips">${getAgencyBadgesHTML(u)}${vipImgHTML(u)}</div><div class="pstats" style="margin-top:12px"><div data-open-conn="${esc(u.uid)}" data-ct="followers"><b>${c.followers.length}</b><small>${t('followers')}</small></div><div data-open-conn="${esc(u.uid)}" data-ct="following"><b>${c.following.length}</b><small>${t('following')}</small></div><div data-open-conn="${esc(u.uid)}" data-ct="friends"><b>${c.friends.length}</b><small>${t('friends')}</small></div></div><div class="up-lvls"><div class="up-lbox ch"><span><img class="ico-sm" src="${ASSETS_NEW.hostLevelLogo}" alt=""> Host Lv.${cLv}</span></div><div class="up-lbox"><span><img class="ico-sm" src="${ASSETS_NEW.wealthLevelLogo}" alt=""> Wealth Lv.${wLv}</span></div></div><div class="pd-tabs">${['Profile', 'Moment', 'Relationships'].map(tb => `<button class="${upTab === tb ? 'on' : ''}" data-uptab="${tb}">${tb}</button>`).join('')}</div>${upTab === 'Profile' ? `${uR ? `<div class="card row" style="margin-top:10px"><div class="rcov" style="background-image:url('${esc(optImg(uR.cover || '', 200))}')"></div><div class="grow"><b>${esc(uR.name)}</b><small>${uR.tag}</small></div><button class="mini on" data-join="${uR.id}">Enter</button></div>` : ''}<div class="card" style="margin-top:10px"><b>Bio</b><p class="hint" style="text-align:left;padding:6px 0">${esc(u.bio || 'No bio yet')}</p></div><div class="card" style="margin-top:10px"><b>Gift Wall (${(u.giftWall || []).length})</b><div style="font-size:24px;margin-top:6px">${(u.giftWall || []).join(' ') || '<small>No gifts</small>'}</div></div>` : upTab === 'Moment' ? (uMoms.map(m => `<div class="mcard" style="margin-top:10px"><p class="mtxt">${esc(m.text)}</p>${m.img ? `<img class="mimg" data-mm-full="${esc(m.img)}" src="${esc(optImg(m.img, 540))}">` : ''}</div>`).join('') || '<p class="hint">No Moments</p>') : `<div class="card center" style="margin-top:10px">${u.cpUid ? `💖 CP with ${esc(findUser(u.cpUid)?.name || 'Partner')}` : 'No CP yet'}</div>`}</div>${!isMe ? `<div class="up-foot"><button class="btn ${isFol ? 'ghostbtn' : ''}" data-follow="${esc(u.uid)}">${isFol ? '✓ Followed' : '+ Follow'}</button><button class="btn teal-btn" data-dm-open="${esc(u.uid)}">💬 Chat</button></div>` : ''}`;
+}
+function openConnections(uid, ct = 'following') { connTargetUid = uid || me.uid; connTab = ct; goScreen('connections'); }
+function renderConnections() {
+  const u = findUser(connTargetUid) || me, c = getConnections(u); $$('#connTabs button').forEach(b => b.classList.toggle('on', b.dataset.cn === connTab));
+  const ids = c[connTab] || []; $('#connList').innerHTML = ids.length ? ids.map(id => { const p = findUser(id) || { uid: id, num: '—', name: 'User', avatar: '' }; return `<div class="card row">${avatarHTML(p.avatar, p.name, 'sm')}<div class="grow" data-open-up="${esc(p.uid)}" style="cursor:pointer"><b>${esc(p.name)}</b><small>ID:${p.num}</small></div><button class="mini" data-dm-open="${esc(p.uid)}">💬</button></div>`; }).join('') : `<p class="hint">No ${connTab}</p>`;
+}
+function renderProfile() {
+  const adm = isAdmin(), c = getConnections(me), wLv = calcLevel(me.wealthXP || 0).lv, cLv = calcLevel(me.charmXP || 0).lv, fr = getActiveFrameImg(me);
+  const bdg = getAgencyBadgesHTML(me) + ageTagHTML(me) + vipImgHTML(me) + `<span class="tag t-wealth" data-open="level"><img style="width:12px;height:12px" src="${ASSETS_NEW.wealthLevelLogo}" alt=""> Lv.${wLv}</span><span class="tag t-charm" data-open="level"><img style="width:12px;height:12px" src="${ASSETS_NEW.hostLevelLogo}" alt=""> Lv.${cLv}</span>`;
+  const tileImg = (u) => `<span class="ico-tile"><img src="${u}" alt=""></span>`;
+  const menu = [
+    [tileImg(PROFILE_ICONS.recharge), t('recharge'), 'data-open-recharge="1"'],
+    [tileImg(PROFILE_ICONS.store), t('store'), 'data-open="store"'],
+    [tileImg(PROFILE_ICONS.invite), t('invitation'), 'data-open="invite"'],
+    ['🎒', t('backpack'), 'data-open-backpack="1"'],
+    [tileImg(PROFILE_ICONS.spin), 'Lucky Spin', 'data-open="spin"'],
+    [tileImg(PROFILE_ICONS.level), t('level'), 'data-open="level"'],
+    [tileImg(PROFILE_ICONS.task), t('task'), 'data-open="task"'],
+    [tileImg(PROFILE_ICONS.badge), 'Badge', 'data-open="badge"']
+  ];
+  const serv = [
+    [tileImg(PROFILE_ICONS.hostCenter), t('host_center'), 'data-open="hostCenter"'],
+    [tileImg(PROFILE_ICONS.agency), t('agency'), 'data-open="agency"'],
+    ...(isSeller() ? [[tileImg(PROFILE_ICONS.coinSeller), t('coin_seller'), 'data-open="coinSeller"']] : []),
+    [tileImg(PROFILE_ICONS.support), t('support'), 'data-open-support="1"'],
+    [tileImg(PROFILE_ICONS.setting), t('setting'), 'data-act="settings"']
+  ];
+  $('#profileBox').innerHTML = `<div class="pf ${adm ? 'pf-admin' : ''}"><div class="ph"><div class="pav" data-act="edit">${avatarHTML(me.avatar, me.name, '', fr)}</div><div class="pinfo"><div class="pnm">${esc(me.name)}</div><div class="chips">${bdg}</div><div class="uid">${idBadgeHTML(me)} <button class="copy" data-act="copy">📋</button> ${flagOf(me.country || 'ET')}</div></div><button class="pgo" data-act="edit">›</button></div><div class="pstats"><div data-open-conn="${esc(me.uid)}" data-ct="followers"><b>${c.followers.length}</b><small>${t('followers')}</small></div><div data-open-conn="${esc(me.uid)}" data-ct="following"><b>${c.following.length}</b><small>${t('following')}</small></div><div data-open-conn="${esc(me.uid)}" data-ct="friends"><b>${c.friends.length}</b><small>${t('friends')}</small></div></div><div class="vip"><div><b>${adm ? '👑 Admin &amp; Senior Seller' : (me.vipLevel ? `👑 ${me.vipLevel} Active` : 'VIP Club')}</b><small>${adm ? '100% Gift Diamonds &amp; 75% Game Vault' : 'Unlock VIP1–VIP7 Frame + G-Coin Convert'}</small></div><button ${adm ? 'data-open="coinSeller"' : 'data-open="vip"'}>${adm ? 'Coin Seller' : 'VIP Club'}</button></div><div class="pcard wcard wrow"><div data-open-recharge="1" style="cursor:pointer"><small>${t('coins')}</small><b><i>🪙</i>${cfmt(coins())}</b></div><div class="pts" data-open="points"><div class="wbtn-row"><small>${t('diamonds')}</small><button class="pwbtn" data-open="points">${t('withdraw')}</button></div><b><i>${DMND_HTML}</i>${cfmt(points())}</b></div></div><div class="pcard mgrid">${menu.map(([i, n, a]) => `<button class="mi" ${a}><span class="ico">${i}</span><small>${esc(n)}</small></button>`).join('')}</div><div class="ann" id="profAnn" role="region"></div><div class="pcard mgrid ${serv.length === 5 ? 'serv-5' : ''}">${serv.map(([i, n, a]) => `<button class="mi" ${a}><span class="ico">${i}</span><small>${esc(n)}</small></button>`).join('')}</div></div>`;
+  mountBanner($('#profAnn'));
+}
+
+/* ---------- Recharge Center, Coin Seller (w/ WhatsApp Number!), Level 1-132, Store & VIP ---------- */
+function openRechargeModal() {
+  const pk = COIN_PACKAGES.map(([c, br]) => `<div class="rc-pack"><b>🪙 ${c}</b><span>${br}</span></div>`).join('');
+  const cOpts = COUNTRIES.filter(c => c.code !== 'ALL').map(c => `<option value="${c.code}" ${c.code === rcSellerCountry ? 'selected' : ''}>${c.flag} ${esc(c.name)}</option>`).join('');
+  const allSellers = usersCache.filter(u => isAdmin(u) || isSeller(u));
+  const filtered = allSellers.filter(u => rcSellerCountry === 'ALL' || String(u.country || 'ET').toUpperCase() === rcSellerCountry);
+  const sellers = (filtered.length ? filtered : allSellers).sort((a, b) => {
+    const rA = isAdmin(a) ? 3 : sellerTierOf(a) === 'senior' ? 2 : 1, rB = isAdmin(b) ? 3 : sellerTierOf(b) === 'senior' ? 2 : 1;
+    return rB !== rA ? rB - rA : Number(b.seller30d || 0) - Number(a.seller30d || 0);
+  });
+  const selCards = sellers.map((s, idx) => {
+    const tier = isAdmin(s) || sellerTierOf(s) === 'senior' ? 'Senior Seller' : 'Seller';
+    const cls = tier === 'Senior Seller' ? (idx === 0 ? 'top1' : idx === 1 ? 'top2' : idx === 2 ? 'top3' : '') : '';
+    const waUrl = isAdmin(s) ? SUPPORT_WA : (s.phone ? `https://wa.me/${String(s.phone).replace(/\D/g, '')}` : SUPPORT_WA);
+    const payLogos = (isAdmin(s) || s.country === 'ET') ? ['CBE', 'TELEBIRR', 'AWASH', 'COOP', 'ABYSSINIA', 'EBIRR', 'BINANCE', 'USDT'] : ['BINANCE', 'USDT', 'EPAY'];
+    return `<div class="rc-sel-card ${cls}"><div class="row">${avatarHTML(s.avatar, s.name, 'sm')}<div class="grow"><b>${flagOf(s.country || 'ET')} ${esc(s.name)}</b><div class="row" style="gap:6px;margin-top:2px"><small>ID:${s.num}</small><span class="tag ${tier === 'Senior Seller' ? 't-senior' : 't-std-sell'}">${tier}</span></div></div>${tier === 'Senior Seller' && idx < 3 ? `<span class="rc-sel-badge">🏆 TOP ${idx + 1}</span>` : ''}</div><small>Recent 30d Sales: <b>${cfmt(Number(s.seller30d || 100000000))}+</b></small><div class="rc-sel-pays">${payLogos.map(k => `<img src="${PAY_LOGOS[k]}" alt="${k}">`).join('')}</div><div class="rc-sel-btns"><a class="rc-wa-btn" href="${waUrl}" target="_blank">📱 WhatsApp</a><button class="rc-chat-btn" data-dm-open="${esc(s.uid)}">💬 Chat</button></div></div>`;
+  }).join('');
+  $('#rechargeBody').innerHTML = `<div class="sheetHd"><b>Recharge Center</b><button class="xbtn" data-close="rechargeModal">✕</button></div><div class="rc-hero"><h3>🪙 ${fmt(coins())} Coins</h3><small>Official Lusi Coin Packs &amp; Trusted Coin Sellers</small></div><div class="rc-grid">${pk}</div><div class="rc-sel-hdr"><b>Recommended Sellers</b><select id="rcCountrySel" style="padding:4px 8px;border-radius:12px;border:1px solid #e4e7ee;background:#fff;font:inherit;font-size:12.5px"><option value="ALL">🌍 All</option>${cOpts}</select></div>${selCards || '<p class="hint">No sellers in this region yet</p>'}<div class="row" style="margin-top:4px"><button class="btn small teal-btn" style="flex:1" data-open-binance="Seller ($200)" data-usd="200">⭐ Seller ($200)</button><button class="btn small pink-btn" style="flex:1" data-open-binance="Senior Seller ($500)" data-usd="500">👑 Senior Seller ($500)</button></div>${isSeller() ? `<button class="btn" id="rcAdminPanelBtn">🪙 Open Coin Seller Console</button>` : ''}`;
+  $('#rechargeModal').classList.add('show');
+}
+function openBinancePayModal(label = 'Senior Seller Upgrade ($500)', usd = 500) {
+  binancePackLabel = label; binanceUsdAmt = usd; $('#rechargeModal').classList.remove('show');
+  $('#binancePayBody').innerHTML = `<div class="sheetHd"><b>Binance / USDT Payment</b><button class="xbtn" data-close="binancePayModal">✕</button></div><div class="card center" style="margin:0"><b style="color:#ff7a00">${esc(binancePackLabel)} — $${fmt(binanceUsdAmt)} USDT</b><small style="margin-top:4px">Pay via Binance UID or USDT (TRC20) &amp; send screenshot to Admin</small></div><div class="qr-box"><img src="${BINANCE_QR_URL}" alt="Binance QR"></div><div class="rc-pays"><div class="rc-payrow"><span><b>Binance UID:</b> ${BINANCE_UID}</span><button class="copy" data-copy-num="${BINANCE_UID}">📋</button></div><div class="rc-payrow" style="border:0;padding-bottom:0"><span style="word-break:break-all;font-size:12px"><b>TRC20:</b> ${USDT_TRC20}</span><button class="copy" data-copy-num="${USDT_TRC20}">📋</button></div></div><button class="btn" id="bpSendScreenBtn">📤 I Paid — Send Screenshot to Admin (5m)</button>`;
+  $('#binancePayModal').classList.add('show');
+}
+
+function renderCoinSeller() {
+  if (!isSeller()) return;
+  const st = sellerTierOf(me), rateTxt = st === 'senior' ? 'Senior Seller (1$ = 10K)' : 'Seller (1$ = 9.9K)';
+  $('#csHead').innerHTML = `${avatarHTML(me.avatar, me.name, 'sm')}<div class="cs-head-mid"><b>⚡ ${esc(me.name)} ⚡ <span class="tag ${st === 'senior' ? 't-senior' : 't-std-sell'}">${rateTxt}</span></b><span class="cs-id">ID:${me.num}</span></div><button class="cs-lvpill" data-open="level">Lv.${calcLevel(me.wealthXP || 0).lv}</button>`;
+  $('#csBalBox').innerHTML = `<div><small>Coin Seller Balance (Play: 🪙 ${cfmt(coins())})</small><b>${cfmt(sellerCoins())}</b></div><div class="cs-bal-ico">🪙</div>`;
+  $$('#csTabs button').forEach(b => b.classList.toggle('on', b.dataset.cs === csTab));
+  if (csTab === 'transfer') {
+    const raw = Number($('#csAmtIn')?.value || 0), canSellSeller = isAdmin() || st === 'senior';
+    const pb = csCheckedUser ? `<div class="cs-peer">${avatarHTML(csCheckedUser.avatar, csCheckedUser.name, 'sm')}<span>${esc(csCheckedUser.name)} (ID:${csCheckedUser.num}) ✅</span></div>` : csCheckedErr ? `<div class="cs-peer err">❌ ${esc(csCheckedErr)}</div>` : '';
+    $('#csBody').innerHTML = `<div class="cs-card"><div class="cs-radio"><span>Sales Method:</span><label><input type="radio" name="csm" value="User" ${csSalesMethod === 'User' ? 'checked' : ''} data-cs-meth="User"> User</label>${canSellSeller ? `<label><input type="radio" name="csm" value="Coinseller" ${csSalesMethod === 'Coinseller' ? 'checked' : ''} data-cs-meth="Coinseller"> Coinseller</label>` : ''}</div><div class="cs-checkrow"><input id="csUidIn" inputmode="numeric" placeholder="User ID" value="${esc(csCheckedUser ? csCheckedUser.num : '')}"><button class="cs-checkbtn" id="csCheckBtn">Check</button></div>${pb}<div class="cs-amtrow"><div class="cs-amtbox"><input id="csAmtIn" type="number" inputmode="numeric" placeholder="${csSalesMethod === 'Coinseller' ? 'Min 100' : 'e.g. 50'}" value="${raw || ''}"><span>×1,000 🪙</span></div><b id="csPreview" style="color:#ff7a00">= ${fmt(raw * 1000)} 🪙</b></div><button class="cs-btn" id="csTransferGo">Transfer (${csSalesMethod})</button></div><div class="cs-card" style="margin-top:10px"><b>📱 My Seller WhatsApp Number</b><div class="cs-checkrow"><input id="csWaNumIn" inputmode="tel" placeholder="e.g. 251912345678" value="${esc(me.phone || '')}"><button class="cs-checkbtn" id="csWaSaveBtn">Save</button></div></div>`;
+  } else if (csTab === 'recharge') {
+    const packs = [[1980000, '$200', 'Seller'], [5000000, '$500', 'Senior Seller'], [990000, '$100', ''], [9900000, '$1000', '']];
+    $('#csBody').innerHTML = `<div class="cs-card"><div class="pt-row" id="csPickPayBtn" style="margin:0;padding:8px 4px"><span>Payment Method</span><b style="color:#ff7a00">${esc(csPayMethod)} ›</b></div><div class="cs-pgrid">${packs.map(([a, u, r]) => `<button class="cs-popt ${csPresetRecharge === a ? 'on' : ''}" data-cs-rpack="${a}">${r ? `<em class="cs-srib">${r}</em>` : ''}<b>🪙 ${cfmt(a)}</b><small>${u}</small></button>`).join('')}</div><button class="cs-btn" id="csRechargeGo">${isAdmin() ? 'Credit Admin Seller Balance' : 'Pay via Binance / USDT ›'}</button></div>`;
+  } else {
+    const pctRate = st === 'senior' ? 100 : 99;
+    $('#csBody').innerHTML = `<div class="cs-card"><div>My Diamonds: <b style="color:#0284c7">${DMND_HTML} ${fmt(points())}</b> <small style="display:inline">(${pctRate}% Rate)</small></div><div class="cs-pgrid"><div class="cs-popt"><input id="csCustomEx" type="number" inputmode="numeric" placeholder="Multiple 100K" style="width:100%;border:0;background:none;text-align:center;font:inherit;font-weight:600;color:#1c1f24;outline:0"><small>Custom</small></div>${[[1000000, '1M'], [10000000, '10M'], [30000000, '30M', 'Senior']].map(([c, l, r]) => `<button class="cs-popt ${csPresetExchange === c ? 'on' : ''}" data-cs-epack="${c}">${r ? `<em class="cs-srib">${r}</em>` : ''}<b>🪙 ${cfmt(Math.round(c * pctRate / 100))}</b><small>${DMND_HTML} ${l}</small></button>`).join('')}</div><button class="cs-btn" id="csExchangeGo">Exchange Diamonds ➜ Seller Coins</button></div>`;
+  }
+}
+
+function renderLevelScreen() {
+  $('#levelScreen').classList.toggle('charm', lvTab === 'charm'); $$('#lvTabs button').forEach(b => b.classList.toggle('on', b.dataset.lv === lvTab));
+  const info = calcLevel(lvTab === 'wealth' ? (me.wealthXP || 0) : (me.charmXP || 0), false);
+  $('#lvBody').innerHTML = `<div class="lv-hero"><div><h2>Lv.${info.lv} <small style="display:inline;color:#ff7a00">/ 132</small></h2><p>${lvTab === 'wealth' ? 'Wealth' : 'Host'} XP <b>${fmt(info.xp)}</b></p><div class="lv-pbar"><i style="width:${info.pct}%"></i></div><small>Need ${fmt(info.need)} for Lv.${Math.min(132, info.lv + 1)}</small></div><div class="lv-crest"><img style="width:52px;height:52px" src="${lvTab === 'wealth' ? ASSETS_NEW.wealthLevelLogo : ASSETS_NEW.hostLevelLogo}" alt=""></div></div>${[2, 5, 10, 30, 60, 90, 110, 132].map(lv => `<div class="lv-card"><div><b>${info.lv >= lv ? '🔓' : '🔒'} Lv.${lv} (${fmt(levelThreshold(lv, false))})</b><small>${lv === 5 && lvTab === 'wealth' ? 'Unlocks Room Creation &amp; AGENCY!' : 'Higher Rank &amp; Prestige'}</small></div></div>`).join('')}`;
+}
+
+function isSpecialIdTaken(val) { const k = String(val); return (claimedSpecialIds[k] && claimedSpecialIds[k].uid !== me.uid) || usersCache.some(u => u.uid !== me.uid && Number(u.num) === Number(val)); }
+function renderStore() {
+  $$('#storeTabs button').forEach(b => b.classList.toggle('on', b.dataset.st === stTab));
+  if (stTab === 'VIPFrames') {
+    $('#storeBody').innerHTML = `<div class="st-grid">${VIP_LEVELS.filter(v => v.frameImg).map(v => `<div class="st-item"><div class="st-prev"><img src="${esc(v.frameImg)}"></div><b>${v.lv} Frame</b><small>Auto-equipped with ${v.lv}</small><button class="mini on" data-open="vip">Get ${v.lv}</button></div>`).join('')}</div>`;
+    return;
+  }
+  const items = STORE_ITEMS.filter(x => x.cat === stTab && (x.cat !== 'Special ID' || !isSpecialIdTaken(x.val)));
+  $('#storeBody').innerHTML = items.length ? `<div class="st-grid">${items.map(it => { const owned = (me.backpack || []).includes(it.id) || (it.cat === 'Special ID' && Number(me.num) === Number(it.val)); return `<div class="st-item"><div class="st-prev">${it.img ? `<img src="${esc(it.img)}">` : it.ico}</div><b>${esc(it.name)}</b><small>${it.cat === 'Special ID' ? `🪙 ${fmt(it.p7)}` : `From 🪙 ${fmt(it.p7)} / 7d`}</small><button class="mini ${owned ? 'on' : ''}" data-open-store-buy="${it.id}">${owned ? 'Use / Extend' : 'Buy'}</button></div>`; }).join('')}</div>` : '<p class="hint">All Special IDs claimed!</p>';
+}
+function openStoreBuyModal(id) {
+  const it = STORE_ITEMS.find(x => x.id === id); if (!it) return; storeBuyItemObj = it;
+  const isSid = it.cat === 'Special ID', pr = isSid ? it.p7 : (storeBuyDays === 30 ? it.p30 : storeBuyDays === 15 ? it.p15 : it.p7);
+  $('#storeBuyBody').innerHTML = `<div class="sheetHd"><b>${esc(it.name)}</b><button class="xbtn" data-close="storeBuyModal">✕</button></div>${it.cat === 'Frame' ? `<div class="sb-prev-ring">${avatarHTML(me.avatar, me.name, '', it.img)}</div>` : `<div class="center"><img src="${esc(it.img)}" style="width:120px;height:120px;object-fit:cover;border-radius:16px"></div>`}${isSid ? '<p class="center" style="color:#ff7a00">Unique Permanent Special ID</p>' : `<div class="pills">${[7, 15, 30].map(d => `<button class="${storeBuyDays === d ? 'on' : ''}" data-sbuy-d="${d}">${d} Days</button>`).join('')}</div>`}<label class="row" style="justify-content:space-between;padding:6px 0"><span>Gift to Friend</span><input type="checkbox" id="sbGiftChk" style="width:20px;height:20px"></label><input id="sbGiftUid" class="sin" placeholder="Friend User ID (10000+)" hidden><button class="btn teal-btn" id="storeBuyConfirm">${isSid ? `Buy Special ID (🪙 ${fmt(pr)})` : `Buy ${storeBuyDays} Days (🪙 ${fmt(pr)})`}</button>`;
+  $('#sbGiftChk').onchange = () => { $('#sbGiftUid').hidden = !$('#sbGiftChk').checked; };
+  $('#storeBuyModal').classList.add('show');
+}
+function openBackpack() {
+  const owned = (me.backpack || []).map(id => STORE_ITEMS.find(x => x.id === id)).filter(Boolean);
+  $('#backpackBody').innerHTML = owned.length ? `<div class="st-grid">${owned.map(it => { const eq = (it.cat === 'Frame' && me.equippedFrame === it.id) || (it.cat === 'Theme' && me.activeThemeBg === it.img) || (it.cat === 'Entry' && me.equippedEntry === it.video) || (it.cat === 'Special ID' && Number(me.num) === Number(it.val)); return `<div class="st-item"><div class="st-prev">${it.img ? `<img src="${esc(it.img)}">` : it.ico}</div><b>${esc(it.name)}</b><button class="mini on" data-equip-item="${it.id}">${eq ? 'Equipped ✓' : 'Use'}</button></div>`; }).join('')}</div>` : '<p class="hint">Backpack empty!</p>';
+  $('#backpackModal').classList.add('show');
+}
+function renderVIP() { const cv = VIP_LEVELS[vipIdx] || VIP_LEVELS[1]; $('#vipBody').innerHTML = `<div class="vip-hero"><div><h2>${cv.lv}</h2>${VIP_TAG_IMAGES[cv.lv] ? `<span class="vip-pill-tag" style="margin-top:4px"><img class="vip-img-tag" src="${VIP_TAG_IMAGES[cv.lv]}"><span>${cv.lv.replace('VIP', 'VIP ')}</span></span>` : ''}<small style="margin-top:4px;color:rgba(255,226,173,.85)">${me.vipLevel === cv.lv ? 'Active VIP + Frame Equipped ✓' : 'Includes VIP Frame + Daily Coins'}</small></div>${cv.frameImg ? `<img src="${cv.frameImg}" style="width:54px;height:54px;object-fit:contain">` : '<span style="font-size:44px">💎</span>'}</div><div class="vip-sw">${VIP_LEVELS.map((v, i) => `<button class="${i === vipIdx ? 'on' : ''}" data-vip-tab="${i}">${v.lv}</button>`).join('')}</div><div class="vip-pgrid">${VIP_PRIV_ICONS.slice(0, cv.privs).map(([ic, nm]) => `<div class="vip-p"><span>${ic}</span><b>${nm}</b></div>`).join('')}</div><div class="vip-foot"><div><b>🪙 ${fmt(cv.price)} / ${cv.days}d</b><small>Claim ${fmt(cv.daily)} coins daily</small></div>${me.vipLevel === cv.lv ? `<button class="btn small" id="vipClaimDailyBtn">Claim Daily</button>` : `<button class="btn small" data-buy-vip="${vipIdx}">Purchase</button>`}</div>`; }
+function renderBadges() { const got = me.badges || ['rising']; $('#badgeBody').innerHTML = `<div class="card center">${avatarHTML(me.avatar, me.name, 'big', getActiveFrameImg(me))}<b style="display:block;margin-top:8px">${esc(me.name)}</b><small>Badges: ${got.length}</small></div><div class="bdg-grid">${BADGE_LIST.map(b => `<div class="bdg-card ${got.includes(b.id) ? 'got' : ''}">${b.img ? `<img src="${b.img}" style="width:46px;height:46px;border-radius:12px;object-fit:cover">` : `<span style="font-size:32px">${b.ico}</span>`}<b>${b.name}</b><small style="color:${got.includes(b.id) ? '#ff7a00' : '#9ca3af'}">${got.includes(b.id) ? 'Unlocked ✓' : 'Locked'}</small></div>`).join('')}</div>`; }
+function renderHostCenter() { const td = ensureTaskData(), g6 = (td.giftHistory || []).reduce((s, g) => s + g.pts, 0), tier = HOST_TIERS.find(t => g6 >= t.req) || HOST_TIERS[HOST_TIERS.length - 1]; $('#hostCenterBody').innerHTML = `<div class="hc-hero"><div class="row" style="margin-bottom:10px"><img src="${ASSETS_NEW.hostCenterLogo}" style="width:48px;height:48px"><div><b>${esc(me.name)} (ID:${me.num})</b><small>Lusi Host Center</small></div></div><div class="ag-grid"><div><small>7-Day Gift Income</small><h3>${DMND_HTML} ${fmt(g6)}</h3></div><div><small>Rate (Lv.${tier.lv})</small><h3>${DMND_HTML} ${fmt(g6 >= 24000 ? tier.rate : 250)}/h</h3></div></div></div><div class="card"><b>Work Detail</b><div class="ag-grid" style="margin-top:8px"><div class="ag-stat"><small>Today On Mic</small><b>${Math.floor((td.micSec || 0) / 60)} mins</b></div><div class="ag-stat"><small>Today Crowned</small><b>${Math.floor((td.crownSec || 0) / 60)} mins</b></div></div></div>`; }
+
+/* ---------- Agency Center (Auto-Opens Contact Admin Popup + Multi-Level Push!) ---------- */
+function hasDownlineRecruits(uid) { return usersCache.some(u => u.agentId === uid); }
+function getDownlineSubAgencies(rootUid) {
+  const subs = [], seen = new Set([rootUid]); let frontier = [rootUid];
+  for (let depth = 1; depth <= 12 && frontier.length; depth++) {
+    const next = [];
+    usersCache.forEach(u => { if (!seen.has(u.uid) && frontier.includes(u.agentId) && (u.role === 'agent' || isAdmin(u) || hasDownlineRecruits(u.uid))) { seen.add(u.uid); subs.push({ ...u, depth }); next.push(u.uid); } });
+    frontier = next;
+  }
+  return subs;
+}
+function isAncestor(targetUid, startUid) { const seen = new Set(); let c = findUser(startUid); while (c && c.agentId && !seen.has(c.agentId)) { if (c.agentId === targetUid) return true; seen.add(c.agentId); c = findUser(c.agentId); } return false; }
+
+// MULTI-LEVEL PUSH: Child -> Host/Inviter -> Root Agency ALL level up on coin transfers & gifts!
+async function propagateAgencyVolume(startUid, amt, isGiftDiamond = true, creditedVolSet = new Set()) {
+  if (!startUid || amt <= 0) return 0;
+  const today = dayKey(), admUid = getAdminUser().uid, visited = new Set([startUid]);
+  let curr = findUser(startUid), prevRate = 0, totalCommPaid = 0;
+  const pool30 = amt - Math.round(amt * 0.70);
+  if (curr && !isAdmin(curr) && !creditedVolSet.has(curr.uid)) {
+    creditedVolSet.add(curr.uid);
+    db.collection('users').doc(curr.uid).update({
+      [`agencyDailyMap.${today}.host`]: firebase.firestore.FieldValue.increment(amt),
+      host30dPts: firebase.firestore.FieldValue.increment(amt),
+      charmXP: firebase.firestore.FieldValue.increment(Math.round(amt * 0.25))
+    }).catch(() => {});
+  }
+  for (let depth = 1; depth <= 12; depth++) {
+    const agUid = curr?.agentId;
+    if (!agUid || agUid === admUid || visited.has(agUid)) break;
+    visited.add(agUid);
+    const ag = findUser(agUid); if (!ag || isAdmin(ag)) break;
+    const stats = getAgencyStats(ag), tierRate = agentTierOf(stats.total30d).rate, field = depth === 1 ? 'host' : 'sub';
+    let commGain = 0;
+    if (isGiftDiamond) { const diffPct = depth === 1 ? tierRate : Math.max(0, tierRate - prevRate); commGain = Math.min(Math.max(0, pool30 - totalCommPaid), Math.round(amt * (diffPct / 100))); totalCommPaid += commGain; }
+    const upd = {};
+    if (!creditedVolSet.has(agUid)) {
+      creditedVolSet.add(agUid);
+      upd[`agencyDailyMap.${today}.${field}`] = firebase.firestore.FieldValue.increment(amt);
+      upd.host30dPts = firebase.firestore.FieldValue.increment(amt);
+      upd.charmXP = firebase.firestore.FieldValue.increment(Math.round(amt * 0.35));
+    }
+    if (commGain > 0) { upd.points = firebase.firestore.FieldValue.increment(commGain); upd[`agencyDailyMap.${today}.comm`] = firebase.firestore.FieldValue.increment(commGain); }
+    if (Object.keys(upd).length) db.collection('users').doc(agUid).update(upd).catch(() => {});
+    prevRate = Math.max(prevRate, tierRate);
+    curr = ag;
+  }
+  return totalCommPaid;
+}
+
+function renderAgencyScreen() {
+  const st = getAgencyStats(me), tier = agentTierOf(st.total30d), nextIdx = AGENCY_TIERS.findIndex(t => t.lv === tier.lv) - 1, nextTier = nextIdx >= 0 ? AGENCY_TIERS[nextIdx] : null, needNext = nextTier ? Math.max(0, nextTier.req - st.total30d) : 0, pctBar = nextTier ? Math.min(100, Math.round((st.total30d / nextTier.req) * 100)) : 100;
+  const myHosts = usersCache.filter(u => u.agentId === me.uid && u.role !== 'agent' && !isAdmin(u) && !hasDownlineRecruits(u.uid)), mySubAgs = getDownlineSubAgencies(me.uid);
+  const hostListHTML = agListTab === 'hosts' ? `<div class="card"><b>My Hosts (${myHosts.length})</b>${myHosts.map(h => `<div class="row" style="margin-top:8px">${avatarHTML(h.avatar, h.name, 'sm')}<div class="grow"><b>${esc(h.name)}</b><small>ID:${h.num}</small></div></div>`).join('') || '<small>No hosts yet — tap Invite Host!</small>'}</div>` : '';
+  const subListHTML = agListTab === 'subs' ? `<div class="card"><b>Sub-Agencies (${mySubAgs.length})</b>${mySubAgs.map(a => `<div class="row" style="margin-top:8px">${avatarHTML(a.avatar, a.name, 'sm')}<div class="grow"><b>${esc(a.agencyName || a.name)} <span class="tag t-agtag">Tier ${a.depth}</span></b><small>ID:${a.num} · 30d: ${DMND_HTML} ${cfmt(getAgencyStats(a).total30d)}</small></div></div>`).join('') || '<small>No sub-agencies yet</small>'}</div>` : '';
+  const refUrl = `${location.href.split('?')[0].split('#')[0]}?ref=${me.num}`;
+  $('#agencyBody').innerHTML = `<div class="card"><div class="row">${avatarHTML(me.avatar, me.name, 'sm')}<div class="grow"><b>${esc(me.agencyName || me.name)} <span class="tag ${isAdmin() ? 't-agent-red' : 't-agent-blue'}">AGENCY</span></b><small>ID:${me.num} <button class="copy" data-copy-num="${me.num}">📋</button></small></div><button class="mini" data-open="agencyPolicy">Policy</button></div><div class="ag-btns"><button class="ag-btn-host" id="openInvHostBtn">Invite Host</button><button class="ag-btn-ag" id="openInvAgBtn">Invite Agency</button></div><div class="inv-code-box" style="margin-top:10px;padding:9px 12px"><div class="grow" style="min-width:0"><small>Recruit Link (Auto-joins under you!)</small><b style="font-size:11.5px;color:#ff7a00;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(refUrl)}</b></div><button class="mini on" data-copy-num="${esc(refUrl)}">Copy Link</button></div><div class="ag-tag-bar" id="agOpenTagModal"><span>Agency Tag</span><span class="tag t-agtag">${esc(me.agencyTag || 'Set Tag')} ›</span></div><div class="ag-prog-box"><div class="row" style="justify-content:space-between"><small>My Commission Income Today</small><b style="color:#16a34a">${DMND_HTML} ${fmt(st.todayIncome)}</b></div><div class="row" style="justify-content:space-between;margin-top:4px"><small>Total Host Volume (Past 30 Days)</small><b>${DMND_HTML} ${fmt(st.total30d)}</b></div><div class="lv-pbar" style="margin-top:8px"><i style="width:${pctBar}%"></i></div><small style="margin-top:5px">${nextTier ? `Still need <b>${DMND_HTML} ${fmt(needNext)}</b> to reach next tier` : '👑 Maximum Tier S Reached!'}</small></div></div><div class="card"><b style="display:block;margin-bottom:8px">Overview</b><div class="ag-grid"><div class="ag-stat"><small>Host Points Today</small><b>${DMND_HTML} ${fmt(st.hostToday)}</b></div><div class="ag-stat"><small>My Hosts Points (30d)</small><b>${DMND_HTML} ${fmt(st.host30d)}</b></div><div class="ag-stat"><small>Sub-agent Today</small><b>${DMND_HTML} ${fmt(st.subToday)}</b></div><div class="ag-stat"><small>Sub-agent (30d)</small><b>${DMND_HTML} ${fmt(st.sub30d)}</b></div><div class="ag-stat" data-ag-list="hosts"><small>Host Number ›</small><b>${myHosts.length}</b></div><div class="ag-stat" data-ag-list="subs"><small>Sub-agency Number ›</small><b>${mySubAgs.length}</b></div></div></div>${hostListHTML}${subListHTML}<div class="card ag-contact" id="agOpenAdminContact" style="cursor:pointer"><div><b>Contact Admin</b><small>WhatsApp &amp; Telegram</small></div><div class="ag-social-btns"><a class="ag-soc-btn" href="${SUPPORT_TG}" target="_blank"><img src="${TELEGRAM_LOGO}" alt="TG"></a><a class="ag-soc-btn" href="${SUPPORT_WA}" target="_blank"><img src="${WHATSAPP_LOGO}" alt="WA"></a></div></div>`;
+}
+function openAgInviteModal(mode = 'host') { agInviteMode = mode; agCheckedUser = null; $('#agInvModalTitle').textContent = mode === 'agency' ? 'Invite Sub-Agency' : 'Invite Host'; $('#agInvUidIn').value = ''; $('#agInvCheckRes').innerHTML = ''; $('#agInvSendBtn').hidden = true; $('#agInvCodeLbl').textContent = me.num; $('#agInviteModal').classList.add('show'); }
+async function checkAgInviteUser() {
+  const val = ($('#agInvUidIn')?.value || '').trim(); if (!val) return toast('Enter User ID');
+  let u = findUserByNum(val); if (!u) { const s = await db.collection('users').where('num', '==', Number(val)).limit(1).get(); if (!s.empty) u = { uid: s.docs[0].id, ...s.docs[0].data() }; }
+  if (!u) { agCheckedUser = null; $('#agInvSendBtn').hidden = true; $('#agInvCheckRes').innerHTML = '<div class="cs-peer err">❌ User ID not found!</div>'; return; }
+  if (u.uid === me.uid || isAdmin(u)) { agCheckedUser = null; $('#agInvSendBtn').hidden = true; $('#agInvCheckRes').innerHTML = '<div class="cs-peer err">❌ Cannot invite this user</div>'; return; }
+  if (isAncestor(u.uid, me.uid)) { agCheckedUser = null; $('#agInvSendBtn').hidden = true; $('#agInvCheckRes').innerHTML = '<div class="cs-peer err">❌ This user is already above you!</div>'; return; }
+  const admUid = getAdminUser().uid;
+  if (u.agentId && u.agentId !== admUid && u.agentId !== ADMIN_UID && u.agentId !== me.uid) { const ex = findUser(u.agentId); $('#agInvCheckRes').innerHTML = `<div class="cs-peer err">⚠️ ${esc(u.name)} already belongs to Agency (${esc(ex?.agencyName || ex?.name || 'Registered')})!</div>`; $('#agInvSendBtn').hidden = true; return; }
+  const willSub = u.role === 'agent' || hasDownlineRecruits(u.uid) || agInviteMode === 'agency';
+  agCheckedUser = u;
+  $('#agInvCheckRes').innerHTML = `<div class="cs-peer">${avatarHTML(u.avatar, u.name, 'sm')}<span>${esc(u.name)} (ID:${u.num}) ✅ Ready (${willSub ? 'Sub-Agency' : 'Host'})</span></div>`;
+  $('#agInvSendBtn').hidden = false;
+}
+async function sendAgInvite() {
+  if (!agCheckedUser) return toast('Check User ID first');
+  const willSub = agCheckedUser.role === 'agent' || hasDownlineRecruits(agCheckedUser.uid) || agInviteMode === 'agency';
+  const inv = { kind: willSub ? 'agency' : 'host', agentUid: me.uid, agentNum: me.num, agencyName: me.agencyName || me.name, agencyTag: me.agencyTag || '', time: Date.now() };
+  await db.collection('users').doc(agCheckedUser.uid).update({ pendingAgencyInvite: inv });
+  await pushSystemNotif(agCheckedUser.uid, willSub ? '🏢 Sub-Agency Agreement' : '📜 Host Agreement', `${inv.agencyName} (ID:${inv.agentNum}) sent you an Agreement!`);
+  $('#agInviteModal').classList.remove('show'); toast(`✓ Agreement sent to ${agCheckedUser.name}!`);
+}
+function openAgTagModal() { const mKey = monthKey(), edits = me.agTagMonth === mKey ? Number(me.agTagEdits || 0) : 0; $('#agTagIn').value = me.agencyTag || ''; $('#agTagRem').textContent = `Remaining modifications this month: ${Math.max(0, 2 - edits)}`; $('#agTagShowChk').checked = me.showAgencyTag !== false; $('#agTagModal').classList.add('show'); }
+function openHostInvitePopup(inv) { if (!inv) return; $('#hostInvTitle').textContent = inv.kind === 'agency' ? '🏢 Sub-Agency Agreement' : '📜 Host Agreement'; $('#hostInviteBody').innerHTML = `<p><b>${esc(inv.agencyName)}</b> (ID:${esc(inv.agentNum)}) invited you to join under them as a <b>${inv.kind === 'agency' ? 'Sub-Agency' : 'Host'}</b>.</p><p style="margin-top:8px;color:#ff7a00">Tap <b>Agree &amp; Join</b> to join directly under them, or <b>Reject</b> to decline.</p>`; $('#hostInviteModal').classList.add('show'); }
+function renderAgencyPolicy() { $('#agencyPolicyBody').innerHTML = `<div class="pol-sec"><div class="pol-h">Agency Commission (12-Tier Pyramid)</div><table class="pol-table"><tr><th>Lv</th><th>30d Target</th><th>Rate</th></tr>${AGENCY_TIERS.slice().reverse().map(a => `<tr><td><b>${a.lv}</b></td><td>${a.req ? fmt(a.req) + '+' : '0–2M'}</td><td><b>${a.rate}%</b></td></tr>`).join('')}</table><p style="font-size:12.5px;margin-top:10px;line-height:1.5">• Anyone can invite Hosts from Day 1 via Referral Link or Agreement!<br>• Rolling 30-day volume includes gifts &amp; coin transfers up to 12 tiers deep.</p></div>`; }
+
+/* ---------- Diamonds, Withdraw (ETHIOPIA FLAG -> BANKS!) & Full Admin Withdraw Info ---------- */
+const curObj = () => CURRENCIES.find(c => c.code === selCurCode) || CURRENCIES[0];
+const methodObj = () => curObj().methods.find(m => m.id === selMethodId) || null;
+function renderPoints() {
+  $('#ptBal').textContent = fmt(points()); $('#ptFrozen').textContent = hideFrozen ? '***' : fmt(me.frozenPoints || 0); $('#ptEye').textContent = hideFrozen ? '🙈' : '👁️';
+  $$('#ptTabs button').forEach(b => b.classList.toggle('on', b.dataset.pt === ptTab));
+  $('#ptCashBox').hidden = ptTab !== 'cash'; $('#ptExchBox').hidden = ptTab !== 'exchange'; $('#ptTrxBox').hidden = ptTab !== 'transfer';
+  if (ptTab === 'cash') {
+    const giftE = Number(me.giftDiamondsEarned || 0), hasAg = !!(me.agentId || me.role === 'agent' || isAdmin()), unl = isAdmin() || (giftE >= 55000 && hasAg);
+    if (!unl) { $('#ptCashBox').innerHTML = `<div class="wd-req-card"><b>Withdrawal Requirements</b><div class="wd-req-row"><span>${hasAg ? '✅' : '🔒'} Join Agent</span><b>${hasAg ? 'Joined ✓' : 'Platform Admin'}</b></div><div class="wd-req-row"><span>${giftE >= 55000 ? '✅' : '🔒'} Gift Diamonds</span><b style="color:#0284c7">${fmt(giftE)} / 55,000 ${DMND_HTML}</b></div><small class="center">Earn 55,000 Diamonds from gifts to unlock Withdraw</small></div>`; return; }
+    const c = curObj(), m = methodObj();
+    $('#ptCashBox').innerHTML = `<button class="pt-row" id="ptCurrencyRow"><span>${t('cur_type')}</span><span class="pt-val">${c.logoKey ? `<span class="pm-logo sm">${logoHTML(c.logoKey)}</span>` : c.flag} ${esc(c.name)} ›</span></button><button class="pt-row" id="ptMethodRow"><span>${t('pay_method')}</span><span class="pt-val">${m ? esc(m.name) + ' ›' : 'Select Bank / Method ›'}</span></button><div class="pt-qcard"><div class="pt-qt">Withdraw Diamonds (Min 100,000 ${DMND_HTML})</div><div class="pt-qin"><span class="hbadge sm dmnd-badge"><img src="${DIAMOND_ICON_URL}" alt="💎"></span><input id="ptQty" type="number" inputmode="numeric" placeholder="Multiple of 100000"><button id="ptAllBtn">All</button></div><div class="pt-err" id="ptErr"></div><div class="pt-rate"><b id="ptRateLeft"></b><small id="ptRateRight"></small></div><div class="pt-fee" id="ptFeeInfo" hidden></div></div>${m ? `<div class="pt-acard" id="ptAccFields"><b>Account info</b>${m.fields.includes('fullName') ? '<input data-af="fullName" placeholder="Full Name">' : ''}${m.fields.includes('phone') ? '<input data-af="phone" inputmode="tel" placeholder="Phone Number">' : ''}${m.fields.includes('account') || m.fields.includes('binance') || m.fields.includes('wallet') ? '<input data-af="account" placeholder="Account / Binance / Wallet ID">' : ''}</div>` : ''}<button class="btn pt-wbtn" id="ptWithdrawBtn">${t('withdraw')}</button>`;
+    $('#ptCurrencyRow').onclick = openCurrencySheet; $('#ptMethodRow').onclick = openPayMethodSheet; $('#ptQty').addEventListener('input', updateWithdrawCalc); $('#ptAllBtn').onclick = () => { const mx = Math.floor(points() / 100000) * 100000; $('#ptQty').value = mx > 0 ? String(mx) : ''; updateWithdrawCalc(); }; $('#ptWithdrawBtn').onclick = submitWithdraw; updateWithdrawCalc();
+  }
+}
+function updateWithdrawCalc() { const qEl = $('#ptQty'); if (!qEl) return; const c = curObj(), m = methodObj(), qty = Number(qEl.value || 0), ok = qty >= 100000 && qty % 100000 === 0, err = $('#ptErr'); err.textContent = !qty ? 'Min 100,000 Diamonds' : !ok ? 'Multiple of 100000' : qty > points() ? 'Insufficient Diamonds' : '✓ Valid'; err.style.color = ok && qty <= points() ? '#16a34a' : '#ef4444'; const gross = (qty / 10000) * c.rate; $('#ptRateLeft').textContent = `${c.unit}:${gross.toFixed(2)}`; $('#ptRateRight').textContent = `${c.rate}${c.unit} = 1$ = 10000💎`; const fEl = $('#ptFeeInfo'); if (m && qty > 0) { const fee = gross * (m.feePct / 100) + (m.feeFixed || 0) * c.rate; fEl.hidden = false; fEl.textContent = `Receive: ${Math.max(0, gross - fee).toFixed(2)} ${c.unit}`; } else fEl.hidden = true; }
+function openCurrencySheet() { $('#currencyList').innerHTML = CURRENCIES.map(c => `<button class="cur-row" data-pick-cur="${c.code}"><span class="cur-ico">${c.logoKey ? logoHTML(c.logoKey, c.flag) : c.flag}</span><span class="grow"><b>${esc(c.name)}</b></span><span class="cur-tag">${esc(c.unit)}</span></button>`).join(''); $('#currencySheet').classList.add('show'); }
+function openPayMethodSheet() { $('#payMethodList').innerHTML = curObj().methods.map(m => `<button class="pm-opt" data-pick-method="${esc(m.id)}"><div class="pm-opt-info"><b>${esc(m.name)}</b><small>Fee:${m.feePct}%</small></div><span class="pm-logo">${logoHTML(m.logoKey, m.logo)}</span></button>`).join(''); $('#payMethodSheet').classList.add('show'); }
+async function submitWithdraw() {
+  const c = curObj(), m = methodObj(); if (!m) { toast('Select Bank / Method'); return openPayMethodSheet(); }
+  const qty = Number($('#ptQty')?.value || 0); if (!qty || qty < 100000 || qty % 100000 !== 0 || qty > points()) return toast('Invalid Diamond amount');
+  const vals = {}; let miss = false; $$('#ptAccFields input').forEach(i => { const v = i.value.trim(); if (!v) miss = true; vals[i.dataset.af] = v; }); if (miss) return toast('Fill all fields');
+  const admUid = getAdminUser().uid, usd = qty / 10000, gross = usd * c.rate, fee = gross * (m.feePct / 100) + (m.feeFixed || 0) * c.rate, netLocal = Math.max(0, gross - fee), netUsd = netLocal / c.rate, wId = 'W' + Date.now().toString(36).toUpperCase();
+  const w = { id: wId, uid: me.uid, num: me.num, userName: me.name, currency: c.unit, method: m.name, points: qty, usd, grossLocal: gross, feeLocal: fee, netLocal, netUsd, fullName: vals.fullName || me.name, phone: vals.phone || '—', account: vals.account || vals.phone || '—', status: 'processing', createdAt: Date.now() };
+  await db.collection('users').doc(me.uid).update({ points: firebase.firestore.FieldValue.increment(-qty), frozenPoints: firebase.firestore.FieldValue.increment(qty), pointLog: [{ id: wId, type: 'cash', title: `Withdraw (${m.name})`, amt: -qty, time: Date.now() }, ...(me.pointLog || [])].slice(0, 80) });
+  if (!isAdmin()) db.collection('users').doc(admUid).update({ points: firebase.firestore.FieldValue.increment(qty) }).catch(() => {});
+  await db.collection('withdrawals').doc(wId).set(w);
+  pushSystemNotif(admUid, '🧾 New Withdrawal Message', `Name: ${w.fullName} | ID: ${me.num} | Phone: ${w.phone} | Diamonds: 💎 ${fmt(qty)} | ${w.netLocal.toFixed(2)} ${c.unit} (${m.name}: ${w.account})`);
+  $('#wsBody').innerHTML = `<div class="center" style="font-size:44px">⏳</div><h2>ጥያቄዎ በፍጥነት ተልኳል!</h2><p class="hint" style="color:#ff7a00;font-weight:600">መረጃዎ ለAdmin ደርሷል — እባክዎ <b>10 ደቂቃ ይጠብቁ</b>፤ ብርዎ በ10 ደቂቃ ውስጥ ወደ አካውንትዎ ይገባል!<br><small>(Please wait 10 minutes — your money is being sent!)</small></p><button class="btn teal-btn" data-close="withdrawStatusModal">እሺ / OK</button>`;
+  $('#withdrawStatusModal').classList.add('show');
+}
+function renderPointsDetail() { $$('#pdTabs button').forEach(b => b.classList.toggle('on', b.dataset.pd === pdTab)); const all = [...withdrawals.filter(w => w.uid === me.uid).map(w => ({ type: 'cash', title: `Cash out · ${w.method}`, sub: `${w.fullName} (${w.account})`, amt: -w.points, time: w.createdAt })), ...(me.pointLog || []).filter(l => l.type !== 'cash').map(l => ({ type: l.type, title: l.title, sub: 'Diamond Record', amt: l.amt, time: l.time }))].sort((a, b) => b.time - a.time).filter(x => pdTab === 'all' || x.type === pdTab); $('#pdDate').textContent = `📅 ${dayKey()}`; $('#pdList').innerHTML = all.length ? all.map(x => `<div class="pd-item"><div><b>${esc(x.title)}</b><small>${esc(x.sub)} · ${stamp(x.time)}</small></div><div class="pd-amt">${x.amt >= 0 ? '+' : ''}${fmt(x.amt)} ${DMND_HTML}</div></div>`).join('') : '<p class="hint">no data</p>'; }
+
+function renderAdmin() {
+  if (!isAdmin()) return;
+  $$('#admTabs button').forEach(b => b.classList.toggle('on', b.dataset.af === admTab));
+  const proc = withdrawals.filter(w => w.status === 'processing'), succ = withdrawals.filter(w => w.status === 'success');
+  $('#admSummary').innerHTML = `<div><b>${proc.length}</b><small>Withdraw Msg</small></div><div><b>${usersCache.length}</b><small>Users</small></div><div><b>$${succ.reduce((s, w) => s + Number(w.netUsd || 0), 0).toFixed(2)}</b><small>Paid</small></div>`;
+  if (admTab === 'users') {
+    const u = admEditingUser;
+    const cOpts = COUNTRIES.filter(c => c.code !== 'ALL').map(c => `<option value="${c.code}" ${u && u.country === c.code ? 'selected' : ''}>${c.flag} ${esc(c.name)}</option>`).join('');
+    $('#admList').innerHTML = `<div class="card adm-cred">
+      <b>⚙️ Admin Super User Editor</b>
+      <div class="cs-checkrow" style="margin-top:8px"><input id="admEditUidIn" inputmode="numeric" placeholder="Enter User ID (10000+)" value="${u ? esc(u.num) : ''}"><button class="cs-checkbtn" id="admEditFindBtn">Check</button></div>
+      ${u ? `<div class="cs-peer" style="margin-top:8px">${avatarHTML(u.avatar, u.name, 'sm')}<span>${esc(u.name)} (ID:${u.num}) · ${flagOf(u.country || 'ET')}</span></div>
+        <label style="font-size:12px">Country Flag<select id="admEditCountry" class="sin">${cOpts}</select></label>
+        <label style="font-size:12px">Coin Seller Tier<select id="admEditSellerTier" class="sin"><option value="" ${!u.sellerTier ? 'selected' : ''}>None</option><option value="beginner" ${u.sellerTier === 'beginner' ? 'selected' : ''}>Seller (Basic)</option><option value="standard" ${u.sellerTier === 'standard' ? 'selected' : ''}>Seller ($200)</option><option value="senior" ${u.sellerTier === 'senior' ? 'selected' : ''}>Senior Seller ($500)</option></select></label>
+        <label style="font-size:12px">Role &amp; VIP<div class="row"><select id="admEditRole" class="sin"><option value="host" ${u.role === 'host' ? 'selected' : ''}>Host</option><option value="agent" ${u.role === 'agent' ? 'selected' : ''}>Agency</option></select><select id="admEditVip" class="sin"><option value="">No VIP</option>${VIP_LEVELS.map(v => `<option value="${v.lv}" ${u.vipLevel === v.lv ? 'selected' : ''}>${v.lv}</option>`).join('')}</select></div></label>
+        <div class="row"><input id="admEditAddCoins" type="number" inputmode="numeric" placeholder="+ Play Coins" class="sin"><input id="admEditAddSellerCoins" type="number" inputmode="numeric" placeholder="+ Seller Coins" class="sin"></div>
+        <div class="row"><input id="admEditAddPts" type="number" inputmode="numeric" placeholder="+ Diamonds" class="sin"><input id="admEditPhone" placeholder="Seller WhatsApp Phone" value="${esc(u.phone || '')}" class="sin"></div>
+        <button class="btn teal-btn" id="admEditSaveBtn">✅ Save User Changes</button>` : '<p class="hint">Enter a User ID above and tap Check</p>'}
+    </div>`;
+    return;
+  }
+  if (admTab === 'agencies') { $('#admList').innerHTML = agencyRequests.length ? agencyRequests.map(a => `<div class="adm-card"><div class="adm-top"><b>💼 ${esc(a.agencyName)} (ID:${a.num})</b><span class="st-pill ${a.status === 'approved' ? 'st-ok' : 'st-proc'}">${a.status}</span></div><small>${esc(a.userName)} · ${esc(a.contact)}</small>${a.status === 'pending' ? `<button class="btn teal-btn" data-approve-ag="${a.id}">✅ Approve Agency</button>` : ''}</div>`).join('') : '<p class="hint">No requests</p>'; return; }
+  const list = withdrawals.filter(w => w.status === admTab);
+  $('#admList').innerHTML = list.length ? list.map(w => `
+    <div class="adm-card">
+      <div class="adm-top"><b>🧾 ${esc(w.fullName)} (ID: ${esc(w.num)})</b><span class="st-pill ${w.status === 'success' ? 'st-ok' : 'st-proc'}">${w.status}</span></div>
+      <div class="adm-grid">
+        <div><span>Entered Name</span><b>${esc(w.fullName)}</b></div>
+        <div><span>User ID</span><b>${esc(w.num)} <button class="copy" data-copy-num="${esc(w.num)}">📋</button></b></div>
+        <div><span>Phone Number</span><b>${esc(w.phone)} <button class="copy" data-copy-num="${esc(w.phone)}">📋</button></b></div>
+        <div><span>Diamonds</span><b>${DMND_HTML} ${fmt(w.points)}</b></div>
+        <div><span>Payment Method</span><b>${esc(w.method)} (${esc(w.currency)})</b></div>
+        <div><span>Account / Wallet</span><b>${esc(w.account)} <button class="copy" data-copy-num="${esc(w.account)}">📋</button></b></div>
+      </div>
+      <div class="adm-money">Payout: ${Number(w.netLocal || 0).toFixed(2)} ${esc(w.currency)} ($${Number(w.netUsd || 0).toFixed(2)}) · Receipt: ${w.id}</div>
+      ${w.status === 'processing' ? `<button class="btn teal-btn" data-adm-approve="${w.id}">✅ Success (Paid)</button>` : ''}
+    </div>`).join('') : '<p class="hint">No items</p>';
+}
+async function adminApprove(wid) { if (!isAdmin()) return; const w = withdrawals.find(x => x.id === wid); if (!w || w.status === 'success') return; await db.collection('withdrawals').doc(wid).update({ status: 'success', paidAt: Date.now() }); await db.collection('users').doc(w.uid).update({ frozenPoints: firebase.firestore.FieldValue.increment(-w.points) }).catch(() => {}); await pushSystemNotif(w.uid, 'Withdrawal Success ✓', `Your ${fmt(w.points)} 💎 withdrawal has been paid!`); toast('✅ Marked Success!'); }
+async function adminSaveUserEdit() {
+  if (!isAdmin() || !admEditingUser) return;
+  const cCode = $('#admEditCountry').value, sTier = $('#admEditSellerTier').value, role = $('#admEditRole').value, vip = $('#admEditVip').value, ph = ($('#admEditPhone').value || '').trim();
+  const addC = Number($('#admEditAddCoins').value || 0), addSC = Number($('#admEditAddSellerCoins').value || 0), addP = Number($('#admEditAddPts').value || 0);
+  const upd = { country: cCode, countryName: countryName(cCode), countryLockedByAdmin: true, sellerTier: sTier, role, vipLevel: vip, phone: ph };
+  if (addC) upd.coins = firebase.firestore.FieldValue.increment(addC);
+  if (addSC) upd.sellerCoins = firebase.firestore.FieldValue.increment(addSC);
+  if (addP) upd.points = firebase.firestore.FieldValue.increment(addP);
+  await db.collection('users').doc(admEditingUser.uid).update(upd);
+  const sn = await db.collection('users').doc(admEditingUser.uid).get(); admEditingUser = { uid: sn.id, ...sn.data() };
+  toast('✅ User Updated!'); renderAdmin();
+}
+ /* =========================================================
+   LUSI VOICE v0.10.3 — PART 3/3 (FINAL)
+   TASK & G-COIN, LUSI HOST POLICY, INVITATION, 16 SOFA SEATS,
+   GAMBLE/RTP + SOUND, LUCKY VIRAL, FLY GIFT & ALL LISTENERS
+   ========================================================= */
+
+/* ---------- Task Center & G-Coin (7-Day Rewards + VIP Convert) & Full Lusi Host Policy ---------- */
+const GCOIN_WEEKLY_AMT = [100, 200, 300, 400, 500, 800, 1000];
+function getHostTierInfo(g6) { let idx = HOST_TIERS.findIndex(t => g6 >= t.req); if (idx < 0) idx = HOST_TIERS.length - 1; return { curTier: HOST_TIERS[idx], nextTier: idx > 0 ? HOST_TIERS[idx - 1] : null }; }
+async function awardTaskPoints(pts, label) { const td = ensureTaskData(); td.todayEarnedPts += pts; td.weekEarnedPts += pts; await db.collection('users').doc(me.uid).update({ points: firebase.firestore.FieldValue.increment(pts), taskData: td, pointLog: [{ id: Math.random().toString(36).slice(2, 8), type: 'income', title: label, amt: pts, time: Date.now() }, ...(me.pointLog || [])].slice(0, 80) }); }
+
+function renderTask() {
+  const td = ensureTaskData(); $('#tkTodayCoins').textContent = fmt(td.todayEarnedCoins); $('#tkTodayPts').textContent = fmt(td.todayEarnedPts); $('#tkWeekCoins').textContent = fmt(td.weekEarnedCoins); $('#tkWeekPts').textContent = fmt(td.weekEarnedPts);
+  updateTaskClock(); $$('#tkTabs button').forEach(b => b.classList.toggle('on', b.dataset.tk === tkTab));
+  if (tkTab === 'host') {
+    const g6 = (td.giftHistory || []).reduce((s, g) => s + g.pts, 0), { curTier, nextTier } = getHostTierInfo(g6), mins = Math.floor((td.micSec || 0) / 60), cMins = Math.floor((td.crownSec || 0) / 60), cPts = Number(td.crownGiftPts || 0), is7d = (Date.now() - (me.joined || Date.now())) < 7 * 86400000;
+    const hrReward = g6 >= 24000 ? curTier.rate : 250;
+    const micCard = is7d ? (() => {
+      const s1 = td.claim30 ? 'done' : mins >= 30 ? 'claim' : 'go', s2 = td.claim60 ? 'done' : mins >= 60 ? 'claim' : 'go';
+      return `<div class="tk-mhead"><div class="tk-mico">🎙️</div><div class="tk-minfo"><b>Step 1: Sit 30 Mins (Week 1)</b><div class="tk-chk ${mins >= 30 ? '' : 'dim'}"><i>✔</i> ${Math.min(mins, 30)}/30 mins · ${DMND_HTML} 2,000</div></div><button class="tk-go ${s1}" ${s1 === 'claim' ? 'id="tkClaim30"' : s1 === 'go' ? 'data-go-party="1"' : ''}>${s1 === 'claim' ? 'Claim' : s1 === 'done' ? 'Done' : 'Go'}</button></div><div class="tk-mhead" style="margin-top:12px;padding-top:12px;border-top:1px solid #eef0f5"><div class="tk-mico">👑</div><div class="tk-minfo"><b>Step 2: Sit 60 Mins (Week 1)</b><div class="tk-chk ${mins >= 60 ? '' : 'dim'}"><i>✔</i> ${Math.min(mins, 60)}/60 mins · ${DMND_HTML} 4,000</div></div><button class="tk-go ${s2}" ${s2 === 'claim' ? 'id="tkClaim60"' : s2 === 'go' ? 'data-go-party="1"' : ''}>${s2 === 'claim' ? 'Claim' : s2 === 'done' ? 'Done' : 'Go'}</button></div>`;
+    })() : (() => {
+      const s60 = td.claim60 ? 'done' : mins >= 60 ? 'claim' : 'go';
+      return `<div class="tk-mhead"><div class="tk-mico">🎙️</div><div class="tk-minfo"><b>On mic for 1 hour (${Math.min(mins, 60)}/60 mins)</b><div class="tk-chk ${mins >= 60 ? '' : 'dim'}"><i>✔</i> ${DMND_HTML} ${fmt(hrReward)} Reward</div></div><button class="tk-go ${s60}" ${s60 === 'claim' ? 'id="tkClaim60"' : s60 === 'go' ? 'data-go-party="1"' : ''}>${s60 === 'claim' ? 'Claim' : s60 === 'done' ? 'Done' : 'Go'}</button></div>`;
+    })();
+    const crownReady = !td.claimCrown && cMins >= 60 && cPts >= 150, crownSt = td.claimCrown ? 'done' : crownReady ? 'claim' : 'go';
+    const nextReq = nextTier ? Math.max(0, nextTier.req - g6) : 0;
+    $('#tkBody').innerHTML = `<div class="tk-card" style="margin-bottom:10px"><div class="row"><span class="grow"><b>🤖 Face Verification:</b> ${me.faceVerified ? '<span class="st-pill st-ok">Verified ✓</span>' : '<span class="st-pill st-proc">Required for Tasks</span>'}</span>${!me.faceVerified ? '<button class="mini on" id="openFaceAuthBtn">Verify Now</button>' : ''}</div></div><div class="tk-card">${micCard}<div class="tk-split"><div><small>Already Claimed</small><b>${DMND_HTML} ${fmt(td.todayEarnedPts)}</b></div><div><small>Upgrade Reward (7d)</small><b style="color:#ff7a00">${DMND_HTML} ${fmt(nextTier ? nextTier.rate : hrReward)}/h</b></div></div><div class="row" style="justify-content:space-between;margin-top:10px"><small>Gift Income (Last 7 days): <b style="color:#16a34a">${DMND_HTML} ${fmt(g6)}</b></small><small>Hourly: <b>${DMND_HTML} ${fmt(is7d ? 2000 : hrReward)}/h</b></small></div><div class="tk-tiers">${[250, 600, 1200, 3000, 5000, 13500, 18000, 27000, 43000].map(v => `<span class="tk-tchip ${hrReward >= v ? 'on' : ''}">💎 ${v >= 1000 ? (v / 1000) + 'K' : v}/h</span>`).join('')}</div><div class="tk-upgf" style="margin-top:10px"><small>${nextTier ? `Still need ${DMND_HTML} ${fmt(nextReq)} for ${fmt(nextTier.rate)}/h` : 'Max Tier!'}</small><button class="tk-rules" data-open="policy">Rules ›</button></div></div><div class="tk-card" style="margin-top:10px"><div class="tk-sec-h">Daily Tasks</div><div class="tk-drow"><div class="tk-dico">👑</div><div class="tk-dmid"><b>Join Party &amp; Crowned for 1 hour</b><small>${Math.min(cPts, 150)}/150 💎 · ${Math.min(cMins, 60)}/60 mins · ${DMND_HTML} 500</small></div><button class="tk-go ${crownSt}" ${crownReady ? 'id="tkClaimCrown"' : td.claimCrown ? '' : 'data-go-party="1"'}>${td.claimCrown ? 'Done' : crownReady ? 'Claim' : 'Go'}</button></div>${DAILY_HOST_TASKS.map(tk => { const val = Number((td.dailyCounts || {})[tk.id] || 0), done = !!(td.dailyClaimed || {})[tk.id], ready = !done && val >= tk.target; return `<div class="tk-drow"><div class="tk-dico">${tk.ico}</div><div class="tk-dmid"><b>${esc(tk.title)}</b><small>(${Math.min(val, tk.target)}/${tk.target}) · ${DMND_HTML} ${fmt(tk.reward)}</small></div><button class="tk-go ${done ? 'done' : ready ? 'claim' : ''}" ${ready ? `data-claim-daily="${tk.id}"` : done ? '' : 'data-go-party="1"'}>${done ? 'Done' : ready ? 'Claim' : 'Go'}</button></div>`; }).join('')}</div>`;
+  } else if (tkTab === 'tasks') {
+    const today = dayKey(), dayIdx = Number(me.gcoinDayIdx || 0) % 7, gClaimedToday = me.gcoinLastDay === today, vipNum = Number(String(me.vipLevel || '').replace(/\D/g, '')) || 0;
+    const ut = [{ id: 'checkin', ico: '📅', title: 'Daily Check-in', desc: 'Free daily Diamonds', pts: 100, ready: true }, { id: 'mic15', ico: '🎤', title: 'Sit 15 mins', desc: `${Math.floor((td.micSec || 0) / 60)}/15 mins`, pts: 200, ready: (td.micSec || 0) >= 900 }];
+    $('#tkBody').innerHTML = `
+      <div class="gcoin-hero">
+        <div class="row" style="justify-content:space-between">
+          <div><b style="font-size:16px">🟢 G-Coin 7-Day Welcome Gift</b><small style="color:rgba(255,255,255,.9)">Balance: <b>${fmt(gCoins())} G-Coin</b></small></div>
+          <button class="tk-go ${gClaimedToday ? 'done' : 'claim'}" id="claimGCoinBtn">${gClaimedToday ? 'Claimed' : `Claim +${GCOIN_WEEKLY_AMT[dayIdx]}`}</button>
+        </div>
+        <div class="gcoin-days">${GCOIN_WEEKLY_AMT.map((a, i) => `<div class="gc-day ${i < dayIdx || (i === dayIdx && gClaimedToday) ? 'done' : i === dayIdx ? 'now' : ''}"><div>Day ${i + 1}</div><b>+${a}</b></div>`).join('')}</div>
+      </div>
+      <div class="tk-card" style="margin-bottom:10px">
+        <div class="row" style="justify-content:space-between"><b>Convert G-Coin ➜ Coins</b><small style="color:#ff7a00">Min 10,000</small></div>
+        <small style="margin:4px 0 8px">${vipNum >= 3 ? '✅ VIP 3+ Active: Unlimited conversions!' : vipNum >= 1 ? (me.gcoinVipUsedOnce ? '🔒 VIP 1/2 1-time limit used. Upgrade to VIP 3 for unlimited!' : '✅ VIP 1/2: 1-time conversion available (VIP 3+ unlimited)') : '🔒 Requires VIP 1–2 (1x) or VIP 3+ (Unlimited)'}</small>
+        <div class="row"><input id="gcoinConvIn" type="number" class="sin" value="10000" placeholder="Min 10000"><button class="tk-go" id="gcoinConvBtn">Convert</button></div>
+      </div>
+      <div class="tk-card"><div class="tk-sec-h">User Tasks</div>${ut.map(u => { const done = !!(td.userTaskClaimed || {})[u.id]; return `<div class="tk-drow"><div class="tk-dico">${u.ico}</div><div class="tk-dmid"><b>${u.title}</b><small>${u.desc} · ${DMND_HTML} ${u.pts}</small></div><button class="tk-go ${done ? 'done' : u.ready ? 'claim' : ''}" ${!done && u.ready ? `data-claim-utask="${u.id}"` : done ? '' : 'data-go-party="1"'}>${done ? 'Done' : u.ready ? 'Claim' : 'Go'}</button></div>`; }).join('')}</div>`;
+  } else {
+    $('#tkBody').innerHTML = `<div class="tk-card"><div class="tk-drow"><div class="tk-dico">🎡</div><div class="tk-dmid"><b>Lucky Spin Event</b><small>Win 90K Diamonds, Avatar Frames, Room Themes &amp; G-Coins!</small></div><button class="tk-go" data-open="spin">Play</button></div><div class="tk-drow"><div class="tk-dico">💌</div><div class="tk-dmid"><b>Invite Friends</b><small>Invited friends auto-join as your Hosts + 500 Coins!</small></div><button class="tk-go" data-open="invite">Invite</button></div></div>`;
+  }
+}
+function updateTaskClock() { const el = $('#tkClock'); if (!el) return; const n = new Date(), end = new Date(n); end.setHours(24, 0, 0, 0); const d = Math.max(0, Math.floor((end - n) / 1000)); el.textContent = `🕒 ${two(Math.floor(d / 3600))}:${two(Math.floor((d % 3600) / 60))}:${two(d % 60)} (EAT)`; }
+
+function renderPolicy() {
+  const rows = [['S', '50,000,000', '180,000/h'], ['A', '20,000,000', '90,000/h'], ['B', '10,000,000', '75,000/h'], ['C', '7,000,000', '54,000/h'], ['D', '4,000,000', '43,000/h'], ['E', '2,000,000', '27,000/h'], ['F', '1,200,000', '18,000/h'], ['G', '900,000', '13,500/h'], ['H', '300,000', '5,000/h'], ['I', '150,000', '3,000/h'], ['J', '50,000', '1,200/h'], ['K', '24,000', '600/h'], ['L', 'No Target', '250/h']];
+  $('#policyBody').innerHTML = `
+    <div class="pol-sec"><div class="pol-h">New Host First Week Base Salary</div>
+      <table class="pol-table"><tr><th>Active Mic</th><th>1 Hour</th><th>2 Hour</th><th>3 Hour</th></tr><tr><td>Base Salary (Pts)</td><td class="red">2000</td><td class="red">2000</td><td class="red">1000</td></tr><tr><td colspan="4">Max 2 hours/day, 7 days. Total maximum reward 35,000 points.</td></tr></table>
+      <small>• Note 1: 7-day validity countdown begins from registration date.<br>• Note 2: Multiple accounts/IPs disqualify base salary.<br>• Note 3: If last 7 days income &gt; 150,000 points, upgrades to Ordinary Host Hourly Reward.</small>
+    </div>
+    <div class="pol-sec"><div class="pol-h">Ordinary Host Equally Reward</div>
+      <table class="pol-table"><tr><th>Lv</th><th>Income Req</th><th>Hourly</th><th>Daily Max</th></tr>${rows.map(r => `<tr><td><b>${r[0]}</b></td><td>${r[1]}</td><td class="red">${r[2]}</td><td>2 Hours</td></tr>`).join('')}</table>
+      <small>• Note 1: 15 mins continuously on Mic counts as effective time.<br>• Note 2: Rewards settled in points &amp; claimed on Task Center.<br>• Note 3: Platform rewards excluded from gift target.<br>• Note 4: Points deducted on multiple IPs/devices.<br>• Note 5: Past 7 days = past 6 days + today.<br>• Note 6: L-level valid first 7 days; after 7 days hosts get 500 free points daily permanently.</small>
+    </div>
+    <div class="pol-sec"><div class="pol-h">Host Regulations</div><p style="font-size:12.5px;line-height:1.6">1. Prohibited to register multiple accounts.<br>2. Prohibited to promote third-party platforms.<br>3. Minors are strictly prohibited.<br>4. One verified ID per host for streaming &amp; withdrawals.<br>5. Impersonating verification leads to permanent ban.<br>6. Sharing ID for streaming leads to permanent ban.<br>7. Hosts must actively greet users entering the room.<br>8. Room cover must use a compliant host photo.<br>9. Lusi Voice strictly prohibits fraudulent activities.</p></div>`;
+}
+const updMe = d => db.collection('users').doc(me.uid).update(d);
+const updRoom = (id, d) => db.collection('rooms').doc(id).update(d);
+
+/* ---------- Search, Settings, Invitation (Auto-Host List + 500 Claim), Legal, CP & Share ---------- */
+function renderSearch() {
+  const q = searchQ.replace(/\D/g, ''), hits = q ? usersCache.filter(u => String(u.num).includes(q)) : [];
+  $('#sRes').innerHTML = !q ? '<p class="hint">Enter User ID (10000+)</p>'
+    : hits.length ? hits.map(u => `<div class="card row">${avatarHTML(u.avatar, u.name, 'sm')}<div class="grow" data-open-up="${esc(u.uid)}" style="cursor:pointer"><b>${esc(u.name)}</b><small>ID ${u.num} · ${flagOf(u.country || 'ET')}</small></div>${u.uid === me.uid ? '' : `<button class="mini" data-dm-open="${esc(u.uid)}">💬</button><button class="mini ${follows.includes(u.uid) ? 'on' : ''}" data-follow="${esc(u.uid)}">${follows.includes(u.uid) ? '✓' : '+ Follow'}</button>`}</div>`).join('') : '<p class="hint">No results</p>';
+}
+function renderSettings() {
+  const canSell = isSeller(), adm = isAdmin(), pend = withdrawals.filter(w => w.status === 'processing').length;
+  $('#admSetCoinSeller').hidden = !canSell; $('#admSetWithdraw').hidden = !adm;
+  const b = $('#admBadge'); b.textContent = String(pend); b.hidden = !adm || pend === 0;
+  if ($('#aboutVerLbl')) $('#aboutVerLbl').textContent = 'v' + APP_VERSION;
+  if ($('#aboutUsVer')) $('#aboutUsVer').textContent = 'v' + APP_VERSION;
+  if ($('#installAppRow')) $('#installAppRow').hidden = !deferredInstallPrompt;
+  applyLanguage();
+}
+function renderAccountMgr() { $('#accMgrBody').innerHTML = `<div class="card slist"><button class="strow" id="accResetPwBtn"><span class="si">🔑</span><span class="st">Account Password</span><span class="sv">Reset ›</span></button><button class="strow" id="accSetPinBtn"><span class="si">🛡️</span><span class="st">6-Digit Security Password</span><span class="sv">${me.secPin ? 'Change ›' : 'Set ›'}</span></button><div class="strow"><span class="si">✉️</span><span class="st">Mail</span><span class="sv">${esc(me.email || '—')}</span></div></div>`; }
+function renderMsgSettings() { $('#msgSetBody').innerHTML = `<div class="card slist">${[['banner', 'Top Message Banner'], ['sound', 'Sounds (Gift / Game / Msg)'], ['vibe', 'Vibration']].map(([k, l]) => `<div class="strow"><span class="st">${l}</span><label class="tgl"><input type="checkbox" class="msg-pref" data-mpref="${k}" ${msgPrefs[k] ? 'checked' : ''}><i></i></label></div>`).join('')}</div>`; }
+function renderPrivSettings() { $('#privSetBody').innerHTML = `<div class="card slist"><div class="strow"><div><b>Mystery man on rank</b><small>Hide name on ranking</small></div><label class="tgl"><input type="checkbox" id="privMystery" ${me.mystery ? 'checked' : ''}><i></i></label></div></div>`; }
+function renderBlocked() { const ls = (me.blocked || []).map(uid => findUser(uid) || { uid, name: 'User', num: '—', avatar: '' }); $('#blockedBody').innerHTML = ls.length ? ls.map(u => `<div class="card row">${avatarHTML(u.avatar, u.name, 'sm')}<div class="grow"><b>${esc(u.name)}</b><small>ID:${u.num}</small></div><button class="mini on" data-unblock="${esc(u.uid)}">Unblock</button></div>`).join('') : '<p class="hint">No blocked users</p>'; }
+function renderAbout() { $('#aboutBody').innerHTML = `<div class="card center"><img src="${optImg('https://res.cloudinary.com/ticeqh1h/image/upload/v1796282798/bbsb76pjptisti1hxyir.jpg', 160)}" style="width:74px;height:74px;border-radius:18px;object-fit:cover;margin:0 auto"><h3 style="margin-top:8px">Lusi Voice v${APP_VERSION}</h3></div><div class="card slist">${[['privacy', 'Privacy Policy'], ['terms', 'User Service Terms'], ['host', 'Host Agreement'], ['child', 'Child Safety Policy'], ['recharge', 'User Recharge Agreement']].map(([k, n]) => `<button class="strow" data-legal="${k}"><span class="st">${n}</span><i>›</i></button>`).join('')}</div>`; }
+function openLegalDoc(k) {
+  const docs = {
+    privacy: ['Privacy Policy', 'Lusi Voice collects profile info (name, email, ID, photo, age) for voice rooms, chat, and rewards. Support: ' + ADMIN_EMAIL],
+    terms: ['User Service Terms', 'Users must be 18+, follow community rules, avoid fraud, and protect account security.'],
+    host: ['Host Agreement', 'Hosts earn Diamonds from gifts and daily tasks. One face verification per person.'],
+    child: ['Child Safety Policy', 'Zero-tolerance for child exploitation. Users under 18 are strictly prohibited.'],
+    recharge: ['User Recharge Agreement', 'Coins are virtual items for gifts, store themes, and games. Confirm User ID before purchasing.']
+  };
+  const [title, body] = docs[k] || docs.privacy; $('#legalDocTitle').textContent = title; $('#legalDocBody').innerHTML = `<p>${esc(body)}</p>`; goScreen('legalDoc');
+}
+function renderDeleteAcc() { $('#deleteAccBody').innerHTML = `<div class="card center"><div style="font-size:44px">⚠️</div><h3>Delete Account (${esc(me.name)} ID:${me.num})</h3><p class="hint">Permanent deletion erases all Coins, Diamonds &amp; Badges.</p><button class="btn logout-btn" id="delAccGo">Confirm Delete Account</button></div>`; }
+
+function renderInviteScreen() {
+  const refUrl = `${location.href.split('?')[0].split('#')[0]}?ref=${me.num}`;
+  const invRows = invitationsList.map(inv => `<div class="row" style="padding:8px 0;border-bottom:1px solid #f0f2f6">${avatarHTML(inv.invitedAvatar, inv.invitedName, 'sm')}<div class="grow"><b>${esc(inv.invitedName)}</b><small>ID:${inv.invitedNum} · Auto-Host</small></div><button class="tk-go ${inv.claimed ? 'done' : 'claim'}" ${inv.claimed ? '' : `data-claim-inv="${inv.id}"`}>${inv.claimed ? 'Claimed' : 'Claim 500'}</button></div>`).join('');
+  $('#inviteScreenBody').innerHTML = `
+    <div class="card">
+      <h3 style="text-align:left;color:#ff7a00;margin-bottom:6px">💌 Invite Friends &amp; Auto-Host Team</h3>
+      <small>Friends joining your link automatically become Hosts under you + earn <b>500+ Coins</b>!</small>
+      <div class="inv-code-box" style="margin-top:10px"><div><small>Your Invitation Code</small><b style="font-size:20px;color:#ff7a00">${me.num}</b></div><button class="mini on" data-copy-num="${me.num}">Copy Code</button></div>
+      <div class="inv-code-box" style="margin-top:8px"><div class="grow" style="min-width:0"><small>Direct Invite Link</small><b style="font-size:11.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${esc(refUrl)}</b></div><button class="mini on" data-copy-num="${esc(refUrl)}">Copy Link</button></div>
+      <div class="ag-grid" style="margin-top:10px"><div class="ag-stat"><small>Friends Invited</small><b>${Math.max(me.inviteCount || 0, invitationsList.length)}</b></div><div class="ag-stat"><small>Coins Earned</small><b>🪙 ${fmt(me.inviteCoins || 0)}</b></div></div>
+      <button class="btn" id="invShareBtn" style="margin-top:10px">📤 Invite Friends Now</button>
+    </div>
+    <div class="card"><b>Invited Friends (${invitationsList.length})</b>${invRows || '<p class="hint">Share your link above!</p>'}</div>
+    ${!me.invitedBy ? `<div class="card"><b>Enter Inviter Code</b><div class="row" style="margin-top:8px"><input id="invCodeIn" class="sin" inputmode="numeric" placeholder="Friend ID (10000+)"><button class="btn small" id="invApplyBtn">Claim</button></div></div>` : `<div class="card center"><small>Invited by ID: <b>${esc(me.invitedBy)}</b> ✓</small></div>`}`;
+}
+
+function openCPModal(pid) { const p = findUser(pid) || { uid: pid, name: 'Friend', avatar: '' }; $('#cpBody').innerHTML = `<div class="sheetHd"><b>💖 CP Relationship</b><button class="xbtn" data-close="cpModal">✕</button></div><div class="row center" style="justify-content:center;gap:18px;padding:10px 0">${avatarHTML(me.avatar, me.name, 'big')}<span style="font-size:32px">💘</span>${avatarHTML(p.avatar, p.name, 'big')}</div><p class="center"><b>${esc(me.name)}</b> ❤️ <b>${esc(p.name)}</b> · Cost: 🪙 19,999</p><button class="btn pink-btn" data-send-cp="${esc(p.uid)}">Bind CP (19,999 🪙)</button>`; $('#cpModal').classList.add('show'); }
+function openShareModal() { const r = room(cur); if (!r) return; const ls = usersCache.filter(u => u.uid !== me.uid && (follows.includes(u.uid) || (me.followers || []).includes(u.uid))).slice(0, 20); $('#shareBody').innerHTML = `<div class="row" style="margin-bottom:8px"><button class="btn small teal-btn" style="flex:1" id="shareCopyBtn">🔗 Copy Link</button><button class="btn small" style="flex:1" id="shareNativeBtn">📤 Other</button></div>${ls.map(u => `<div class="row" style="padding:6px 0">${avatarHTML(u.avatar, u.name, 'sm')}<b class="grow">${esc(u.name)}</b><button class="mini on" data-share-dm="${esc(u.uid)}">Share</button></div>`).join('') || '<p class="hint">Follow friends to share!</p>'}`; $('#shareModal').classList.add('show'); }
+
+const FACE_STEPS = ['1. Look straight at the camera', '2. Turn head slightly LEFT', '3. Turn head slightly RIGHT', '4. Blink & Open mouth slightly'];
+function stopFaceCam() { if (faceStream) { faceStream.getTracks().forEach(x => x.stop()); faceStream = null; } }
+async function openFaceAuth(cb) { if (!me.avatar) { toast('Upload a real profile photo first!'); return openProfile(''); } faceStep = 0; faceCb = cb || null; $('#facePrompt').textContent = FACE_STEPS[0]; $('#faceProgress').textContent = 'Step 1/4'; $('#faceAuthModal').classList.add('show'); try { faceStream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user' } }); const v = $('#faceVideo'); v.srcObject = faceStream; await v.play(); } catch { $('#facePrompt').textContent = 'Camera requires HTTPS — tap Next to continue'; } }
+async function completeFaceAuth() { let sig = 'sig_' + me.uid, url = me.avatar; try { const v = $('#faceVideo'); if (v && v.videoWidth) { const c = document.createElement('canvas'); c.width = 160; c.height = 160; c.getContext('2d').drawImage(v, 0, 0, 160, 160); const sm = document.createElement('canvas'); sm.width = 8; sm.height = 8; sm.getContext('2d').drawImage(c, 0, 0, 8, 8); const px = sm.getContext('2d').getImageData(0, 0, 8, 8).data, g = []; let sum = 0; for (let i = 0; i < px.length; i += 4) { const lv = Math.round((px[i] + px[i + 1] + px[i + 2]) / 3); sum += lv; g.push(lv); } const avg = sum / g.length; sig = g.map(x => (x >= avg ? '1' : '0')).join(''); const dup = await db.collection('users').where('faceSig', '==', sig).limit(1).get(); if (!dup.empty && dup.docs[0].id !== me.uid) { stopFaceCam(); $('#faceAuthModal').classList.remove('show'); return toast(`❌ Face already verified on ID:${dup.docs[0].data().num}!`); } const blob = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.8)); if (blob) try { url = await uploadToCloudinary(blob, 'image'); } catch {} } } catch {} stopFaceCam(); await updMe({ faceVerified: true, facePhoto: url, faceSig: sig }); $('#faceAuthModal').classList.remove('show'); toast('✅ Face Verified!'); if (faceCb) faceCb(); }
+
+/* ---------- Party Room (Sofa Seats + Numbers on ALL Seats, Water-Blue Speaking, Full-Screen 9:16 Gifts) ---------- */
+const CHAIR = '<svg viewBox="0 0 24 24"><path d="M4 11V8a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v3a2.5 2.5 0 0 1 2 2.45V18h-2v-1.5H4V18H2v-4.55A2.5 2.5 0 0 1 4 11zm2 0h12V8a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1v3z"/></svg>';
+const MIC_OFF_BLACK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.3" stroke-linecap="round"><rect x="9" y="3" width="6" height="10" rx="3" fill="#111" stroke="none"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M3 3l18 18"/></svg>';
+const MIC_ON_BLACK_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="#111" stroke-width="2.3" stroke-linecap="round"><rect x="9" y="3" width="6" height="10" rx="3" fill="#111" stroke="none"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg>';
+const BAR_MIC_OFF = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4M3 3l18 18"/></svg>';
+const BAR_MIC_ON = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="10" rx="3" fill="#fff"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg>';
+
+function hideRoomVideoFx() { clearTimeout(fxVideoTimer); const layer = $('#roomVideoFxLayer'), vid = $('#roomFxVideo'), im = $('#roomFxImg'), bdg = $('#roomFxBadge'); if (vid) { vid.pause(); vid.removeAttribute('src'); vid.load(); vid.hidden = true; } if (im) { im.hidden = true; im.src = ''; } if (bdg) { bdg.hidden = true; bdg.textContent = ''; } if (layer) layer.hidden = true; }
+function playRoomVideoFx(videoUrl, badgeText = '', imgUrl = '') {
+  const layer = $('#roomVideoFxLayer'), vid = $('#roomFxVideo'), im = $('#roomFxImg'), bdg = $('#roomFxBadge');
+  if (!layer) return;
+  clearTimeout(fxVideoTimer);
+  if (videoUrl && vid) {
+    if (im) im.hidden = true;
+    vid.hidden = false; vid.onended = hideRoomVideoFx; vid.onerror = hideRoomVideoFx;
+    vid.muted = !msgPrefs.sound; vid.playsInline = true; vid.src = optVid(videoUrl, 480);
+    vid.play().catch(() => { vid.muted = true; vid.play().catch(hideRoomVideoFx); });
+  } else if (imgUrl && im) {
+    if (vid) vid.hidden = true;
+    im.src = imgUrl; im.hidden = false;
+  } else return;
+  if (bdg) { if (badgeText) { bdg.textContent = badgeText; bdg.hidden = false; } else bdg.hidden = true; }
+  layer.hidden = false;
+  fxVideoTimer = setTimeout(hideRoomVideoFx, videoUrl ? 11000 : 3200);
+}
+
+function seatHTML(r, i, isAdm, crowns) {
+  const s = (r.seats || [])[i], isC = i < crowns, seatNo = i + 1;
+  if (!s) return `<div class="seatw"><button class="circ empty ${isC ? 'crown-empty' : ''}" data-sit="${i}">${isC ? '<span class="crown">👑</span>' : ''}${CHAIR}</button><small>${seatNo}</small></div>`;
+  const se = (r.seatEmojis || {})[s.uid], showEmo = se && se.ts && (Date.now() - se.ts < 3800), spk = s.mic && activeSpeakers[s.uid];
+  const uObj = findUser(s.uid), fr = uObj ? getActiveFrameImg(uObj) : (s.frame || '');
+  return `<div class="seatw">${isAdm && s.uid !== r.host ? `<button class="kick" data-kick="${i}">✕</button>` : ''}<button class="circ ${spk ? 'speaking' : ''}" data-ucard="${esc(s.uid)}" data-useat="${i}">${isC ? '<span class="crown">👑</span>' : ''}${avatarHTML(s.avatar, s.name, '', fr)}${showEmo ? `<span class="seat-emo">${esc(se.emoji)}</span>` : ''}<i class="mb">${s.mic ? MIC_ON_BLACK_SVG : MIC_OFF_BLACK_SVG}</i></button><small>${seatNo}. ${esc(s.name)}</small><em class="ht">🔥 ${k1(s.heat || 0)}</em></div>`;
+}
+
+function renderRoom() {
+  const r = room(cur); if (!r) return;
+  const n = layoutOf(r.layout), isAdm = r.host === me.uid || (r.admins || []).includes(me.uid), hU = findUser(r.host), crowns = charmCrownSlots(calcLevel(hU?.charmXP || 0).lv);
+  $('#roomTitle').textContent = `${flagOf(r.country)} ${r.name}`;
+  $('#roomId').innerHTML = hU ? idBadgeHTML(hU) : '';
+  const cov = optImg(r.cover, 160); $('#rhAv').style.backgroundImage = cov ? `url('${esc(cov)}')` : 'none';
+  const bg = $('#roomBg'), bgRaw = r.themeBg || hU?.activeThemeBg || r.bg, bgImg = optImg(bgRaw, 720);
+  bg.style.backgroundImage = bgImg ? `url('${esc(bgImg)}')` : 'none';
+  bg.style.filter = (r.themeBg || hU?.activeThemeBg) ? 'brightness(0.76)' : 'blur(12px) brightness(.48)';
+  $('#rCoin').textContent = k1(r.pot || 0);
+  $('#rGameCoin').textContent = k1(r.gamePot || 0);
+  const sat = (r.seats || []).filter(Boolean), cbs = Object.values(r.contributors || {}).sort((a, b) => b.amt - a.amt).slice(0, 3);
+  $('#rTopContribs').innerHTML = (cbs.length ? cbs : sat.slice(0, 3)).map(u => `<span data-ucard="${esc(u.uid)}">${avatarHTML(u.avatar, u.name)}</span>`).join('');
+  $('#rOnl').innerHTML = `<i>${Math.max(1, activePeopleCount(r))}</i>`;
+
+  // Global Viral Marquee
+  const vm = $('#viralMarquee'), vt = $('#viralMarqueeTxt');
+  if (r.viralAnnouncement && Date.now() - (r.viralAnnouncement.ts || 0) < 45000) {
+    vm.hidden = false; vt.textContent = `🎉 ${r.viralAnnouncement.text} 🎉`;
+  } else vm.hidden = true;
+
+  // Top-Left Lucky Viral Box Widget
+  updateLuckyBoxWidget(r);
+
+  const lEl = $('#rLucky'); if (r.lastLucky) { lEl.hidden = false; lEl.innerHTML = `<span>🎰 <b>${esc(r.lastLucky.name)}</b> ${esc(r.lastLucky.text)}</span><button data-open="spin">Spin ›</button>`; } else lEl.hidden = true;
+  const pkEl = $('#rRedPktBanner'), pkt = r.activePacket;
+  if (pkt && pkt.remQty > 0 && !(pkt.claimed || []).includes(me.uid)) { pkEl.hidden = false; pkEl.innerHTML = `<span>🧧 <b>${esc(pkt.fromName)}</b> Red Packet (${pkt.remQty} left)</span><span>Claim ›</span>`; } else pkEl.hidden = true;
+
+  const sig = `${r.id}|${n}|${isAdm}|${crowns}|` + Array.from({ length: n }, (_, k) => { const s = (r.seats || [])[k]; return s ? `${s.uid}:${s.mic}` : '_'; }).join(',');
+  if (sig !== lastSeatSig || !$('#stage').children.length) { lastSeatSig = sig; let i = 0; $('#stage').innerHTML = LAYOUTS[n].map(c => `<div class="srow">${Array.from({ length: c }, () => seatHTML(r, i++, isAdm, crowns)).join('')}</div>`).join(''); }
+  else $$('#stage .seatw').forEach((w, idx) => {
+    const s = (r.seats || [])[idx], h = w.querySelector('.ht'), circ = w.querySelector('.circ');
+    if (s && h) h.textContent = `🔥 ${k1(s.heat || 0)}`;
+    if (s && circ) {
+      circ.classList.toggle('speaking', !!(s.mic && activeSpeakers[s.uid]));
+      const se = (r.seatEmojis || {})[s.uid], showEmo = se && se.ts && (Date.now() - se.ts < 3800), ex = circ.querySelector('.seat-emo');
+      if (showEmo && (!ex || ex.dataset.ts !== String(se.ts))) { if (ex) ex.remove(); const sp = document.createElement('span'); sp.className = 'seat-emo'; sp.dataset.ts = String(se.ts); sp.textContent = se.emoji; circ.appendChild(sp); }
+      else if (!showEmo && ex) ex.remove();
+    }
+  });
+  const mine = (r.seats || []).findIndex(s => s && s.uid === me.uid), on = mine >= 0 && r.seats[mine].mic;
+  $('#micToggle').innerHTML = on ? BAR_MIC_ON : BAR_MIC_OFF;
+  if (!$('#giftComboWrap').hidden) { const cc = $('#giftComboCoins'); if (cc) cc.textContent = `🪙 ${fmt(coins())}`; }
+}
+
+function updateLuckyBoxWidget(r) {
+  const bx = $('#rLuckyBoxWidget'), lb = r?.luckyBox;
+  if (!lb || !lb.active) { bx.hidden = true; clearInterval(luckyTimerIv); return; }
+  bx.hidden = false;
+  const tick = () => {
+    const rem = (lb.endTime || 0) - Date.now(), cb = $('#rLuckyClaimBtn');
+    if (rem <= 0) {
+      $('#rLuckyTimer').textContent = 'READY!';
+      const claimed = (lb.claimedUids || []).includes(me.uid);
+      cb.hidden = claimed || lb.remCoins <= 0;
+    } else {
+      const sec = Math.ceil(rem / 1000);
+      $('#rLuckyTimer').textContent = `${two(Math.floor(sec / 60))}:${two(sec % 60)}`;
+      cb.hidden = true;
+    }
+  };
+  tick(); clearInterval(luckyTimerIv); luckyTimerIv = setInterval(tick, 1000);
+}
+
+// CLEAN BLACK VECTOR ICONS IN USER CARD (NO EMOJIS!)
+function openUserCard(uid, seatIdx) {
+  const r = cur ? room(cur) : null, u = findUser(uid) || (r && (r.seats || []).find(s => s && s.uid === uid)) || { uid, num: '—', name: 'User', avatar: '', country: 'ET', gender: '♂', age: 20 };
+  const sIdx = r ? (typeof seatIdx === 'number' ? seatIdx : (r.seats || []).findIndex(s => s && s.uid === uid)) : -1, seated = r && sIdx >= 0 ? r.seats[sIdx] : null, isMe = uid === me.uid;
+  const vHost = r && r.host === me.uid, vAdm = r && (vHost || (r.admins || []).includes(me.uid)), tAdm = r && (r.admins || []).includes(uid), tSil = r && (r.silenced || []).includes(uid);
+  const c = getConnections(u), isFol = follows.includes(uid), gw = u.giftWall || [], fr = getActiveFrameImg(u);
+
+  const svgMic = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="2"><rect x="9" y="3" width="6" height="10" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></svg>`;
+  const svgOut = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>`;
+  const svgGift = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="2"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8h14v-8"/></svg>`;
+  const svgChat = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>`;
+  const svgProf = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-6 8-6s8 2 8 6"/></svg>`;
+  const svgFol = `<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#111" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M20 8v6M17 11h6"/></svg>`;
+
+  const mgmt = (r && !isMe && vAdm && uid !== r.host) ? `<div class="uc-adm-row">${vHost ? `<button data-uc-act="admin" data-uid="${esc(uid)}">${svgProf}${tAdm ? 'Del Adm' : 'Admin'}</button>` : ''}<button data-uc-act="kick" data-uid="${esc(uid)}">${svgOut}Kick</button><button data-uc-act="silence" data-uid="${esc(uid)}">${svgMic}${tSil ? 'Unmute' : 'Silence'}</button>${seated ? `<button data-uc-act="mic" data-uid="${esc(uid)}" data-seat="${sIdx}">${svgMic}${seated.mic ? 'Mute' : 'On'}</button><button data-uc-act="quitseat" data-uid="${esc(uid)}" data-seat="${sIdx}">${svgOut}Quit</button>` : ''}</div>` : (r && isMe && sIdx >= 0 ? `<div class="uc-adm-row"><button data-uc-act="quitseat" data-uid="${esc(uid)}" data-seat="${sIdx}">${svgOut}Stand Up</button><button data-act="edit">${svgProf}Edit</button></div>` : '');
+  const bot = isMe ? `<div class="uc-actions"><button data-open-up="${esc(u.uid)}">${svgProf}Profile</button><button data-uc-act="gift" data-uid="${esc(uid)}">${svgGift}Gift</button><button data-act="edit">${svgProf}Edit</button></div>` : `<div class="uc-actions"><button data-uc-act="chat" data-uid="${esc(uid)}">${svgChat}Chat</button><button data-uc-act="gift" data-uid="${esc(uid)}">${svgGift}Gift</button><button data-uc-act="follow" data-uid="${esc(uid)}">${svgFol}${isFol ? 'Following' : 'Follow'}</button></div>`;
+  $('#userCardBody').innerHTML = `<div class="uc-av-wrap">${avatarHTML(u.avatar, u.name, '', fr)}</div><div class="uc-top-btns">${!isMe ? `<button data-open-cp="${esc(u.uid)}">💘</button>` : ''}${isAdmin() ? `<button data-adm-jump-uid="${esc(u.num)}">⚙️</button>` : ''}<button data-open-up="${esc(u.uid)}">👤</button><button data-uc-act="mention" data-name="${esc(u.name)}">@</button></div><div class="uc-scroll"><div class="uc-name">${esc(u.name)} ${ageTagHTML(u)} ${presenceBadgeHTML(u)}</div><div class="uc-meta">${idBadgeHTML(u)}<button class="copy" data-copy-num="${u.num || ''}">📋</button><span>${flagOf(u.country || 'ET')} ${esc(countryName(u.country || 'ET'))}</span></div><div class="uc-badges">${getAgencyBadgesHTML(u)}${vipImgHTML(u)}</div><div class="uc-stats"><div><b>${c.friends.length}</b><span>Friends</span></div><div><b>${c.following.length}</b><span>Following</span></div><div><b>${c.followers.length}</b><span>Followers</span></div></div><div class="uc-box"><div class="uc-box-hd"><span>Gift Wall (${gw.length})</span><small data-open-up="${esc(u.uid)}" style="cursor:pointer;color:#ff7a00">View Profile ›</small></div><div class="uc-icons">${gw.length ? gw.slice(0, 6).map(g => `<span>${g}</span>`).join('') : '<small>No gifts yet</small>'}</div></div>${mgmt}</div>${bot}`;
+  $('#userCardSheet').classList.add('show');
+}
+
+function flushTaskData() { if (me?.taskData) updMe({ taskData: me.taskData }).catch(() => {}); }
+async function joinRoom(id) {
+  const r = room(id); if (cur && cur !== id) await leave();
+  if (r) {
+    const hasEnt = !!(me.equippedEntry && (!me.entryExpiry || me.entryExpiry > Date.now())), evId = Math.random().toString(36).slice(2, 9);
+    const upd = { views: (r.views || 0) + 1, [`viewerMap.${me.uid}`]: Date.now(), msgs: [...(r.msgs || []), { sys: true, text: `🌙 Lv.${calcLevel(me.wealthXP || 0).lv} ${me.name} joined`, time: Date.now() }].slice(-60) };
+    if (hasEnt) { seenEntryIds.add(evId); upd.lastEntryEvent = { id: evId, uid: me.uid, name: me.name, video: me.equippedEntry, ts: Date.now() }; }
+    updRoom(id, upd).catch(() => {});
+    if (hasEnt) playRoomVideoFx(me.equippedEntry, `✨ ${me.name} entered the room!`);
+  }
+  cur = id; lastSeatSig = ''; joinAgoraChannel(id); mini = false; screen = 'room'; backStack = []; render();
+}
+async function sit(i) { const r = room(cur); if (!r || (r.seats || [])[i]) return; const nx = [...(r.seats || [])], old = nx.findIndex(s => s && s.uid === me.uid); if (old >= 0) nx[old] = null; await unpublishAgoraMic(); nx[i] = { uid: me.uid, num: Number(me.num), name: me.name, avatar: me.avatar || '', frame: getActiveFrameImg(me), mic: false, heat: 0 }; await updRoom(r.id, { seats: nx }); }
+async function kick(i) { const r = room(cur); if (!r || (r.host !== me.uid && !(r.admins || []).includes(me.uid)) || !(r.seats || [])[i]) return; const s = r.seats[i]; if (s.uid === r.host) return; const nx = [...r.seats]; nx[i] = null; await updRoom(r.id, { seats: nx, kicked: firebase.firestore.FieldValue.arrayUnion(s.uid), msgs: [...(r.msgs || []), { sys: true, text: `${s.name} removed`, time: Date.now() }].slice(-60) }); }
+async function toggleMic() { const r = room(cur); if (!r) return; if ((r.silenced || []).includes(me.uid)) return toast('Silenced'); const i = (r.seats || []).findIndex(s => s && s.uid === me.uid); if (i < 0) return toast('Tap a seat first!'); const nx = [...r.seats], on = !nx[i].mic; if (on) { try { await publishAgoraMic(); nx[i] = { ...nx[i], mic: true, num: Number(me.num) }; } catch (er) { return toast(String(er.message || '').includes('HTTPS') ? 'Use HTTPS (Vercel) for Mic!' : 'Mic permission error'); } } else { await unpublishAgoraMic(); nx[i] = { ...nx[i], mic: false }; } await updRoom(r.id, { seats: nx }); }
+async function leave() { const r = room(cur); flushTaskData(); hideRoomVideoFx(); clearInterval(luckyTimerIv); await leaveAgora(); clearTimeout(comboTimer); const cw = $('#giftComboWrap'); if (cw) cw.hidden = true; if (r) { const vm = { ...(r.viewerMap || {}) }; delete vm[me.uid]; await updRoom(r.id, { seats: (r.seats || []).map(s => s && s.uid === me.uid ? null : s), viewerMap: vm }).catch(() => {}); } cur = null; mini = false; lastSeatSig = ''; screen = 'lobby'; render(); }
+
+function openRoomTools() { const r = room(cur), isH = r && (r.host === me.uid || (r.admins || []).includes(me.uid)); $('#roomToolsGrid').innerHTML = [['🔊', 'Voice', 'rtVoice'], ['📤', 'Share', 'rtShare'], ['🎵', 'Music', 'rtMusic'], ['⚙️', 'Room Set', 'rtSet'], ...(isH ? [['👮', 'Room Adm', 'rtAdm'], ['🔒', 'Password', 'rtPass'], ['🎙️', 'Open All', 'rtOpenMic'], ['🔇', 'Mute All', 'rtMuteMic']] : []), ['🧧', 'Red Pkt', 'rtRedPkt'], ['🎒', 'Backpack', 'rtBag'], ['✨', 'Effects', 'rtEffect'], ['😊', '4D Emoji', 'rtEmo']].map(([ic, nm, id]) => `<button class="rt-btn" data-rtool="${id}"><span>${ic}</span>${nm}</button>`).join(''); $('#roomToolsSheet').classList.add('show'); }
+
+// EDIT ROOM COVER INSIDE ACTIVE PARTY ROOM!
+function renderRoomSettings() {
+  const r = room(cur); if (!r) return;
+  const ot = (me.backpack || []).map(id => STORE_ITEMS.find(x => x.id === id && x.cat === 'Theme')).filter(Boolean), kd = (r.kicked || []).map(uid => findUser(uid) || { uid, name: 'User' });
+  $('#roomSettingsBody').innerHTML = `
+    <div class="card slist">
+      <div class="strow"><span class="st">Room ID</span><span class="sv">${esc(r.id.slice(0, 8))}</span></div>
+      <label class="strow" style="cursor:pointer"><span class="st">Room Photo</span><span class="sv">Change Photo ›</span><input type="file" id="rsEditCoverFile" accept="image/*" hidden></label>
+      <button class="strow" id="rsEditName"><span class="st">Room Name</span><span class="sv">${esc(r.name)} ›</span></button>
+      <button class="strow" id="rsEditAnn"><span class="st">Announcement</span><span class="sv">Edit ›</span></button>
+      <div class="strow"><span class="st">Type</span><select id="rsTypeSel" style="border:0;background:transparent;font:inherit">${TAGS.map(tg => `<option ${r.tag === tg ? 'selected' : ''}>${tg}</option>`).join('')}</select></div>
+      <div class="strow"><span class="st">Store Theme</span><select id="rsThemeSel" style="border:0;background:transparent;font:inherit"><option value="">Cover Blur</option>${ot.map(th => `<option value="${esc(th.img)}" ${r.themeBg === th.img ? 'selected' : ''}>${esc(th.name)}</option>`).join('')}</select></div>
+      <button class="strow" id="rsSetPassBtn"><span class="st">Password</span><span class="sv">${r.pass ? '🔒 Locked' : 'Everyone'} ›</span></button>
+      <button class="strow" id="rsSeatsBtn"><span class="st">Mic Seats</span><span class="sv">${r.layout || 9} ›</span></button>
+      <div class="strow"><span class="st">Mic Mode</span><select id="rsMicSel" style="border:0;background:transparent;font:inherit"><option value="free" ${r.mic === 'free' ? 'selected' : ''}>Free mic</option><option value="apply" ${r.mic === 'apply' ? 'selected' : ''}>Apply</option></select></div>
+    </div>
+    <div class="card"><b>Blacklist (${kd.length})</b>${kd.map(u => `<div class="row" style="margin-top:8px"><span class="grow">${esc(u.name)}</span><button class="mini on" data-rs-unkick="${esc(u.uid)}">Unlock</button></div>`).join('') || '<small>Empty</small>'}</div>
+    ${r.host === me.uid ? `<button class="btn logout-btn" id="deleteRoomBtn">Close &amp; Delete Party Room</button>` : ''}`;
+}
+
+// RED/BLUE PARTY ROOM RANKING HALF-SHEET (TOP 1/2/3 + ROW 4+ + PERIOD TABS)
+function openRoomRank() {
+  const r = room(cur);
+  const box = $('#roomRankBox');
+  if (box) { box.classList.toggle('mode-game', rkTab === 'Game'); box.classList.toggle('mode-gift', rkTab !== 'Game'); }
+  const cbs = Object.values(r?.contributors || {}).sort((a, b) => b.amt - a.amt);
+  const gcbs = Object.values(r?.gameContributors || {}).sort((a, b) => b.amt - a.amt);
+  const src = rkTab === 'Game' ? (gcbs.length ? gcbs : gameWins.map(w => ({ uid: w.uid, name: w.userName, amt: w.win || 0, avatar: '' }))) : cbs;
+  const t3 = src.slice(0, 3), rest = src.slice(3, 15), myIdx = src.findIndex(x => x.uid === me.uid);
+  $('#roomRankBody').innerHTML = `
+    <div class="gtabs" style="justify-content:center;display:flex;gap:14px;margin-bottom:6px">${['Game', 'Gift', 'Host Earnings'].map(tb => `<button class="${rkTab === tb ? 'on' : ''}" data-rkrank="${tb}">${tb}</button>`).join('')}</div>
+    <div style="display:flex;gap:6px;overflow-x:auto;margin-bottom:8px;justify-content:center">${['Today', 'Yesterday', 'This Week', 'This Month'].map(p => `<button class="mini ${rkPeriod === p ? 'on' : ''}" data-rrp="${p}">${p}</button>`).join('')}</div>
+    <div class="rk-podium">${[1, 0, 2].map(i => t3[i] ? `<div class="rk-pod ${i === 0 ? 'p1' : ''}"><span>${i === 0 ? '🥇' : i === 1 ? '🥈' : '🥉'}</span>${avatarHTML(t3[i].avatar, t3[i].name, 'sm')}<b>${esc(t3[i].name)}</b><small style="color:#fde047">🪙 ${fmt(t3[i].amt)}</small></div>` : '<div class="rk-pod"><span>—</span></div>').join('')}</div>
+    ${rest.map((u, i) => `<div class="rk-row"><b>${i + 4}</b>${avatarHTML(u.avatar, u.name, 'sm')}<b class="grow">${esc(u.name)}</b><span style="color:#fde047">🪙 ${fmt(u.amt)}</span></div>`).join('')}
+    <div class="row" style="justify-content:space-between;background:rgba(0,0,0,.55);padding:8px 12px;border-radius:12px;margin-top:8px"><span>Your Rank: <b>${myIdx >= 0 ? `#${myIdx + 1}` : 'Unranked'}</b></span><span>🪙 ${myIdx >= 0 ? fmt(src[myIdx].amt) : 0}</span></div>`;
+  $('#roomRankSheet').classList.add('show');
+}
+
+function openViewers() { const r = room(cur), vIds = Object.keys(r?.viewerMap || {}), sat = (r?.seats || []).filter(Boolean), seen = new Set(sat.map(s => s.uid)), list = [...sat, ...vIds.filter(id => !seen.has(id)).map(id => findUser(id) || { uid: id, name: 'Listener', avatar: '' })]; $('#vwTitle').textContent = `Viewers · ${Math.max(1, list.length)}`; $('#viewersBody').innerHTML = `<div class="svip-row"><div class="svip-chair">🪑</div><div class="svip-chair">🪑</div><div class="svip-chair">🪑</div><div class="svip-chair">🪑</div></div>${list.map(s => `<div class="rk-row">${avatarHTML(s.avatar, s.name, 'sm')}<b class="grow">${esc(s.name)}</b><button class="mini" data-open-up="${esc(s.uid)}">Profile</button></div>`).join('') || '<p class="hint">Tap a seat!</p>'}`; $('#viewersSheet').classList.add('show'); }
+let rpCoins = 500, rpQty = 5;
+function openRedPacketModal() { $('#redPacketBody').innerHTML = `<small style="color:#fecdd3">Coins</small><div class="rp-grid">${[100, 500, 1000, 5000, 10000].map(c => `<button class="rp-opt ${rpCoins === c ? 'on' : ''}" data-rp-c="${c}">🪙 ${c}</button>`).join('')}</div><small style="color:#fecdd3">Qty</small><div class="rp-grid">${[5, 10, 15, 20, 30, 50].map(q => `<button class="rp-opt ${rpQty === q ? 'on' : ''}" data-rp-q="${q}">🧧 x${q}</button>`).join('')}</div><button class="btn" id="rpSendGo">Send Red Packet (🪙 ${rpCoins})</button>`; $('#redPacketModal').classList.add('show'); }
+function openMusicModal() { $('#musicBody').innerHTML = `<label class="upl">🎵 Add Music from Phone<input type="file" id="rmMusicFile" accept="audio/*" hidden></label><button class="btn ghostbtn" id="rmMusicStop">⏹ Stop Music</button>`; $('#musicModal').classList.add('show'); }
+function openEffectModal() { $('#effectBody').innerHTML = `<div class="card slist"><div class="strow"><span class="st">Entry Effect</span><label class="tgl"><input type="checkbox" checked><i></i></label></div><div class="strow"><span class="st">Gift Animations</span><span class="sv">Show All</span></div></div>`; $('#effectModal').classList.add('show'); }
+function openRoomAdminModal() { const r = room(cur), adms = (r?.admins || []).map(uid => findUser(uid) || { uid, name: 'User', num: '—' }); $('#roomAdminBody').innerHTML = `<div class="row"><input id="raUidIn" class="sin" inputmode="numeric" placeholder="User ID"><button class="btn small" id="raAddGo">Add</button></div>${adms.map(a => `<div class="row" style="margin-top:8px"><span class="grow">${esc(a.name)}</span><button class="mini" data-ra-rem="${esc(a.uid)}">Remove</button></div>`).join('')}`; $('#roomAdminModal').classList.add('show'); }
+function openLayout() { const r = room(cur); $('#layoutGrid').innerHTML = Object.keys(LAYOUTS).map(k => `<button class="lopt ${Number(k) === layoutOf(r.layout) ? 'on' : ''}" data-layout="${k}"><b>${k}</b>Seats</button>`).join(''); $('#layoutSheet').classList.add('show'); }
+const paintSay = () => { $('#sayBtn').textContent = $('#sayIn').value.trim() ? '➤' : '😊'; };
+function toggleRoomEmojis() { const eb = $('#roomEmojiBox'); eb.innerHTML = SEAT_4D_EMOJIS.map(ic => `<button data-rm-emo="${ic}">${ic}</button>`).join(''); eb.hidden = !eb.hidden; }
+async function say() { const i = $('#sayIn'), tx = i.value.trim().slice(0, 120); if (!tx) return toggleRoomEmojis(); const r = room(cur); if (!r || (r.silenced || []).includes(me.uid)) return toast('Silenced'); i.value = ''; paintSay(); await updRoom(r.id, { msgs: [...(r.msgs || []), { uid: me.uid, name: me.name, lv: calcLevel(me.wealthXP || 0).lv, text: tx, time: Date.now() }].slice(-60) }); }
+function renderLog() { const r = room(cur); if (!r) return; $$('#rTabs button').forEach(b => b.classList.toggle('on', b.dataset.rt === chatTab)); const ls = (r.msgs || []).filter(m => chatTab === 'all' || (chatTab === 'chat' ? !m.sys : m.sys)), hd = r.ann ? `<div class="an">Announcement</div><div class="at">${esc(r.ann)}</div>` : '', lg = $('#rLog'); lg.innerHTML = hd + ls.map(m => m.sys ? `<div class="cm ${m.gift ? 'gift-cm' : 'sys'}">${esc(m.text)}</div>` : `<div class="cm"><span class="lvl-b">🌙 ${m.lv || 1}</span><b data-ucard="${esc(m.uid)}">${esc(m.name)}</b>${esc(m.text)}</div>`).join(''); lg.scrollTop = lg.scrollHeight; }
+
+function paintMini() { const b = $('#miniBub'), r = cur && mini ? room(cur) : null; b.hidden = !r; if (!r) return; const cov = optImg(r.cover, 160); b.style.backgroundImage = cov ? `url('${esc(cov)}')` : 'linear-gradient(135deg,#b45309,#451a03)'; const micOn = (r.seats || []).some(s => s && s.uid === me.uid && s.mic); b.innerHTML = `<button class="mx" data-mini="x">✕</button><div class="mb-foot">${micOn ? '🎙' : '🔇'} ${esc(r.name)}</div>`; }
+function openMsgs(sys) { if (sys) { const cl = (me.notifs || []).map(n => ({ ...n, unread: false })); updMe({ notifs: cl }).catch(() => {}); $('#msgList').innerHTML = cl.map(n => `<div class="msg"><b>🔔 ${esc(n.title)}</b> <small>${stamp(n.time).slice(5, 16)}</small><p>${esc(n.body)}</p></div>`).join('') || '<div class="sysm">Welcome!</div>'; } else { const ls = room(cur)?.msgs || []; $('#msgList').innerHTML = ls.map(m => m.sys ? `<div class="sysm">🔔 ${esc(m.text)}</div>` : `<div class="msg"><b>${esc(m.name)}</b> <small>${clock(m.time)}</small><p>${esc(m.text)}</p></div>`).join('') || '<p class="hint">No messages</p>'; } $('#msgSheet').classList.add('show'); }
+
+/* ---------- Horizontal Swipe Gift Drawer, Gamble (0.2x Diamond, Anti-Loss RTP, MP4 Sound, Fly-to-Avatar, Lucky Viral) ---------- */
+function openGift(tUid) { giftIdx = null; const r = cur ? room(cur) : null; if (tUid) giftTarget = tUid; else if (r) { const f = (r.seats || []).find(Boolean); giftTarget = f ? f.uid : 'all'; } renderGift(); $('#giftSheet').classList.add('show'); }
+function renderGift() {
+  const r = cur && !mini ? room(cur) : null, re = $('#giftRecips');
+  if (r) { re.hidden = false; re.innerHTML = (r.seats || []).filter(Boolean).map(s => `<button class="grec ${giftTarget === s.uid ? 'on' : ''}" data-grec="${esc(s.uid)}" style="${s.avatar ? `background-image:url('${esc(optImg(s.avatar, 100))}')` : ''}">${s.avatar ? '' : esc(s.name[0].toUpperCase())}</button>`).join('') + `<button class="grec grec-all ${giftTarget === 'all' ? 'on' : ''}" data-grec="all">All</button>`; } else re.hidden = true;
+  $$('#giftTabs button').forEach(b => b.classList.toggle('on', b.dataset.gt === giftTab));
+  const list = GIFTS[giftTab] || [], slides = [];
+  for (let start = 0; start < list.length; start += 8) {
+    const chunk = list.slice(start, start + 8);
+    slides.push(`<div class="gpage-slide">${chunk.map(([n, p, ic, bdg, img, , flg], k) => { const idx = start + k; return `<button class="gift ${giftIdx === idx ? 'on' : ''}" data-gi="${idx}">${bdg ? `<em class="gbadge">${esc(bdg)}</em>` : ''}${img ? `<img class="g-thumb" src="${esc(img)}" alt="">` : `<span>${ic}</span>`}<b>${esc(n)}</b><small>${flg?.useGcoin ? '🟢' : '🪙'} ${fmt(p)}</small></button>`; }).join('')}</div>`);
+  }
+  $('#giftGrid').innerHTML = slides.join('');
+  $('#giftCoins').textContent = `🪙 ${fmt(coins())} ›`;
+}
+function showGiftBanner(sn, av, gn, gi, q, rl, cb, gImg) {
+  const lr = $('#giftBannerLayer'); if (!lr) return;
+  const d = document.createElement('div'); d.className = 'gban-item';
+  d.innerHTML = `${avatarHTML(av, sn)}<div class="gban-txt"><b>${esc(sn)}</b>Send ${esc(rl)} · ${esc(gn)}</div>${gImg ? `<img class="gban-thumb" src="${esc(optImg(gImg, 96))}">` : `<span class="gban-ico">${gi}</span>`}<span class="gban-cnt">x${q}${cb > 1 ? ` · 🔥${cb}` : ''}</span>`;
+  lr.appendChild(d); while (lr.children.length > 2) lr.firstChild.remove(); setTimeout(() => d.remove(), 2200);
+}
+function animateGiftFlyToSeat(imgOrIco, targetUid) {
+  const lr = $('#flyGiftLayer'), r = room(cur); if (!lr || !r) return;
+  const sIdx = (r.seats || []).findIndex(s => s && s.uid === targetUid), seatEl = $$('#stage .seatw')[sIdx];
+  const rect = seatEl ? seatEl.getBoundingClientRect() : { left: window.innerWidth / 2, top: 200, width: 52, height: 52 };
+  const el = document.createElement(imgOrIco.startsWith('http') ? 'img' : 'span');
+  if (imgOrIco.startsWith('http')) el.src = imgOrIco; else { el.textContent = imgOrIco; el.style.fontSize = '34px'; }
+  el.className = 'fly-gift-item';
+  const sx = window.innerWidth / 2 - 22, sy = window.innerHeight - 100;
+  el.style.left = sx + 'px'; el.style.top = sy + 'px';
+  lr.appendChild(el);
+  requestAnimationFrame(() => {
+    const dx = rect.left + rect.width / 2 - 22 - sx, dy = rect.top + rect.height / 2 - 22 - sy;
+    el.style.transform = `translate(${dx}px,${dy}px) scale(.3)`; el.style.opacity = '0';
+  });
+  setTimeout(() => el.remove(), 680);
+}
+function updateComboUI(visible, liveBal = coins()) { const cw = $('#giftComboWrap'), cb = $('#giftComboBtn'), cc = $('#giftComboCoins'); if (!cw || !cb || !cc) return; cw.hidden = !visible; if (visible) { cb.textContent = comboCount > 1 ? `Combo\nx${comboCount}` : 'Combo'; cc.textContent = `🪙 ${fmt(liveBal)}`; } }
+function playOnlyGambleSound() { const gsp = $('#gambleSoundPlayer'); if (!gsp) return; gsp.currentTime = 0; gsp.volume = 0.9; gsp.play().catch(() => {}); }
+
+// BALANCED ANTI-LOSS GAMBLE ENGINE (~62% Cashback + 20% Diamond = ~18% Guaranteed House Margin!)
+function rollGambleCashback(spentCoins) {
+  const r = Math.random();
+  if (r < 0.44) return 0;
+  if (r < 0.74) return Math.max(10, Math.round((spentCoins * (0.2 + Math.random() * 0.5)) / 10) * 10);
+  if (r < 0.92) return Math.round((spentCoins * (1.0 + Math.random() * 0.8)) / 10) * 10;
+  if (r < 0.985) {
+    const bigs = [2000, 4000, 5000, 6000, 7000].filter(v => v <= spentCoins * 12);
+    return bigs.length ? bigs[Math.floor(Math.random() * bigs.length)] : Math.round(spentCoins * 4);
+  }
+  if (r < 0.997) return spentCoins >= 300 ? 10000 : Math.round(spentCoins * 8);
+  return spentCoins >= 500 ? 13000 : 5000;
+}
+
+async function creditGiftToUser(uid, diamGain, chmGain, gName, gIco, qty, title) {
+  const ref = db.collection('users').doc(uid), u = findUser(uid), today = dayKey();
+  if (!u || !u.taskData || u.taskData.day !== today) {
+    return db.runTransaction(async tx => {
+      const sn = await tx.get(ref); if (!sn.exists) return;
+      const d = sn.data(), td = d.taskData || defaultTaskData();
+      if (td.day !== today) { td.day = today; td.dailyCounts = {}; td.dailyClaimed = {}; td.todayEarnedPts = 0; td.micSec = 0; td.crownSec = 0; td.crownGiftPts = 0; td.claim30 = false; td.claim60 = false; td.claimCrown = false; }
+      td.giftHistory = [...(td.giftHistory || []).filter(g => g.ts >= Date.now() - 6 * 86400000), { pts: diamGain, ts: Date.now() }];
+      if (chmGain > 0) { td.crownGiftPts = Number(td.crownGiftPts || 0) + diamGain; td.dailyCounts['earn_1m'] = (td.dailyCounts['earn_1m'] || 0) + diamGain; td.dailyCounts['earn_2m'] = (td.dailyCounts['earn_2m'] || 0) + diamGain; }
+      tx.update(ref, { points: Number(d.points || 0) + diamGain, giftDiamondsEarned: Number(d.giftDiamondsEarned || 0) + (chmGain > 0 ? diamGain : 0), charmXP: Number(d.charmXP || 0) + chmGain, giftWall: [...new Set([...(d.giftWall || []), gIco])].slice(0, 20), pointLog: [{ id: Math.random().toString(36).slice(2, 8), type: 'income', title, amt: diamGain, time: Date.now() }, ...(d.pointLog || [])].slice(0, 80), taskData: td });
+    }).catch(() => {});
+  }
+  const inc = firebase.firestore.FieldValue.increment;
+  const newHist = [...(u.taskData.giftHistory || []).filter(g => g.ts >= Date.now() - 6 * 86400000), { pts: diamGain, ts: Date.now() }].slice(-50);
+  const upd = { points: inc(diamGain), charmXP: inc(chmGain), giftWall: firebase.firestore.FieldValue.arrayUnion(gIco), 'taskData.giftHistory': newHist, pointLog: [{ id: Math.random().toString(36).slice(2, 8), type: 'income', title, amt: diamGain, time: Date.now() }, ...(u.pointLog || [])].slice(0, 80) };
+  if (chmGain > 0) { upd.giftDiamondsEarned = inc(diamGain); upd['taskData.crownGiftPts'] = inc(diamGain); upd['taskData.dailyCounts.earn_1m'] = inc(diamGain); upd['taskData.dailyCounts.earn_2m'] = inc(diamGain); }
+  return ref.update(upd).catch(() => {});
+}
+
+async function distributeGiftSplit(rUid, cost, gn, gi, q, isGambleGift = false, creditedVolSet = new Set()) {
+  const u = findUser(rUid), admUid = getAdminUser().uid;
+  if (rUid === admUid || rUid === ADMIN_UID || isAdmin(u)) {
+    const gain = isGambleGift ? Math.round(cost * 0.2) : cost;
+    await creditGiftToUser(admUid, gain, cost, gn, gi, q, `Gift: ${gn} x${q}`);
+    return 0;
+  }
+  // Gamble gifts pay 0.2x directly into Recipient Diamonds! Normal gifts pay 70% + Agency% + Admin remainder
+  const hostShare = isGambleGift ? Math.round(cost * 0.2) : Math.round(cost * 0.70);
+  const pool30 = isGambleGift ? 0 : (cost - hostShare);
+  creditGiftToUser(rUid, hostShare, cost, gn, gi, q, `Gift: ${gn} x${q}`);
+  const agPaid = await propagateAgencyVolume(rUid, cost, !isGambleGift, creditedVolSet);
+  return Math.max(0, pool30 - agPaid);
+}
+
+function sendGift(isCombo = false) {
+  const tu = isCombo && lastGiftSend ? lastGiftSend.tab : giftTab, iu = isCombo && lastGiftSend ? lastGiftSend.idx : giftIdx, q = isCombo && lastGiftSend ? lastGiftSend.qty : Math.max(1, Number($('#giftQty').value || 1)), tgt = isCombo && lastGiftSend ? lastGiftSend.target : giftTarget;
+  const g = iu !== null ? (GIFTS[tu] || [])[iu] : null; if (!g) return toast('Select a gift');
+  const flg = g[6] || {}, admUid = getAdminUser().uid;
+
+  if (flg.viral && !isCombo) { $('#giftSheet').classList.remove('show'); return $('#luckyViralModal').classList.add('show'); }
+
+  if (screen === 'dm' && activePeerUid && !isCombo) {
+    const c = g[1] * q; if (coins() < c) { toast('Insufficient coins!'); return openRechargeModal(); }
+    inflightCoinDelta -= c;
+    updMe({ coins: firebase.firestore.FieldValue.increment(-c), wealthXP: firebase.firestore.FieldValue.increment(c) }).finally(() => { inflightCoinDelta += c; });
+    const cvSet = new Set();
+    distributeGiftSplit(activePeerUid, c, g[0], g[2], q, Boolean(flg.gamble), cvSet).then(aS => {
+      if (aS > 0) creditGiftToUser(admUid, aS, 0, g[0], g[2], q, `Comm: ${g[0]}`);
+      propagateAgencyVolume(me.uid, c, false, cvSet);
+    });
+    sendDM({ kind: 'gift', giftName: `${g[0]} x${q}`, giftIco: g[2], coins: c }); playSFX('gift'); $('#giftSheet').classList.remove('show'); return;
+  }
+
+  const r = room(cur); if (!r) return;
+  const targets = tgt === 'all' ? (r.seats || []).filter(Boolean) : (r.seats || []).filter(s => s && s.uid === tgt);
+  if (!targets.length) return toast('Tap a speaker first');
+  const perC = g[1] * q, totC = perC * targets.length;
+
+  const useGC = !!(flg.useGcoin && gCoins() >= totC);
+  if (!useGC && coins() < totC) {
+    if (isCombo) { updateComboUI(false); clearTimeout(comboTimer); comboCount = 0; }
+    toast(`Insufficient coins! Need 🪙 ${fmt(totC)}`); return openRechargeModal();
+  }
+
+  const isGamble = !!flg.gamble;
+  let lb = isGamble ? rollGambleCashback(totC) : 0;
+
+  if (isGamble && !flg.silent) playOnlyGambleSound();
+  else if (!isGamble) playSFX('gift');
+
+  const netDelta = useGC ? lb : (-totC + lb);
+  inflightCoinDelta += netDelta;
+  const rLab = tgt === 'all' ? `All (${targets.length})` : targets[0].name, evId = Math.random().toString(36).slice(2, 9); seenGiftIds.add(evId);
+
+  if (g[5] || flg.fullScreen) playRoomVideoFx(g[5] || '', '', g[4] || '');
+  $('#giftSheet').classList.remove('show');
+  showGiftBanner(me.name, me.avatar, g[0], g[2], q, rLab, isGamble ? (isCombo ? comboCount + q : q) : 1, g[4]);
+  targets.forEach(t => animateGiftFlyToSeat(g[4] || g[2], t.uid));
+
+  if (isGamble) {
+    comboCount = isCombo ? comboCount + q : q; lastGiftSend = { tab: tu, idx: iu, qty: q, target: tgt };
+    updateComboUI(true, coins());
+    clearTimeout(comboTimer); comboTimer = setTimeout(() => { updateComboUI(false); comboCount = 0; }, 4800);
+  } else { updateComboUI(false); comboCount = 0; }
+
+  const meUpd = { wealthXP: firebase.firestore.FieldValue.increment(totC) };
+  if (useGC) { meUpd.gCoins = firebase.firestore.FieldValue.increment(-totC); if (lb > 0) meUpd.coins = firebase.firestore.FieldValue.increment(lb); }
+  else meUpd.coins = firebase.firestore.FieldValue.increment(netDelta);
+  updMe(meUpd).finally(() => { inflightCoinDelta -= netDelta; });
+
+  const creditedVolSet = new Set();
+  Promise.all(targets.map(s => distributeGiftSplit(s.uid, perC, g[0], g[2], q, isGamble, creditedVolSet))).then(cuts => {
+    const totAdm = cuts.reduce((a, b) => a + b, 0);
+    if (totAdm > 0) creditGiftToUser(admUid, totAdm, 0, g[0], g[2], q, `Commission: ${g[0]}`);
+    propagateAgencyVolume(me.uid, totC, false, creditedVolSet);
+  });
+
+  const nxSeats = (r.seats || []).map(s => s && targets.some(t => t.uid === s.uid) ? { ...s, heat: (s.heat || 0) + perC } : s), cbs = { ...(r.contributors || {}) };
+  cbs[me.uid] = { uid: me.uid, name: me.name, avatar: me.avatar || '', amt: (cbs[me.uid]?.amt || 0) + totC };
+  const logMsgs = [...(r.msgs || []), { sys: true, gift: true, text: `Send ${rLab} ${g[2]} x${q}`, time: Date.now() }];
+  if (lb > 0) logMsgs.push({ sys: true, gift: true, text: `Win 🪙 ${fmt(lb)} by sending ${g[2]} x${q}`, time: Date.now() + 1 });
+  const upd = { pot: (r.pot || 0) + totC, contributors: cbs, seats: nxSeats, lastGiftEvent: { id: evId, senderUid: me.uid, senderName: me.name, senderAv: me.avatar || '', giftName: g[0], giftIco: g[2], giftImg: g[4] || '', video: g[5] || '', fullScreen: !!flg.fullScreen, qty: q, recipLabel: rLab, ts: Date.now() }, msgs: logMsgs.slice(-60) };
+  updRoom(r.id, upd).catch(() => {});
+}
+
+/* ---------- Create, Profile, Follow & Auth ---------- */
+function startCreate(tag) { if (!me.avatar) { toast('Upload photo first'); return openProfile('create'); } draft = { cover: '', tag: tag && TAGS.includes(tag) ? tag : 'Emotion', mic: 'free', seats: 9 }; $('#cTitle').value = ''; $('#cAnn').value = ''; paintCreate(); goScreen('create'); }
+function closeCreate() { screen = 'lobby'; backStack = []; render(); }
+function paintCreate() { $$('#cTags button').forEach(b => b.classList.toggle('on', b.dataset.ctag === draft.tag)); $$('#cMic button').forEach(b => b.classList.toggle('on', b.dataset.cmic === draft.mic)); $('#cSeatTxt').textContent = seatLabel(draft.seats); const bx = $('#cPhotoBox'); bx.style.backgroundImage = draft.cover ? `url('${esc(optImg(draft.cover, 240))}')` : 'none'; bx.classList.toggle('has', !!draft.cover); }
+async function pickCover(f) { if (!f) return; toast('Uploading...'); try { draft.cover = await uploadToCloudinary(f, 'image'); } catch { draft.cover = await toDataURL(f, 360); } paintCreate(); toast('Ready ✓'); }
+function openSeatSheet() { $('#seatGrid').innerHTML = Object.keys(LAYOUTS).map(k => `<button class="lopt ${Number(k) === draft.seats ? 'on' : ''}" data-cseat="${k}"><b>${k}</b>Seats</button>`).join(''); $('#seatSheet').classList.add('show'); }
+async function createOk() { const nm = $('#cTitle').value.trim().slice(0, 30), an = $('#cAnn').value.trim().slice(0, 100); if (!draft.cover || !nm || !an) return toast('Add cover, title & announcement'); const n = layoutOf(draft.seats), dr = await db.collection('rooms').add({ name: nm, country: country === 'ALL' ? (me.country || 'ET') : country, host: me.uid, hostName: me.name, cover: draft.cover, bg: draft.cover, tag: draft.tag, mic: draft.mic, ann: an, layout: n, seats: Array(n).fill(null), admins: [], silenced: [], kicked: [], contributors: {}, gameContributors: {}, viewerMap: { [me.uid]: Date.now() }, msgs: [{ sys: true, text: `📢 ${an}`, time: Date.now() }], views: 1, pot: 0, gamePot: 0, createdAt: Date.now() }); joinRoom(dr.id); }
+function openProfile(nx) { profileNext = nx || ''; pendingAvatar = me.avatar || ''; $('#pName').value = me.name || ''; $('#pGender').value = me.gender || '♂'; $('#pAge').value = me.age || 20; $('#pBio').value = me.bio || ''; $('#pCountry').innerHTML = COUNTRIES.filter(c => c.code !== 'ALL').map(c => `<option value="${c.code}" ${c.code === (me.country || 'ET') ? 'selected' : ''}>${c.flag} ${esc(c.name)}</option>`).join(''); $('#pPrev').innerHTML = avatarHTML(pendingAvatar, me.name, 'big'); $('#profileModal').classList.add('show'); }
+async function saveProfile() { const nm = $('#pName').value.trim().slice(0, 20), age = Math.max(18, Math.min(90, Number($('#pAge').value || 20))); if (!nm || !pendingAvatar) return toast('Name & Photo required'); await updMe({ name: nm, avatar: pendingAvatar, gender: $('#pGender').value || '♂', age, country: $('#pCountry').value || 'ET', bio: $('#pBio').value.trim().slice(0, 140) }); $('#profileModal').classList.remove('show'); toast('Saved ✓'); if (profileNext === 'create') startCreate(); }
+async function logout() { flushTaskData(); localStorage.removeItem('lv_has_uid'); await leaveAgora(); await auth.signOut(); }
+async function toggleFollow(uid) { if (!uid || uid === me.uid) return; const has = follows.includes(uid); follows = has ? follows.filter(u => u !== uid) : [...follows, uid]; localStorage.setItem('lv_follow_cache', JSON.stringify(follows)); await updMe({ follows }).catch(() => {}); await db.collection('users').doc(uid).update({ followers: has ? firebase.firestore.FieldValue.arrayRemove(me.uid) : firebase.firestore.FieldValue.arrayUnion(me.uid) }).catch(() => {}); render(); }
+function openSearch() { searchQ = ''; $('#sInput').value = ''; goScreen('search'); setTimeout(() => $('#sInput').focus(), 50); }
+let authMode = 'create';
+function openAuth(m) {
+  if (m === 'google') { const p = new firebase.auth.GoogleAuthProvider(); auth.signInWithPopup(p).catch(e => { if (e.code === 'auth/popup-blocked') auth.signInWithRedirect(p); else toast(e.message); }); return; }
+  authMode = m; const cr = m === 'create'; $('#authTitle').textContent = cr ? t('create_acc') : 'Log in with Account'; $('#authWelcome').hidden = false;
+  $('#aName').hidden = !cr; $('#aEmail').hidden = !cr; $('#aMetaRow').hidden = !cr; $('#aInvite').hidden = !cr; $('#aId').hidden = cr;
+  if (cr && !$('#aInvite').value) $('#aInvite').value = localStorage.getItem('lv_ref_code') || '';
+  $('#aGo').textContent = cr ? t('create_acc') : 'Log in'; $('#authSheet').classList.add('show');
+}
+async function authGo() {
+  const pw = $('#aPw').value; if (pw.length < 6) return toast('Password min 6 chars');
+  try {
+    if (authMode === 'create') { const nm = $('#aName').value.trim().slice(0, 20), em = $('#aEmail').value.trim(), inv = $('#aInvite').value.trim(), gd = $('#aGender').value || '♂', age = Number($('#aAge').value || 0); if (!nm || !em.includes('@')) return toast('Enter Name & Email'); if (age < 18) return toast('Must be 18+'); const cr = await auth.createUserWithEmailAndPassword(em, pw); await ensureFirebaseUser(cr.user, nm, inv, gd, age); }
+    else { let v = $('#aId').value.trim(), em = v; if (!v.includes('@')) { const s = await db.collection('users').where('num', '==', Number(v)).limit(1).get(); if (s.empty || !s.docs[0].data().email) return toast('ID not found'); em = s.docs[0].data().email; } await auth.signInWithEmailAndPassword(em, pw); }
+    $('#authSheet').classList.remove('show'); $('#aPw').value = '';
+  } catch (e) { toast(e.message || 'Auth error'); }
+}
+
+/* ---------- Events, MiniBub Drag, Pull-to-Refresh & 1s Loop ---------- */
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferredInstallPrompt = e; if (screen === 'settings') renderSettings(); });
+$$('[data-auth]').forEach(b => { b.onclick = () => openAuth(b.dataset.auth); });
+$('#retrieveAccBtn').onclick = () => { $('#retEmailIn').value = ''; $('#retrieveAccModal').classList.add('show'); };
+$('#retVerifyBtn').onclick = async () => { let v = $('#retEmailIn').value.trim(), em = v; if (!v) return toast('Enter Email or ID'); if (!v.includes('@')) { const s = await db.collection('users').where('num', '==', Number(v)).limit(1).get(); if (s.empty || !s.docs[0].data().email) return toast('ID not found'); em = s.docs[0].data().email; } auth.sendPasswordResetEmail(em).then(() => { $('#retrieveAccModal').classList.remove('show'); toast('Recovery link sent ✓'); }).catch(e => toast(e.message || 'Error')); };
+$('#lgTermsLink').onclick = () => openLegalDoc('terms');
+$('#aGo').onclick = authGo; $('#aPw').addEventListener('keydown', e => { if (e.key === 'Enter') authGo(); });
+$('#fab').onclick = () => { const mr = rooms.find(r => r.host === me.uid); if (mr) return joinRoom(mr.id); const wLv = calcLevel(me.wealthXP || 0).lv; if (!isAdmin() && me.role !== 'agent' && wLv < 5) return toast(`Reach Wealth Lv.5 to open a Room! Current: W.Lv.${wLv}`); startCreate(); };
+$('#refreshHomeBtn').onclick = () => { const pr = $('#pullRefresh'); pr.hidden = false; pr.textContent = '↻ ' + t('refresh_ok'); renderHome(); setTimeout(() => pr.hidden = true, 1200); };
+$('#cClose').onclick = closeCreate; $('#cGo').onclick = createOk; $('#cSeats').onclick = openSeatSheet;
+$('#cPhoto').onchange = e => { pickCover(e.target.files[0]); e.target.value = ''; };
+$('#pPhoto').onchange = e => { const f = e.target.files[0]; if (f) openCropper(f, u => { pendingAvatar = u; $('#pPrev').innerHTML = avatarHTML(u, me.name, 'big'); }); e.target.value = ''; };
+$('#cropZoom').oninput = e => { cropZoom = Number(e.target.value); drawCropCanvas(); };
+$('#cropCancel').onclick = () => $('#cropModal').classList.remove('show');
+$('#cropSave').onclick = () => { $('#cropCanvas').toBlob(async b => { toast('Uploading...'); let u; try { u = await uploadToCloudinary(b, 'image'); } catch { u = $('#cropCanvas').toDataURL('image/jpeg', 0.85); } $('#cropModal').classList.remove('show'); if (cropCb) cropCb(u); toast('Cropped ✓'); }, 'image/jpeg', 0.88); };
+(() => { const cv = $('#cropCanvas'); let dr = false, lx = 0, ly = 0; cv.addEventListener('pointerdown', e => { dr = true; lx = e.clientX; ly = e.clientY; }); window.addEventListener('pointermove', e => { if (!dr) return; cropX += e.clientX - lx; cropY += e.clientY - ly; lx = e.clientX; ly = e.clientY; drawCropCanvas(); }); window.addEventListener('pointerup', () => { dr = false; }); })();
+$('#pSave').onclick = saveProfile; $('#pCancel').onclick = () => $('#profileModal').classList.remove('show');
+$('#searchBtn').onclick = openSearch; $('#inSearch').onclick = openSearch; $('#homeTaskBtn').onclick = () => goScreen('task');
+$('#inCommentsBtn').onclick = () => goScreen('momentInbox');
+$('#homeRankBtn').onclick = () => goScreen('globalRank'); $('#gRankBtn').onclick = () => goScreen('globalRank'); $('#rgRankBtn').onclick = () => { $('#roomGamesSheet').classList.remove('show'); openRoomRank(); };
+$('#sInput').addEventListener('input', e => { searchQ = e.target.value; renderSearch(); });
+$('#leaveBtn').onclick = leave; $('#shareBtn').onclick = openShareModal; $('#miniBtn').onclick = () => { mini = true; screen = 'lobby'; render(); };
+$('#rTaskBtn').onclick = () => { mini = true; backStack.push('room'); goScreen('task'); };
+$('#rSpinWidgetBtn').onclick = () => { mini = true; backStack.push('room'); goScreen('spin'); };
+$('#rCoinPill').onclick = () => { rkTab = 'Gift'; openRoomRank(); };
+$('#rRankPill').onclick = () => { rkTab = 'Game'; openRoomRank(); };
+$('#rOnl').onclick = openViewers;
+$('#rGameBtn').onclick = () => { $('#roomGamesGrid').innerHTML = GAMES.map(g => `<button class="gt" data-play-game="${esc(g.n)}"><span class="gimg"><img class="greal" src="${esc(g.img)}"></span><span class="gn">${esc(g.n)}</span></button>`).join('') + `<button class="gt" data-open="spin"><span class="gimg"><img class="greal" src="${ASSETS_NEW.spinImg}"></span><span class="gn">Lucky Spin</span></button>`; $('#roomGamesSheet').classList.add('show'); };
+$('#settingsBtn').onclick = openRoomTools; $('#micToggle').onclick = toggleMic; $('#sayBtn').onclick = say;
+$('#sayIn').addEventListener('input', paintSay); $('#sayIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if ($('#sayIn').value.trim()) say(); } });
+$('#msgBtn').onclick = () => openMsgs(false); $('#giftBtn').onclick = () => openGift(); $('#giftSend').onclick = () => sendGift(false); $('#giftComboBtn').onclick = () => sendGift(true);
+$('#giftQtyBtn').onclick = e => { e.stopPropagation(); $('#qtyPopover').hidden = !$('#qtyPopover').hidden; };
+$('#spinGoBtn').onclick = executeSpinWheel;
+$('#lvLaunchBtn').onclick = async () => {
+  const r = room(cur); if (!r) return;
+  const amt = Number($('#lvCoinsSel').value) || 1000, mins = Number($('#lvMinsSel').value) || 5;
+  if (coins() < amt) return toast('Insufficient coins!');
+  await updMe({ coins: firebase.firestore.FieldValue.increment(-amt) });
+  propagateAgencyVolume(me.uid, amt, false);
+  const txt = `${me.name} launched a ${fmt(amt)} Coins Lucky Box in ${r.name}!`;
+  await updRoom(r.id, { luckyBox: { active: true, senderUid: me.uid, senderName: me.name, totalCoins: amt, remCoins: amt, endTime: Date.now() + mins * 60000, claimedUids: [] }, viralAnnouncement: { text: txt, ts: Date.now() } });
+  rooms.forEach(rm => { if (rm.id !== r.id) updRoom(rm.id, { viralAnnouncement: { text: txt, ts: Date.now() } }).catch(() => {}); });
+  $('#luckyViralModal').classList.remove('show'); toast('🎁 Lucky Box launched!');
+};
+$('#rLuckyClaimBtn').onclick = async () => {
+  const r = room(cur), lb = r?.luckyBox; if (!r || !lb || lb.remCoins <= 0 || (lb.claimedUids || []).includes(me.uid)) return;
+  if (lb.senderUid && lb.senderUid !== me.uid && !follows.includes(lb.senderUid)) await toggleFollow(lb.senderUid);
+  const prize = Math.min(lb.remCoins, Math.max(50, Math.floor(lb.totalCoins * (0.05 + Math.random() * 0.15))));
+  await updMe({ coins: firebase.firestore.FieldValue.increment(prize) });
+  await updRoom(r.id, { 'luckyBox.remCoins': Math.max(0, lb.remCoins - prize), 'luckyBox.claimedUids': firebase.firestore.FieldValue.arrayUnion(me.uid) });
+  playSFX('coin'); toast(`🎉 Followed & Claimed +${prize} Coins!`);
+};
+
+$('#gpCloseBtn').onclick = closeGamePlayModal;
+$('#gpMenuBtn').onclick = () => { const d = $('#gpDropdown'); d.hidden = !d.hidden; $('#gpDropSound').textContent = msgPrefs.sound ? '🔊 Sound: ON' : '🔇 Sound: OFF'; };
+$('#gpDropSound').onclick = () => { msgPrefs.sound = !msgPrefs.sound; localStorage.setItem('lv_msgprefs', JSON.stringify(msgPrefs)); $('#gpDropSound').textContent = msgPrefs.sound ? '🔊 Sound: ON' : '🔇 Sound: OFF'; syncGameAudio(); };
+$('#gpDropRule').onclick = () => { $('#gpDropdown').hidden = true; openGameRules(); };
+$('#gpDropRank').onclick = () => { $('#gpDropdown').hidden = true; openRoomRank(); };
+$('#gpDropExit').onclick = closeGamePlayModal;
+
+$('#ptDetailsBtn').onclick = () => goScreen('pointsDetail'); $('#ptEye').onclick = () => { hideFrozen = !hideFrozen; renderPoints(); };
+$('#ptExQty').addEventListener('input', () => { $('#ptExResult').textContent = `🪙 ${fmt(Math.max(0, Math.floor(Number($('#ptExQty').value || 0))))} Coins`; });
+$('#ptExBtn').onclick = async () => { const q = Math.floor(Number($('#ptExQty').value || 0)); if (!q || q <= 0 || q > points()) return toast('Invalid'); await updMe({ points: firebase.firestore.FieldValue.increment(-q), coins: firebase.firestore.FieldValue.increment(q) }); propagateAgencyVolume(me.uid, q, false); $('#ptExQty').value = ''; toast('Exchanged ✓'); };
+$('#ptTrxBtn').onclick = async () => { const u = findUserByNum($('#ptTrxId').value), q = Math.floor(Number($('#ptTrxQty').value || 0)); if (!u || u.uid === me.uid || q <= 0 || q > points()) return toast('Invalid'); await updMe({ points: firebase.firestore.FieldValue.increment(-q) }); await db.collection('users').doc(u.uid).update({ points: firebase.firestore.FieldValue.increment(q) }); toast('Transferred ✓'); };
+
+$('#momentAddBtn').onclick = () => { pendingMomentImg = ''; $('#mmText').value = ''; $('#mmPreview').innerHTML = ''; $('#mmTopic').innerHTML = TOPICS.map(tp => `<option value="${tp.id}">${esc(tp.title)}</option>`).join(''); $('#momentModal').classList.add('show'); };
+$('#mmPhoto').onchange = async e => { const f = e.target.files[0]; if (!f) return; try { pendingMomentImg = await uploadToCloudinary(f, 'image'); } catch { pendingMomentImg = await toDataURL(f, 540); } $('#mmPreview').innerHTML = `<img class="mimg" src="${esc(optImg(pendingMomentImg, 540))}">`; e.target.value = ''; };
+$('#mmPost').onclick = async () => { const tx = $('#mmText').value.trim().slice(0, 240); if (!tx && !pendingMomentImg) return toast('Add text/photo'); await db.collection('moments').add({ uid: me.uid, name: me.name, avatar: me.avatar || '', country: me.country || 'ET', topicId: $('#mmTopic').value, text: tx, img: pendingMomentImg, likes: [], commentCount: 0, time: Date.now() }); $('#momentModal').classList.remove('show'); toast('Published ✓'); };
+$('#mmShareBtn').onclick = () => { const u = $('#mmFullImg').src; if (navigator.share) navigator.share({ title: 'Lusi Moment', url: u }).catch(() => {}); else navigator.clipboard.writeText(u).then(() => toast('Copied ✓')); };
+$('#trPostSend').onclick = async () => { const tx = $('#trPostIn').value.trim().slice(0, 160); if (tx) await db.collection('topicPosts').doc(activeTopicId).collection('posts').add({ uid: me.uid, name: me.name, avatar: me.avatar || '', text: tx, time: Date.now() }); $('#trPostIn').value = ''; };
+$('#trCreateParty').onclick = () => startCreate('Chatting');
+$('#inNewChat').onclick = () => { $('#ncId').value = ''; $('#newChatModal').classList.add('show'); };
+$('#ncGo').onclick = async () => { const u = findUserByNum($('#ncId').value); if (!u || u.uid === me.uid) return toast('Invalid ID'); $('#newChatModal').classList.remove('show'); openDM(u.uid); };
+$('#dmSendBtn').onclick = () => { const i = $('#dmIn'), tx = i.value.trim(); if (tx) { i.value = ''; sendDM({ kind: 'text', text: tx }); } };
+$('#dmIn').addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#dmSendBtn').click(); } });
+$('#dmPhotoIn').onchange = async e => { const f = e.target.files[0]; if (!f) return; let img; try { img = await uploadToCloudinary(f, 'image'); } catch { img = await toDataURL(f, 520); } sendDM({ kind: 'img', img }); e.target.value = ''; };
+$('#dmMicBtn').onclick = async () => { const btn = $('#dmMicBtn'); if (dmRecTimer) { clearInterval(dmRecTimer); dmRecTimer = null; btn.classList.remove('rec'); if (dmRecRecorder && dmRecRecorder.state !== 'inactive') dmRecRecorder.stop(); return; } dmRecSecs = 0; btn.classList.add('rec'); dmRecTimer = setInterval(() => { dmRecSecs++; }, 1000); try { const st = await navigator.mediaDevices.getUserMedia({ audio: true }); dmRecChunks = []; dmRecRecorder = new MediaRecorder(st); dmRecRecorder.ondataavailable = e => { if (e.data.size) dmRecChunks.push(e.data); }; dmRecRecorder.onstop = async () => { st.getTracks().forEach(x => x.stop()); const dur = Math.max(1, dmRecSecs), blob = new Blob(dmRecChunks, { type: 'audio/webm' }); dmRecRecorder = null; try { const u = await uploadToCloudinary(blob, 'video'); sendDM({ kind: 'voice', dur, audio: u }); } catch { toast('Upload failed'); } }; dmRecRecorder.start(); } catch { clearInterval(dmRecTimer); dmRecTimer = null; btn.classList.remove('rec'); toast('Use HTTPS for Mic'); } };
+$('#dmMenuBtn').onclick = () => { if (activePeerUid) openUserProfile(activePeerUid); };
+$('#agAppSubmit').onclick = async () => { const nm = $('#agAppName').value.trim(), ct = $('#agAppContact').value.trim(), nt = $('#agAppNote').value.trim(); if (!nm || !ct) return toast('Fill name & contact'); await db.collection('agencyRequests').add({ uid: me.uid, num: me.num, userName: me.name, agencyName: nm, contact: ct, note: nt, status: 'pending', time: Date.now() }); $('#agencyApplyModal').classList.remove('show'); toast('Sent ✓'); };
+$('#openLangBtn').onclick = () => { $('#langList').innerHTML = [['system', 'Follow System'], ['en', 'English'], ['am', 'አማርኛ'], ['ar', 'العربية']].map(([k, l]) => `<button class="cur-row" data-pick-lang="${k}"><b class="grow">${l}</b>${appLang === k ? '✅' : ''}</button>`).join(''); $('#langSheet').classList.add('show'); };
+$('#openLineBtn').onclick = () => $('#lineSheet').classList.add('show'); $('#clearCacheBtn').onclick = () => toast('Cleared ✓'); $('#signOutAskBtn').onclick = () => { if (confirm('Sign Out?')) logout(); };
+if ($('#shareAppLinkBtn')) $('#shareAppLinkBtn').onclick = () => { const url = `${location.href.split('?')[0].split('#')[0]}?ref=${me.num}`; if (navigator.share) navigator.share({ title: 'Lusi Voice', text: `Join Lusi Voice! Code: ${me.num}`, url }).catch(() => {}); else navigator.clipboard.writeText(url).then(() => toast('Link Copied ✓')); };
+if ($('#installAppRow')) $('#installAppRow').onclick = async () => { if (!deferredInstallPrompt) return; deferredInstallPrompt.prompt(); await deferredInstallPrompt.userChoice; deferredInstallPrompt = null; renderSettings(); };
+if ($('#checkUpdateBtn')) $('#checkUpdateBtn').onclick = async () => { try { const r = await fetch(`version.json?t=${Date.now()}`, { cache: 'no-store' }); const d = await r.json(); if (d?.ver && d.ver !== APP_VERSION) showAppUpdatePopup(d.ver, d.notes, d.autoSec); else toast(`✓ Latest Version v${APP_VERSION}`); } catch { toast('Checked ✓'); } };
+if ($('#updNowBtn')) $('#updNowBtn').onclick = () => location.reload();
+$('#rpJoinGo').onclick = () => { const r = room(pendingJoinRoomId); if (!r || $('#rpJoinIn').value !== r.pass) return toast('Wrong Password'); $('#roomPassModal').classList.remove('show'); joinRoom(r.id); };
+$('#faceCancelBtn').onclick = () => { stopFaceCam(); $('#faceAuthModal').classList.remove('show'); };
+$('#faceNextBtn').onclick = () => { faceStep++; if (faceStep >= FACE_STEPS.length) return completeFaceAuth(); $('#facePrompt').textContent = FACE_STEPS[faceStep]; $('#faceProgress').textContent = `Step ${faceStep + 1}/4`; };
+
+$('#agInvCheckBtn').onclick = checkAgInviteUser;
+$('#agInvSendBtn').onclick = sendAgInvite;
+$('#agInvCopyLinkBtn').onclick = () => { const url = `${location.href.split('?')[0].split('#')[0]}?ref=${me.num}`; navigator.clipboard.writeText(url).then(() => toast('Referral link copied ✓')); };
+$('#agTagSaveBtn').onclick = async () => {
+  const mKey = monthKey(), edits = me.agTagMonth === mKey ? Number(me.agTagEdits || 0) : 0, tg = $('#agTagIn').value.trim().slice(0, 20), sh = $('#agTagShowChk').checked;
+  if (tg !== (me.agencyTag || '') && edits >= 2) return toast('Tag limit: 2 modifications per month!');
+  await updMe({ agencyTag: tg, showAgencyTag: sh, agTagMonth: mKey, agTagEdits: tg !== (me.agencyTag || '') ? edits + 1 : edits });
+  $('#agTagModal').classList.remove('show'); toast('Tag Saved ✓'); renderAgencyScreen();
+};
+$('#hostInvAgreeBtn').onclick = async () => {
+  const inv = me.pendingAgencyInvite; if (!inv) return $('#hostInviteModal').classList.remove('show');
+  const upd = { agentId: inv.agentUid, agencyTag: inv.agencyTag || '', pendingAgencyInvite: firebase.firestore.FieldValue.delete() };
+  if (inv.kind === 'agency' || me.role === 'agent') { upd.role = 'agent'; upd.agencyName = me.agencyName || me.name; }
+  await updMe(upd);
+  if (inv.agentUid && inv.agentUid !== ADMIN_UID) db.collection('users').doc(inv.agentUid).update({ role: 'agent', badges: firebase.firestore.FieldValue.arrayUnion('bronze_ag') }).catch(() => {});
+  await pushSystemNotif(inv.agentUid, '✅ Agreement Accepted', `${me.name} (ID:${me.num}) joined under you!`);
+  $('#hostInviteModal').classList.remove('show'); toast('✅ Joined Agency!');
+};
+$('#hostInvRejectBtn').onclick = async () => {
+  const inv = me.pendingAgencyInvite; dismissedHostInvTs = inv?.time || 0;
+  await updMe({ pendingAgencyInvite: firebase.firestore.FieldValue.delete() }).catch(() => {});
+  if (inv) await pushSystemNotif(inv.agentUid, '❌ Agreement Rejected', `${me.name} (ID:${me.num}) declined your Agreement.`);
+  $('#hostInviteModal').classList.remove('show'); toast('Declined');
+};
+
+let miniDragged = false;
+(() => {
+  const b = $('#miniBub'); let dx = 0, dy = 0, sx = 0, sy = 0, dr = false;
+  b.addEventListener('pointerdown', e => { if (e.target.closest('[data-mini]')) return; dr = true; miniDragged = false; const r = b.getBoundingClientRect(); sx = e.clientX; sy = e.clientY; dx = e.clientX - r.left; dy = e.clientY - r.top; b.setPointerCapture(e.pointerId); });
+  b.addEventListener('pointermove', e => { if (!dr) return; if (Math.abs(e.clientX - sx) > 6 || Math.abs(e.clientY - sy) > 6) miniDragged = true; b.style.left = Math.max(8, Math.min(window.innerWidth - b.offsetWidth - 8, e.clientX - dx)) + 'px'; b.style.right = 'auto'; b.style.top = Math.max(40, Math.min(window.innerHeight - b.offsetHeight - 72, e.clientY - dy)) + 'px'; b.style.bottom = 'auto'; });
+  b.addEventListener('pointerup', () => { dr = false; });
+})();
+
+document.addEventListener('input', e => { if (e.target.id === 'csAmtIn') { const v = Math.max(0, Math.floor(Number(e.target.value || 0))), p = $('#csPreview'); if (p) p.textContent = `= ${fmt(v * 1000)} 🪙`; } });
+document.addEventListener('change', async e => {
+  if (e.target.classList.contains('msg-pref')) { msgPrefs[e.target.dataset.mpref] = e.target.checked; localStorage.setItem('lv_msgprefs', JSON.stringify(msgPrefs)); syncGameAudio(); }
+  if (e.target.id === 'privMystery') updMe({ mystery: e.target.checked });
+  if (e.target.id === 'rcCountrySel') { rcSellerCountry = e.target.value; openRechargeModal(); }
+  if (e.target.id === 'rsTypeSel' && cur) updRoom(cur, { tag: e.target.value });
+  if (e.target.id === 'rsThemeSel' && cur) updRoom(cur, { themeBg: e.target.value });
+  if (e.target.id === 'rsMicSel' && cur) updRoom(cur, { mic: e.target.value });
+  if (e.target.id === 'rsEditCoverFile' && cur) { const f = e.target.files[0]; if (!f) return; toast('Uploading...'); const u = await uploadToCloudinary(f, 'image').catch(() => toDataURL(f, 360)); await updRoom(cur, { cover: u, bg: u }); toast('Room photo updated ✓'); }
+  if (e.target.id === 'rmMusicFile') { const f = e.target.files[0]; if (!f) return; const p = $('#roomAudioPlayer'); p.src = URL.createObjectURL(f); p.play().catch(() => {}); if (agoraClient && agoraJoinedRoom) { try { localMusicTrack = await AgoraRTC.createBufferSourceAudioTrack({ source: f }); localMusicTrack.startProcessAudioBuffer(); await agoraClient.publish([localMusicTrack]); } catch {} } toast('🎵 Playing!'); $('#musicModal').classList.remove('show'); }
+});
+
+document.addEventListener('click', async e => {
+  const el = e.target;
+  if (!el.closest('#giftQtyBtn') && !el.closest('#qtyPopover') && $('#qtyPopover')) $('#qtyPopover').hidden = true;
+  if (el.classList.contains('modal') && el.dataset.soft) { if (el.id === 'gamePlayModal') closeGamePlayModal(); else el.classList.remove('show'); return; }
+  const cl = el.closest('[data-close]'); if (cl) return document.getElementById(cl.dataset.close).classList.remove('show');
+  if (el.closest('[data-mini]')) return leave();
+  if (el.closest('#miniBub')) { if (miniDragged) { miniDragged = false; return; } mini = false; screen = 'room'; return render(); }
+  const mmf = el.closest('[data-mm-full]'); if (mmf) { $('#mmFullImg').src = mmf.dataset.mmFull; $('#mmSaveLink').href = mmf.dataset.mmFull; return $('#momentImgModal').classList.add('show'); }
+  const om = el.closest('[data-open-moment]'); if (om) return openMomentDetail(om.dataset.openMoment);
+  if (el.closest('#mdComSendBtn')) { const tx = $('#mdComIn')?.value.trim(); if (!tx || !viewingMomentId) return; await db.collection('moments').doc(viewingMomentId).collection('comments').add({ uid: me.uid, name: me.name, text: tx, time: Date.now() }); await db.collection('moments').doc(viewingMomentId).update({ commentCount: firebase.firestore.FieldValue.increment(1) }); return renderMomentDetail(); }
+  const rt = el.closest('[data-rt]'); if (rt) { chatTab = rt.dataset.rt; return renderLog(); }
+  if (el.closest('[data-back]')) return goBack();
+  const tb = el.closest('[data-tab]'); if (tb) { tab = tb.dataset.tab; screen = 'lobby'; backStack = []; $('#lobby').scrollTop = 0; return render(); }
+  const op = el.closest('[data-open]'); if (op) { $('#userCardSheet').classList.remove('show'); const dst = op.dataset.open; goScreen(dst); if (dst === 'agency') $('#adminContactModal').classList.add('show'); return; }
+  if (el.closest('#agOpenAdminContact')) return $('#adminContactModal').classList.add('show');
+  const oup = el.closest('[data-open-up]'); if (oup) return openUserProfile(oup.dataset.openUp);
+  const ocn = el.closest('[data-open-conn]'); if (ocn) return openConnections(ocn.dataset.openConn, ocn.dataset.ct || 'following');
+  const cntb = el.closest('#connTabs [data-cn]'); if (cntb) { connTab = cntb.dataset.cn; return renderConnections(); }
+  const upt = el.closest('[data-uptab]'); if (upt) { upTab = upt.dataset.uptab; return renderUserProfile(); }
+  if (el.closest('[data-open-recharge]')) return openRechargeModal();
+  const obp = el.closest('[data-open-binance]'); if (obp) return openBinancePayModal(obp.dataset.openBinance, Number(obp.dataset.usd || 500));
+  if (el.closest('#bpSendScreenBtn')) { $('#binancePayModal').classList.remove('show'); await openDM(getAdminUser().uid); await sendDM({ kind: 'text', text: `💳 I paid $${binanceUsdAmt} USDT for "${binancePackLabel}" (UID: ${BINANCE_UID}). My ID is ${me.num}. Sending screenshot now! (5 min review)` }); return toast('Send your Binance screenshot in chat!'); }
+  if (el.closest('#csRulesHelpBtn')) return toast('Seller ($200): 9.9K/1$ · Senior Seller ($500): 10K/1$ + Seller➜Seller');
+  if (el.closest('[data-open-support]')) return openSupportSheet();
+  if (el.closest('[data-open-backpack]') || el.closest('#openBackpackBtn')) return openBackpack();
+  if (el.closest('#openFaceAuthBtn')) return openFaceAuth(() => renderTask());
+  if (el.closest('#supChatAdminBtn')) { $('#msgSheet').classList.remove('show'); return openDM(getAdminUser().uid); }
+  if (el.closest('#rcAdminPanelBtn')) { $('#rechargeModal').classList.remove('show'); csTab = 'transfer'; return goScreen('coinSeller'); }
+  const plg = el.closest('[data-play-game]'); if (plg) return openCoinGame(plg.dataset.playGame);
+  if (el.closest('#garoExBtn')) { garoEx = !garoEx; return renderGameStage(); }
+  if (el.closest('#gpBetDec')) { const idx = BET_STEPS.indexOf(activeBet); activeBet = BET_STEPS[Math.max(0, (idx < 0 ? 1 : idx) - 1)]; return renderGameStage(); }
+  if (el.closest('#gpBetInc')) { const idx = BET_STEPS.indexOf(activeBet); activeBet = BET_STEPS[Math.min(BET_STEPS.length - 1, (idx < 0 ? 1 : idx) + 1)]; return renderGameStage(); }
+  if (el.closest('#gpTurboBtn')) { gameTurbo = !gameTurbo; return renderGameStage(); }
+  if (el.closest('#gpAutoBtn')) { gameAuto = !gameAuto; renderGameStage(); if (gameAuto) spinTwoGames(); else clearTimeout(gameAutoTimer); return; }
+  if (el.closest('#gpSpinBtn')) return spinTwoGames();
+  const h = el.closest('#homeSeg [data-h]'); if (h) { homeTab = h.dataset.h; return renderHome(); }
+  const ms = el.closest('#momentSeg [data-ms]'); if (ms) { momentTab = ms.dataset.ms; return renderMoment(); }
+  const inf = el.closest('[data-inf]'); if (inf) { inFilter = inf.dataset.inf; return renderInbox(); }
+  const stt = el.closest('#storeTabs [data-st]'); if (stt) { stTab = stt.dataset.st; return renderStore(); }
+  const osb = el.closest('[data-open-store-buy]'); if (osb) { storeBuyDays = 30; return openStoreBuyModal(osb.dataset.openStoreBuy); }
+  const sbd = el.closest('[data-sbuy-d]'); if (sbd) { storeBuyDays = Number(sbd.dataset.sbuyD); return openStoreBuyModal(storeBuyItemObj.id); }
+  if (el.closest('#storeBuyConfirm') && storeBuyItemObj) {
+    const it = storeBuyItemObj, isSid = it.cat === 'Special ID', pr = isSid ? it.p7 : (storeBuyDays === 30 ? it.p30 : storeBuyDays === 15 ? it.p15 : it.p7);
+    if (coins() < pr) return toast('Insufficient coins');
+    let recUid = me.uid;
+    if ($('#sbGiftChk')?.checked) {
+      const f = findUserByNum($('#sbGiftUid')?.value.trim());
+      if (!f) return toast('Friend ID not found');
+      recUid = f.uid;
+    }
+    if (isSid) {
+      try {
+        await db.runTransaction(async tx => {
+          const sRef = db.collection('specialIds').doc(String(it.val)), sSn = await tx.get(sRef);
+          if (sSn.exists && sSn.data().uid !== recUid) throw new Error('Already taken!');
+          tx.set(sRef, { uid: recUid, val: it.val, time: Date.now() });
+        });
+      } catch (err) { return toast(err.message || 'Already owned by another user!'); }
+    }
+    await updMe({ coins: firebase.firestore.FieldValue.increment(-pr), wealthXP: firebase.firestore.FieldValue.increment(pr) });
+    const rUpd = { backpack: firebase.firestore.FieldValue.arrayUnion(it.id) };
+    if (it.cat === 'Frame') { rUpd.equippedFrame = it.id; rUpd.frameExpiry = Date.now() + storeBuyDays * 86400000; }
+    if (it.cat === 'Theme') { rUpd.activeThemeBg = it.img; if (recUid === me.uid && cur && room(cur)?.host === me.uid) await updRoom(cur, { themeBg: it.img }); }
+    if (it.cat === 'Entry') { rUpd.equippedEntry = it.video; rUpd.entryExpiry = Date.now() + storeBuyDays * 86400000; }
+    if (isSid && it.val) { rUpd.num = it.val; rUpd.specialIdColor = it.sidStyle || null; }
+    await db.collection('users').doc(recUid).update(rUpd);
+    propagateAgencyVolume(me.uid, pr, false); $('#storeBuyModal').classList.remove('show'); toast(recUid === me.uid ? `✓ Bought ${it.name}!` : `✓ Gifted ${it.name}!`); return renderStore();
+  }
+  const eq = el.closest('[data-equip-item]'); if (eq) {
+    const it = STORE_ITEMS.find(x => x.id === eq.dataset.equipItem); if (!it) return;
+    if (it.cat === 'Frame') await updMe({ equippedFrame: it.id, frameExpiry: Date.now() + 30 * 86400000 });
+    if (it.cat === 'Theme') { await updMe({ activeThemeBg: it.img }); if (cur && room(cur)?.host === me.uid) await updRoom(cur, { themeBg: it.img }); }
+    if (it.cat === 'Entry') await updMe({ equippedEntry: it.video });
+    if (it.cat === 'Special ID' && it.val) await updMe({ num: it.val, specialIdColor: it.sidStyle || null });
+    toast('Equipped ✓'); return openBackpack();
+  }
+  const vt = el.closest('[data-vip-tab]'); if (vt) { vipIdx = Number(vt.dataset.vipTab); return renderVIP(); }
+  const pt = el.closest('[data-pt]'); if (pt) { ptTab = pt.dataset.pt; return renderPoints(); }
+  const pd = el.closest('[data-pd]'); if (pd) { pdTab = pd.dataset.pd; return renderPointsDetail(); }
+  const tk = el.closest('[data-tk]'); if (tk) { tkTab = tk.dataset.tk; return renderTask(); }
+  const af = el.closest('[data-af]'); if (af) { admTab = af.dataset.af; return renderAdmin(); }
+  const adju = el.closest('[data-adm-jump-uid]'); if (adju && isAdmin()) { $('#userCardSheet').classList.remove('show'); admEditingUser = findUserByNum(adju.dataset.admJumpUid); admTab = 'users'; return goScreen('admin'); }
+  if (el.closest('#admEditFindBtn') && isAdmin()) { const val = ($('#admEditUidIn')?.value || '').trim(); let u = findUserByNum(val); if (!u && val) { const s = await db.collection('users').where('num', '==', Number(val)).limit(1).get(); if (!s.empty) u = { uid: s.docs[0].id, ...s.docs[0].data() }; } admEditingUser = u || null; if (!u) toast('ID not found'); return renderAdmin(); }
+  if (el.closest('#admEditSaveBtn')) return adminSaveUserEdit();
+  const cs = el.closest('[data-cs]'); if (cs) { csTab = cs.dataset.cs; return renderCoinSeller(); }
+  const csm = el.closest('[data-cs-meth]'); if (csm) { csSalesMethod = csm.dataset.csMeth; return; }
+  if (el.closest('#csWaSaveBtn')) { const ph = ($('#csWaNumIn')?.value || '').trim(); await updMe({ phone: ph }); return toast('WhatsApp saved ✓'); }
+  if (el.closest('#csPickPayBtn')) { const o = ['Binance', 'USDT', 'Epay', 'VISA', 'PayerMax']; csPayMethod = o[(o.indexOf(csPayMethod) + 1) % o.length]; return renderCoinSeller(); }
+  const lv = el.closest('[data-lv]'); if (lv) { lvTab = lv.dataset.lv; return renderLevelScreen(); }
+  const rkr = el.closest('[data-rkrank]'); if (rkr) { rkTab = rkr.dataset.rkrank; return openRoomRank(); }
+  const rrp = el.closest('[data-rrp]'); if (rrp) { rkPeriod = rrp.dataset.rrp; return openRoomRank(); }
+  const grkb = el.closest('[data-grk]'); if (grkb) { grkTab = grkb.dataset.grk; return renderGlobalRankScreen(); }
+  const stk = el.closest('[data-stake]'); if (stk) { spinStake = Number(stk.dataset.stake) || 100; return renderSpinScreen(); }
+  const csr = el.closest('[data-cs-rpack]'); if (csr) { csPresetRecharge = Number(csr.dataset.csRpack); return renderCoinSeller(); }
+  const cse = el.closest('[data-cs-epack]'); if (cse) { csPresetExchange = Number(cse.dataset.csEpack); return renderCoinSeller(); }
+  const pl = el.closest('[data-pick-lang]'); if (pl) { appLang = pl.dataset.pickLang; localStorage.setItem('lv_lang', appLang); $('#langSheet').classList.remove('show'); return render(); }
+  const pln = el.closest('[data-pick-line]'); if (pln) { netLine = pln.dataset.pickLine; localStorage.setItem('lv_line', netLine); $('#lineSheet').classList.remove('show'); return renderSettings(); }
+  const leg = el.closest('[data-legal]'); if (leg) return openLegalDoc(leg.dataset.legal);
+  const bv = el.closest('[data-buy-vip]'); if (bv) { const v = VIP_LEVELS[Number(bv.dataset.buyVip)]; if (!v || coins() < v.price) return toast('No coins'); await updMe({ coins: firebase.firestore.FieldValue.increment(-v.price), wealthXP: firebase.firestore.FieldValue.increment(v.price), vipLevel: v.lv, vipExp: Date.now() + v.days * 86400000 }); propagateAgencyVolume(me.uid, v.price, false); toast(`👑 ${v.lv} & Frame Active!`); return renderVIP(); }
+  if (el.closest('#vipClaimDailyBtn')) { const v = VIP_LEVELS.find(x => x.lv === me.vipLevel); if (!v || me.vipLastClaim === dayKey()) return toast('Claimed!'); await updMe({ coins: firebase.firestore.FieldValue.increment(v.daily), vipLastClaim: dayKey() }); playSFX('coin'); return toast(`+${fmt(v.daily)} Coins!`); }
+  if (el.closest('#openAgApplyBtn')) { const wLv = calcLevel(me.wealthXP || 0).lv; if (!isAdmin() && wLv < 5) return toast(`Reach Wealth Lv.5! Current: Lv.${wLv}`); return $('#agencyApplyModal').classList.add('show'); }
+  if (el.closest('#openInvHostBtn')) return openAgInviteModal('host');
+  if (el.closest('#openInvAgBtn')) return openAgInviteModal('agency');
+  if (el.closest('#agOpenTagModal')) return openAgTagModal();
+  const agl = el.closest('[data-ag-list]'); if (agl) { agListTab = agListTab === agl.dataset.agList ? '' : agl.dataset.agList; return renderAgencyScreen(); }
+  const aap = el.closest('[data-approve-ag]'); if (aap) { const rq = agencyRequests.find(a => a.id === aap.dataset.approveAg); if (rq) { await db.collection('agencyRequests').doc(rq.id).update({ status: 'approved' }); await db.collection('users').doc(rq.uid).update({ role: 'agent', agencyName: rq.agencyName, badges: firebase.firestore.FieldValue.arrayUnion('bronze_ag') }); toast('Approved ✓'); } return; }
+  if (el.closest('#invApplyBtn')) { const ok = await applyInviteCode(me.uid, $('#invCodeIn').value.trim()); toast(ok ? '+500 Coins sent ✓' : 'Invalid ID'); return renderInviteScreen(); }
+  const cinv = el.closest('[data-claim-inv]'); if (cinv) { await db.collection('invitations').doc(cinv.dataset.claimInv).update({ claimed: true }); await updMe({ coins: firebase.firestore.FieldValue.increment(500), inviteCount: firebase.firestore.FieldValue.increment(1), inviteCoins: firebase.firestore.FieldValue.increment(500) }); playSFX('coin'); toast('+500 Coins claimed ✓'); return renderInviteScreen(); }
+  if (el.closest('#invShareBtn')) { const refUrl = `${location.href.split('?')[0].split('#')[0]}?ref=${me.num}`, txt = `Join me on Lusi Voice! Tap to join directly under me: ${refUrl}`; if (navigator.share) navigator.share({ title: 'Lusi Voice Invite', text: txt, url: refUrl }).catch(() => {}); else navigator.clipboard.writeText(refUrl).then(() => toast('Invite link copied ✓')); return; }
+  const ocp = el.closest('[data-open-cp]'); if (ocp) { $('#userCardSheet').classList.remove('show'); return openCPModal(ocp.dataset.openCp); }
+  const scp = el.closest('[data-send-cp]'); if (scp) { if (coins() < 19999) return toast('Need 19,999 Coins'); await updMe({ coins: firebase.firestore.FieldValue.increment(-19999), wealthXP: firebase.firestore.FieldValue.increment(19999), cpUid: scp.dataset.sendCp, badges: firebase.firestore.FieldValue.arrayUnion('cp') }); await db.collection('users').doc(scp.dataset.sendCp).update({ cpUid: me.uid, badges: firebase.firestore.FieldValue.arrayUnion('cp') }); $('#cpModal').classList.remove('show'); return toast('💘 Bound!'); }
+  if (el.closest('#csCheckBtn')) { const val = ($('#csUidIn')?.value || '').trim(); let u = findUserByNum(val); if (!u && val) { const s = await db.collection('users').where('num', '==', Number(val)).limit(1).get(); if (!s.empty) u = { uid: s.docs[0].id, ...s.docs[0].data() }; } csCheckedUser = u || null; csCheckedErr = u ? '' : 'Wrong ID!'; return renderCoinSeller(); }
+  if (el.closest('#csTransferGo')) { if (!isSeller()) return; if (!csCheckedUser) return toast('Check ID!'); const raw = Math.floor(Number($('#csAmtIn')?.value || 0)), tot = raw * 1000; if (csSalesMethod === 'Coinseller' && raw < 100) return toast('Coinseller minimum is 100 (100,000 Coins)!'); if (sellerTierOf(me) === 'standard' && sellerTierOf(csCheckedUser) === 'senior') return toast('Seller cannot send to Senior Seller!'); if (raw < 1 || sellerCoins() < tot) return toast('Insufficient Seller Balance!'); await updMe({ sellerCoins: firebase.firestore.FieldValue.increment(-tot), seller30d: firebase.firestore.FieldValue.increment(tot) }); await db.collection('users').doc(csCheckedUser.uid).update({ [csSalesMethod === 'Coinseller' ? 'sellerCoins' : 'coins']: firebase.firestore.FieldValue.increment(tot) }); propagateAgencyVolume(me.uid, tot, false); toast(`✓ Sent ${fmt(tot)} 🪙!`); csCheckedUser = null; return renderCoinSeller(); }
+  if (el.closest('#csRechargeGo')) { if (!isAdmin()) { const usd = csPresetRecharge === 1980000 ? 200 : csPresetRecharge === 5000000 ? 500 : csPresetRecharge === 990000 ? 100 : 1000; return openBinancePayModal(`Coin Seller Recharge (${cfmt(csPresetRecharge)} 🪙)`, usd); } await updMe({ sellerCoins: firebase.firestore.FieldValue.increment(csPresetRecharge) }); return toast(`✓ +${fmt(csPresetRecharge)} 🪙!`); }
+  if (el.closest('#csExchangeGo')) { if (!isSeller()) return; const st = sellerTierOf(me), pct = st === 'senior' ? 100 : 99, amt = Math.floor(Number($('#csCustomEx')?.value || 0)) || csPresetExchange; if (amt <= 0 || points() < amt) return toast('Insufficient Diamonds'); const gain = Math.round(amt * pct / 100); await updMe({ points: firebase.firestore.FieldValue.increment(-amt), sellerCoins: firebase.firestore.FieldValue.increment(gain) }); propagateAgencyVolume(me.uid, amt, false); return toast(`✓ +${fmt(gain)} 🪙!`); }
+  const rtool = el.closest('[data-rtool]'); if (rtool) { const id = rtool.dataset.rtool, r = room(cur); $('#roomToolsSheet').classList.remove('show'); if (id === 'rtVoice') return toggleMic(); if (id === 'rtShare') return openShareModal(); if (id === 'rtMusic') return openMusicModal(); if (id === 'rtSet') return goScreen('roomSettings'); if (id === 'rtAdm') return openRoomAdminModal(); if (id === 'rtPass') { const pw = prompt('Password (empty=Public):', r?.pass || ''); if (pw !== null && r) await updRoom(r.id, { pass: pw.trim().slice(0, 4) }); return; } if (id === 'rtOpenMic' && r) return updRoom(r.id, { silenced: [] }); if (id === 'rtMuteMic' && r) return updRoom(r.id, { seats: (r.seats || []).map(s => s && s.uid !== r.host ? { ...s, mic: false } : s) }); if (id === 'rtRedPkt') return openRedPacketModal(); if (id === 'rtBag') return openBackpack(); if (id === 'rtEffect') return openEffectModal(); if (id === 'rtEmo') return toggleRoomEmojis(); }
+  const rme = el.closest('[data-rm-emo]'); if (rme) { $('#roomEmojiBox').hidden = true; const r = room(cur); if (!r) return; const seated = (r.seats || []).some(s => s && s.uid === me.uid); if (seated) { const upd = { [`seatEmojis.${me.uid}`]: { emoji: rme.dataset.rmEmo, ts: Date.now() } }; updRoom(r.id, upd).catch(() => {}); } else { toast('Sit on a seat first!'); } return; }
+  const rpc = el.closest('[data-rp-c]'); if (rpc) { rpCoins = Number(rpc.dataset.rpC); return openRedPacketModal(); }
+  const rpq = el.closest('[data-rp-q]'); if (rpq) { rpQty = Number(rpq.dataset.rpQ); return openRedPacketModal(); }
+  if (el.closest('#rpSendGo')) { const r = room(cur); if (!r || coins() < rpCoins) return toast('No coins'); await updMe({ coins: firebase.firestore.FieldValue.increment(-rpCoins) }); await updRoom(r.id, { activePacket: { fromUid: me.uid, fromName: me.name, remCoins: rpCoins, remQty: rpQty, claimed: [] } }); $('#redPacketModal').classList.remove('show'); return toast('🧧 Sent!'); }
+  if (el.closest('#rRedPktBanner')) { const r = room(cur), p = r?.activePacket; if (!p || p.remQty <= 0 || (p.claimed || []).includes(me.uid)) return; const amt = p.remQty === 1 ? p.remCoins : Math.max(1, Math.floor((p.remCoins / p.remQty) * (0.6 + Math.random() * 0.8))); await updMe({ coins: firebase.firestore.FieldValue.increment(amt) }); await updRoom(r.id, { activePacket: { ...p, remCoins: Math.max(0, p.remCoins - amt), remQty: p.remQty - 1, claimed: [...(p.claimed || []), me.uid] } }); playSFX('coin'); return toast(`🧧 +${amt} Coins!`); }
+  if (el.closest('#rmMusicStop')) { $('#roomAudioPlayer').pause(); try { if (localMusicTrack) { localMusicTrack.stopProcessAudioBuffer(); localMusicTrack.close(); localMusicTrack = null; } } catch {} return $('#musicModal').classList.remove('show'); }
+  if (el.closest('#raAddGo')) { const u = findUserByNum($('#raUidIn').value); if (!u || !cur) return toast('Invalid'); await updRoom(cur, { admins: firebase.firestore.FieldValue.arrayUnion(u.uid) }); return openRoomAdminModal(); }
+  const rar = el.closest('[data-ra-rem]'); if (rar && cur) { await updRoom(cur, { admins: firebase.firestore.FieldValue.arrayRemove(rar.dataset.raRem) }); return openRoomAdminModal(); }
+  if (el.closest('#rsEditName')) { const nm = prompt('Name:', room(cur)?.name); if (nm && cur) updRoom(cur, { name: nm.trim().slice(0, 30) }); return; }
+  if (el.closest('#rsEditAnn')) { const an = prompt('Ann:', room(cur)?.ann); if (an !== null && cur) updRoom(cur, { ann: an.trim().slice(0, 100) }); return; }
+  if (el.closest('#rsSetPassBtn')) { const pw = prompt('Password:', room(cur)?.pass || ''); if (pw !== null && cur) { await updRoom(cur, { pass: pw.trim().slice(0, 4) }); renderRoomSettings(); } return; }
+  if (el.closest('#rsSeatsBtn')) return openLayout();
+  const rsuk = el.closest('[data-rs-unkick]'); if (rsuk && cur) { await updRoom(cur, { kicked: firebase.firestore.FieldValue.arrayRemove(rsuk.dataset.rsUnkick) }); return renderRoomSettings(); }
+  if (el.closest('#deleteRoomBtn')) { const r = room(cur); if (r && r.host === me.uid) { await leaveAgora(); await db.collection('rooms').doc(r.id).delete(); cur = null; mini = false; lastSeatSig = ''; screen = 'lobby'; toast('Closed ✓'); render(); } return; }
+  if (el.closest('#shareCopyBtn')) { const url = `${location.href.split('?')[0].split('#')[0]}?room=${cur}&ref=${me.num}`; navigator.clipboard.writeText(url).then(() => toast('Link Copied ✓')); return; }
+  if (el.closest('#shareNativeBtn')) { const url = `${location.href.split('?')[0].split('#')[0]}?room=${cur}&ref=${me.num}`; if (navigator.share) navigator.share({ title: room(cur)?.name, url }).catch(() => {}); return; }
+  const sdm = el.closest('[data-share-dm]'); if (sdm && cur) { await db.collection('dms').doc(dmKey(me.uid, sdm.dataset.shareDm)).collection('messages').add({ from: me.uid, to: sdm.dataset.shareDm, time: Date.now(), kind: 'text', text: `🎙️ Join "${room(cur).name}"!` }); return toast('Shared ✓'); }
+  if (el.closest('#accResetPwBtn')) { if (me.email) auth.sendPasswordResetEmail(me.email).then(() => toast('Sent!')).catch(() => {}); return; }
+  if (el.closest('#accSetPinBtn')) { const p = prompt('6-digit PIN:'); if (p && /^\d{6}$/.test(p)) { await updMe({ secPin: p }); renderAccountMgr(); toast('Saved ✓'); } return; }
+  const ub = el.closest('[data-unblock]'); if (ub) { await updMe({ blocked: firebase.firestore.FieldValue.arrayRemove(ub.dataset.unblock) }); return renderBlocked(); }
+  if (el.closest('#delAccGo')) { if (confirm('Delete permanently?')) { await updMe({ deleted: true }); logout(); } return; }
+  const c = el.closest('[data-country]'); if (c) { country = c.dataset.country; return renderHome(); }
+  if (el.closest('#fmore')) return $('#flagsWrap').classList.toggle('open');
+  const f = el.closest('[data-follow]'); if (f) { e.stopPropagation(); return toggleFollow(f.dataset.follow); }
+  const j = el.closest('[data-join]'); if (j) { const id = j.dataset.join, r = room(id); if (r?.pass && r.host !== me.uid) { pendingJoinRoomId = id; $('#rpJoinIn').value = ''; return $('#roomPassModal').classList.add('show'); } return joinRoom(id); }
+  const uc = el.closest('[data-ucard]'); if (uc) { e.stopPropagation(); return openUserCard(uc.dataset.ucard, uc.dataset.useat !== undefined ? Number(uc.dataset.useat) : undefined); }
+  const uca = el.closest('[data-uc-act]'); if (uca) { const act = uca.dataset.ucAct, uid = uca.dataset.uid, r = room(cur); if (act === 'chat') { $('#userCardSheet').classList.remove('show'); return openDM(uid); } if (act === 'follow') { await toggleFollow(uid); return openUserCard(uid); } if (act === 'gift') { $('#userCardSheet').classList.remove('show'); return openGift(uid); } if (act === 'mention') { $('#userCardSheet').classList.remove('show'); const si = $('#sayIn'); if (si) { si.value += `@${uca.dataset.name} `; si.focus(); paintSay(); } return; } if (!r) return; if (act === 'admin') { const ad = r.admins || [], nx = ad.includes(uid) ? ad.filter(x => x !== uid) : [...ad, uid]; await updRoom(r.id, { admins: nx }); return openUserCard(uid); } if (act === 'kick') { await updRoom(r.id, { seats: (r.seats || []).map(s => s && s.uid === uid ? null : s), kicked: firebase.firestore.FieldValue.arrayUnion(uid) }); return $('#userCardSheet').classList.remove('show'); } if (act === 'silence') { const sil = r.silenced || [], has = sil.includes(uid); await updRoom(r.id, { silenced: has ? sil.filter(x => x !== uid) : [...sil, uid], seats: !has ? (r.seats || []).map(s => s && s.uid === uid ? { ...s, mic: false } : s) : r.seats }); return openUserCard(uid); } if (act === 'mic') { const si = Number(uca.dataset.seat), nx = [...(r.seats || [])]; if (nx[si]) { nx[si] = { ...nx[si], mic: !nx[si].mic }; await updRoom(r.id, { seats: nx }); } return openUserCard(uid, si); } if (act === 'quitseat') { const si = Number(uca.dataset.seat), nx = [...(r.seats || [])]; if (uid === me.uid) { flushTaskData(); await unpublishAgoraMic(); } if (si >= 0) { nx[si] = null; await updRoom(r.id, { seats: nx }); } return $('#userCardSheet').classList.remove('show'); } }
+  const dmo = el.closest('[data-dm-open]'); if (dmo) { e.stopPropagation(); $('#rechargeModal').classList.remove('show'); return openDM(dmo.dataset.dmOpen); }
+  const dmq = el.closest('[data-dm-quick]'); if (dmq) return sendDM({ kind: 'text', text: dmq.dataset.dmQuick });
+  const dme = el.closest('[data-dm-emo]'); if (dme) { $('#dmIn').value += dme.dataset.dmEmo; return $('#dmIn').focus(); }
+  const dmt = el.closest('[data-dmt]'); if (dmt) { const k = dmt.dataset.dmt; if (k === 'emoji') return ($('#dmEmojiBox').hidden = !$('#dmEmojiBox').hidden); if (k === 'quick') return sendDM({ kind: 'text', text: 'ሰላም 👋' }); if (k === 'transfer') return openFullTransfer(); if (k === 'gift') return openGift(activePeerUid); }
+  const trm = el.closest('[data-tr-meth]'); if (trm) { trMethod = trm.dataset.trMeth; return renderTransferScreen(); }
+  const trk = el.closest('[data-tr-kp]'); if (trk) { const kp = trk.dataset.trKp; if (kp === 'C') trUnitsStr = ''; else if (kp === '⌫') trUnitsStr = trUnitsStr.slice(0, -1); else if (trUnitsStr.length < 6) trUnitsStr = trUnitsStr === '0' ? kp : trUnitsStr + kp; return renderTransferScreen(); }
+  if (el.closest('#trSubmitGoBtn')) return submitTransferCoins();
+  const pv = el.closest('[data-play-voice]'); if (pv) { if (pv.dataset.playVoice) new Audio(pv.dataset.playVoice).play().catch(() => toast('🔊 Voice')); return; }
+  const tp = el.closest('[data-topic-enter]'); if (tp) return openTopicRoom(tp.dataset.topicEnter);
+  const lm = el.closest('[data-like-moment]'); if (lm) { const m = moments.find(x => x.id === lm.dataset.likeMoment); if (m) db.collection('moments').doc(m.id).update({ likes: (m.likes || []).includes(me.uid) ? firebase.firestore.FieldValue.arrayRemove(me.uid) : firebase.firestore.FieldValue.arrayUnion(me.uid) }); return; }
+  const pcur = el.closest('[data-pick-cur]'); if (pcur) { selCurCode = pcur.dataset.pickCur; selMethodId = ''; $('#currencySheet').classList.remove('show'); return renderPoints(); }
+  const pmth = el.closest('[data-pick-method]'); if (pmth) { selMethodId = pmth.dataset.pickMethod; $('#payMethodSheet').classList.remove('show'); return renderPoints(); }
+  const adma = el.closest('[data-adm-approve]'); if (adma) return adminApprove(adma.dataset.admApprove);
+  if (el.closest('#claimGCoinBtn')) { const today = dayKey(), idx = Number(me.gcoinDayIdx || 0) % 7; if (me.gcoinLastDay === today) return; const amt = GCOIN_WEEKLY_AMT[idx]; await updMe({ gCoins: firebase.firestore.FieldValue.increment(amt), gcoinDayIdx: (idx + 1) % 7, gcoinLastDay: today }); playSFX('coin'); toast(`+${amt} G-Coins claimed ✓`); return renderTask(); }
+  if (el.closest('#gcoinConvBtn')) { const amt = Math.floor(Number($('#gcoinConvIn')?.value || 0)), vipNum = Number(String(me.vipLevel || '').replace(/\D/g, '')) || 0; if (amt < 10000) return toast('Min 10,000 G-Coins'); if (gCoins() < amt) return toast('Insufficient G-Coins'); if (vipNum < 1) return toast('Requires VIP 1+'); if (vipNum < 3 && me.gcoinVipUsedOnce) return toast('VIP 1/2 allows 1 conversion only; upgrade to VIP 3!'); await updMe({ gCoins: firebase.firestore.FieldValue.increment(-amt), coins: firebase.firestore.FieldValue.increment(amt), gcoinVipUsedOnce: true }); playSFX('coin'); toast(`Converted ${fmt(amt)} G-Coins ➜ Coins ✓`); return renderTask(); }
+  if (el.closest('#tkClaim30')) { if (!me.faceVerified) return openFaceAuth(() => renderTask()); const td = ensureTaskData(); if (!td.claim30 && Math.floor((td.micSec || 0) / 60) >= 30) { td.claim30 = true; await awardTaskPoints(2000, 'Host 30m Salary'); toast('✓ +2,000 💎!'); } return; }
+  if (el.closest('#tkClaim60')) { if (!me.faceVerified) return openFaceAuth(() => renderTask()); const td = ensureTaskData(), g6 = (td.giftHistory || []).reduce((s, g) => s + g.pts, 0), is7d = (Date.now() - (me.joined || Date.now())) < 7 * 86400000, tier = getHostTierInfo(g6).curTier, amt = is7d ? 4000 : (g6 >= 24000 ? tier.rate : 250); if (!td.claim60 && Math.floor((td.micSec || 0) / 60) >= 60) { td.claim60 = true; await awardTaskPoints(amt, 'Host 60m Salary'); toast(`✓ +${fmt(amt)} 💎!`); } return; }
+  if (el.closest('#tkClaimCrown')) { if (!me.faceVerified) return openFaceAuth(() => renderTask()); const td = ensureTaskData(); if (!td.claimCrown && Math.floor((td.crownSec || 0) / 60) >= 60 && Number(td.crownGiftPts || 0) >= 150) { td.claimCrown = true; await awardTaskPoints(500, 'Crown Seat 1h Task'); toast('✓ +500 💎!'); } return; }
+  const cd = el.closest('[data-claim-daily]'); if (cd) { if (!me.faceVerified) return openFaceAuth(() => renderTask()); const td = ensureTaskData(), tk = DAILY_HOST_TASKS.find(x => x.id === cd.dataset.claimDaily); if (tk && !(td.dailyClaimed || {})[tk.id]) { td.dailyClaimed[tk.id] = true; await awardTaskPoints(tk.reward, tk.title); toast(`✓ +${fmt(tk.reward)} 💎!`); } return; }
+  const cu = el.closest('[data-claim-utask]'); if (cu) { if (!me.faceVerified) return openFaceAuth(() => renderTask()); const td = ensureTaskData(), id = cu.dataset.claimUtask; if (!(td.userTaskClaimed || {})[id]) { td.userTaskClaimed[id] = true; await awardTaskPoints(id === 'checkin' ? 100 : 200, `Task: ${id}`); toast('✓ Claimed!'); } return; }
+  if (el.closest('[data-go-party]')) { if (cur) { mini = false; screen = 'room'; backStack = []; return render(); } tab = 'home'; screen = 'lobby'; backStack = []; return render(); }
+  if (el.closest('[data-sys-notifs]')) return openMsgs(true);
+  const cn = el.closest('[data-copy-num]'); if (cn) return navigator.clipboard.writeText(cn.dataset.copyNum).then(() => toast('Copied ✓')).catch(() => toast(cn.dataset.copyNum));
+  const act = el.closest('[data-act]'); if (act) { const a = act.dataset.act; if (a === 'edit') { $('#userCardSheet').classList.remove('show'); return openProfile(''); } if (a === 'settings') return goScreen('settings'); if (a === 'logout') return logout(); if (a === 'copy') return navigator.clipboard.writeText(String(me.num)).then(() => toast('ID Copied ✓')); }
+  const pm = el.closest('[data-pm]'); if (pm) return toast(`${pm.dataset.pm}`);
+  const ct = el.closest('[data-ctag]'); if (ct) { draft.tag = ct.dataset.ctag; return paintCreate(); }
+  const cm = el.closest('[data-cmic]'); if (cm) { draft.mic = cm.dataset.cmic; return paintCreate(); }
+  const csb = el.closest('[data-cseat]'); if (csb) { draft.seats = Number(csb.dataset.cseat); $('#seatSheet').classList.remove('show'); return paintCreate(); }
+  const st = el.closest('[data-sit]'); if (st) return sit(Number(st.dataset.sit));
+  const k = el.closest('[data-kick]'); if (k) return kick(Number(k.dataset.kick));
+  const lo = el.closest('[data-layout]'); if (lo) { const n = Number(lo.dataset.layout), r = room(cur); if (r) { const nx = Array(n).fill(null); (r.seats || []).forEach((s, i) => { if (i < n) nx[i] = s; }); await updRoom(r.id, { layout: n, seats: nx }); } return $('#layoutSheet').classList.remove('show'); }
+  const qp = el.closest('[data-qpick]'); if (qp) { $('#giftQty').value = qp.dataset.qpick; $('#giftQtyVal').textContent = qp.dataset.qpick; $$('#qtyPopover button').forEach(b => b.classList.toggle('on', b === qp)); $('#qtyPopover').hidden = true; return; }
+  const gr = el.closest('[data-grec]'); if (gr) { giftTarget = gr.dataset.grec; return renderGift(); }
+  const gt = el.closest('[data-gt]'); if (gt) { giftTab = gt.dataset.gt; giftIdx = null; return renderGift(); }
+  const gi = el.closest('[data-gi]'); if (gi) { giftIdx = Number(gi.dataset.gi); return renderGift(); }
+});
+
+(() => {
+  const lb = $('#lobby'); let sy = 0, pull = false;
+  lb.addEventListener('touchstart', e => { if (lb.scrollTop <= 0 && tab === 'home' && screen === 'lobby') { sy = e.touches[0].clientY; pull = true; } else pull = false; }, { passive: true });
+  lb.addEventListener('touchmove', e => { if (pull && e.touches[0].clientY - sy > 45) { const pr = $('#pullRefresh'); pr.hidden = false; pr.textContent = '↓ Release to refresh'; } }, { passive: true });
+  lb.addEventListener('touchend', e => { if (pull && e.changedTouches[0].clientY - sy > 55) { const pr = $('#pullRefresh'); pr.hidden = false; pr.textContent = '✓ ' + t('refresh_ok'); renderHome(); setTimeout(() => pr.hidden = true, 1200); } pull = false; });
+})();
+
+let tickCount = 0;
+setInterval(() => {
+  tickCount++;
+  if (tickCount % 4 === 0 && Date.now() >= banPausedUntil) { banI = (banI + 1) % 2; if (me && !cur && screen === 'lobby' && (tab === 'home' || tab === 'profile')) syncAllBanners(); }
+  if (!me || !navigator.onLine) return;
+  if (screen === 'task') updateTaskClock();
+  if (tickCount % 15 === 0) db.collection('users').doc(me.uid).update({ online: true, lastSeen: Date.now() }).catch(() => {});
+  if (cur) {
+    const r = room(cur), sIdx = r ? (r.seats || []).findIndex(s => s && s.uid === me.uid) : -1;
+    if (tickCount % 20 === 0 && r) db.collection('rooms').doc(r.id).update({ [`viewerMap.${me.uid}`]: Date.now() }).catch(() => {});
+    if (sIdx >= 0) {
+      const td = ensureTaskData(), hU = findUser(r.host), crowns = charmCrownSlots(calcLevel(hU?.charmXP || 0).lv);
+      td.micSec = (td.micSec || 0) + 1; if (sIdx < crowns) td.crownSec = (td.crownSec || 0) + 1;
+      if (tickCount % 15 === 0) updMe({ taskData: td }).catch(() => {});
+    }
+  }
+}, 1000)
