@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#ff7a00">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Lusi Voice</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="https://res.cloudinary.com/ticeqh1h/image/upload/w_192,h_192,c_fill/1794724944223.jpg">
+<link rel="preload" as="image" href="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_720,c_limit/v1796282798/bbsb76pjptisti1hxyir.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="style.css?v=0.11.0">
+</head>
+<body data-ver="0.11.0">
+
+<div id="splash" style="background:#fffaf4 url('https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_720,c_limit/v1796282798/bbsb76pjptisti1hxyir.jpg') center/cover no-repeat"></div>
+
+<section id="nameScreen" class="screen">
+  <div class="lg-bg">
+    <video id="lgBgVideo" class="lg-vid" src="https://res.cloudinary.com/ticeqh1h/video/upload/vc_auto,q_auto:eco,w_480,c_limit/v1796283979/j8zcoikwjpynomlti2ik.mp4" poster="https://res.cloudinary.com/ticeqh1h/video/upload/so_0,f_auto,q_auto:eco,w_480,c_limit/v1796283979/j8zcoikwjpynomlti2ik.jpg" autoplay loop muted playsinline webkit-playsinline preload="metadata" disableRemotePlayback></video>
+    <div class="lg-vignette"></div>
+  </div>
+  <button class="lg-sup" data-open-support="1" aria-label="support">🎧</button>
+  <div class="lg">
+    <div class="lg-spacer"></div>
+    <button class="lgb" data-auth="google">
+      <img class="lgi-img" src="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_96,c_limit/v1796320174/pk2vrpfec9scruyy0pks.png" alt="Google">
+      <span class="lglbl" data-i18n="sign_google">Sign in with Google</span>
+    </button>
+    <button class="lgb" data-auth="create">
+      <img class="lgi-img" src="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_96,c_limit/v1796320174/wugadki5gvstsftwcdpp.png" alt="Email">
+      <span class="lglbl" data-i18n="create_acc">Sign in with Mail</span>
+    </button>
+    <button class="lgb" data-auth="id">
+      <span class="lgi">👤</span>
+      <span class="lglbl" data-i18n="login_id">Log in with account</span>
+    </button>
+    <button class="lg-ret" id="retrieveAccBtn">Retrieve Account</button>
+    <p class="lgf"><span data-i18n="terms_note">By continuing you agree to our</span> <u id="lgTermsLink">User Service Terms</u></p>
+  </div>
+</section>
+
+<section id="lobby" class="screen">
+  <div id="pwaBanner" class="pwa-ban" hidden>
+    <span>📲 Install Lusi Voice App on your phone</span>
+    <button id="pwaBannerBtn">Download / Install</button>
+  </div>
+
+  <div class="tab light-bg-tab" id="tab-home">
+    <header class="htop">
+      <div class="htabs" id="homeSeg">
+        <button data-h="follow" data-i18n="follow">Follow</button>
+        <button data-h="party" class="on" data-i18n="party">Party</button>
+      </div>
+      <div class="hbtns">
+        <button class="hic glass-ic" id="refreshHomeBtn" aria-label="refresh">↻</button>
+        <button class="hic glass-ic" id="searchBtn" aria-label="search">
+          <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+        </button>
+        <button class="hic hk" id="homeTaskBtn" aria-label="task">
+          <svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M8 3v3.5M16 3v3.5M3.5 9.5h17M8.5 14h2.5M13 14h2.5"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <div id="pullRefresh" class="pull-ref" hidden></div>
+
+    <div class="fwrap" id="flagsWrap">
+      <div class="flags" id="flags"></div>
+      <button class="fmore" id="fmore" aria-label="more">▾</button>
+    </div>
+
+    <div class="hban" id="hban" role="region" aria-label="Announcements"></div>
+
+    <div class="promo">
+      <button class="pr1 glass-card img-promo" id="homeRankBtn" aria-label="Ranking" style="background-image:url('https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_480,c_limit/v1795690824/j9yfgstmx2fa6p1fzp64.jpg')"></button>
+      <button class="pr2 glass-card img-promo" data-open="task" aria-label="Events Center" style="background-image:url('https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_480,c_limit/v1795690824/leu3mo60kww7dab3ilpp.jpg')"></button>
+    </div>
+
+    <div id="roomList" class="home-rooms-wrap"></div>
+  </div>
+
+  <div class="tab light-bg-tab moment-bg-tab" id="tab-moment" hidden>
+    <header class="mtop">
+      <div class="mtabs" id="momentSeg">
+        <button data-ms="all" class="on" data-i18n="moment">Moment</button>
+        <button data-ms="follow" data-i18n="follow">Follow</button>
+      </div>
+    </header>
+    <div class="tpsec">
+      <div class="tphd"><b data-i18n="topic">Topic</b><button data-open="topics" data-i18n="more">More ›</button></div>
+      <div class="tprow" id="mTopics"></div>
+    </div>
+    <div id="momentList"></div>
+    <button class="fab mm-fab" id="momentAddBtn" aria-label="post moment">
+      <svg viewBox="0 0 24 24"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+    </button>
+  </div>
+
+  <div class="tab" id="tab-game" hidden>
+    <header class="gmh">
+      <button class="gb" data-tab="home" aria-label="back">‹</button>
+      <b class="gmt"><img class="ico-sm" src="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_96,c_limit/v1797595365/efd1qswatksptyyt4qum.png" alt=""> <em data-i18n="games">Games</em></b>
+      <div class="gav" id="gAv" data-tab="profile"></div>
+    </header>
+
+    <div class="gme glass-card" id="gAcc"></div>
+
+    <div class="gq">
+      <button data-open="spin"><span>🎡</span><em>Lucky Spin</em></button>
+      <button id="gRankBtn"><span>🏆</span><em data-i18n="ranking">Ranking</em></button>
+      <button data-open="vip"><span>👑</span><em>VIP Club</em></button>
+      <button data-open="store"><span><img class="ico-sm" src="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_96,c_limit/v1797595382/reti6l2hh836wtqyzi4h.png" alt=""></span><em data-i18n="store">Store</em></button>
+    </div>
+
+    <div class="gsq">
+      <div class="gsh"><b>Square</b><button data-pm="Live Winners">View all ›</button></div>
+      <div id="gSquareList"></div>
+    </div>
+
+    <div class="gh2"><span>🎰</span><em data-i18n="games">Games</em></div>
+    <div class="gmg two-games" id="gGrid"></div>
+  </div>
+
+  <div class="tab light-bg-tab" id="tab-inbox" hidden>
+    <header class="hhd">
+      <b class="hht" data-i18n="message">Message</b>
+      <div class="hbtns hbr">
+        <button class="hic glass-ic" id="inCommentsBtn" aria-label="comments">
+          <svg viewBox="0 0 24 24"><path d="M5 4.5h14a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-6l-4.5 3.5V16.5H5a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+        </button>
+        <button class="hic glass-ic" id="inNewChat" aria-label="new chat">+</button>
+        <button class="hic glass-ic" data-act="settings" aria-label="message settings">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5.6"/><circle cx="12" cy="12" r="2.2"/><path class="tt" d="M12 2.2v3M12 18.8v3M2.2 12h3M18.8 12h3M5.1 5.1l2.1 2.1M16.8 16.8l2.1 2.1M18.9 5.1l-2.1 2.1M7.2 16.8l-2.1 2.1"/></svg>
+        </button>
+      </div>
+    </header>
+    <div class="insheet glass-sheet">
+      <div class="infl">
+        <div class="inpills" id="inPills">
+          <button data-inf="all" class="on" data-i18n="all">All</button>
+          <button data-inf="unread" data-i18n="unread">Unread</button>
+        </div>
+        <button class="insearch" id="inSearch" aria-label="search">
+          <svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>
+        </button>
+      </div>
+      <div id="inList"></div>
+    </div>
+  </div>
+
+  <div class="tab" id="tab-profile" hidden>
+    <div id="profileBox"></div>
+  </div>
+
+  <button class="fab fab-mic-custom" id="fab" aria-label="create party">
+    <img src="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_128,c_limit/v1797797896/oudslhqp5skyk9aijjzt.png" alt="Open Party">
+  </button>
+
+  <nav class="tabbar glass-bar">
+    <button data-tab="home" class="on">
+      <span class="tb-ico"><svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5V20a1.5 1.5 0 0 1-1.5 1.5H14v-6h-4v6H4.5A1.5 1.5 0 0 1 3 20z"/></svg></span>
+      <small data-i18n="nav_home">Room</small>
+    </button>
+    <button data-tab="moment">
+      <span class="tb-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m12 7.5 1.4 3 3.3.4-2.4 2.3.6 3.3L12 14.9l-2.9 1.6.6-3.3-2.4-2.3 3.3-.4z"/></svg></span>
+      <small data-i18n="nav_moment">Moment</small>
+    </button>
+    <button data-tab="game">
+      <span class="tb-ico"><svg viewBox="0 0 24 24"><rect x="2.5" y="6.5" width="19" height="11" rx="5.5"/><path d="M6.5 12h4M8.5 10v4"/><circle cx="15.5" cy="10.5" r="1"/><circle cx="17.5" cy="13" r="1"/></svg></span>
+      <small data-i18n="nav_game">Game</small>
+    </button>
+    <button data-tab="inbox">
+      <span class="tb-ico"><svg viewBox="0 0 24 24"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v8a2.5 2.5 0 0 1-2.5 2.5H10l-4.5 3.5V17H6.5A2.5 2.5 0 0 1 4 14.5z"/><path d="M8.5 9.5h7M8.5 13h4.5"/></svg><em id="inboxNavBdg" class="nav-unr" hidden>0</em></span>
+      <small data-i18n="nav_inbox">Message</small>
+    </button>
+    <button data-tab="profile">
+      <span class="tb-ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg></span>
+      <small data-i18n="nav_me">Me</small>
+    </button>
+  </nav>
+</section>
+
+<!-- FULL-SCREEN MOMENT COMPOSER -->
+<section id="momentComposeScreen" class="screen subpage mc-page">
+  <header class="top subtop">
+    <button class="ghost" data-back style="width:auto;border:0;box-shadow:none;font-size:15px;padding:0 6px">Cancel</button>
+    <span class="grow"></span>
+    <button class="mc-post-btn" id="mmPost">Post</button>
+  </header>
+  <div class="mc-body">
+    <div class="mc-photos" id="mcPhotosRow">
+      <div id="mmPreview" class="mc-prev-wrap"></div>
+      <label class="mc-add-box" title="Add Photo">
+        <span>📷+</span>
+        <input type="file" id="mmPhoto" accept="image/*" hidden>
+      </label>
+    </div>
+    <textarea id="mmText" class="mc-ta" maxlength="1000" placeholder="Share your moment..."></textarea>
+    <div class="mc-cnt"><span id="mmTextCount">0</span> / 1000</div>
+    <div class="mc-topics-box">
+      <div class="mc-tp-hd"><span>#</span> <b>Topic</b></div>
+      <div class="mc-tp-pills" id="mmTopicPills"></div>
+      <input type="hidden" id="mmTopic" value="wc2026">
+    </div>
+  </div>
+</section>
+
+<!-- FULL-SCREEN SYSTEM, OFFICIAL & ORDER MESSAGES -->
+<section id="sysMsgScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">System Message</b><span class="sps"></span></header><div class="pad" id="sysMsgBody"></div></section>
+<section id="officialNotifScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Official Notification</b><span class="sps"></span></header><div class="pad" id="officialNotifBody"></div></section>
+<section id="orderMsgScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Order Messages</b><span class="sps"></span></header><div class="pad" id="orderMsgBody"></div></section>
+
+<!-- FULL-SCREEN LUCKY SPIN + ALL GAMES -->
+<section id="spinScreen" class="screen subpage spin-page">
+  <header class="top subtop clear-top"><button class="ghost" data-back>‹</button><b class="stt">Lucky Spin &amp; Games</b><span class="spin-coins-pill" id="spinCoinsPill">🪙 0</span></header>
+  <div class="spin-stage">
+    <div class="spin-stakes" id="spinStakesRow">
+      <button class="st-chip on" data-stake="100">100 🪙</button>
+      <button class="st-chip" data-stake="500">500 🪙</button>
+      <button class="st-chip" data-stake="1000">1,000 🪙</button>
+      <button class="st-chip" data-stake="5000">5,000 🪙</button>
+      <button class="st-chip" data-stake="10000">10,000 🪙</button>
+    </div>
+    <div class="wheel-box">
+      <img id="spinWheelImg" class="wheel-img" src="https://res.cloudinary.com/ticeqh1h/image/upload/v1797509220/dchutvibaro46h1ehia0.png" alt="Spin Wheel">
+      <button id="spinGoBtn" class="wheel-ptr-btn" aria-label="Spin"><img src="https://res.cloudinary.com/ticeqh1h/image/upload/v1797509225/bro41ahtaiolcx8zflbo.png" alt="Spin"></button>
+    </div>
+    <div id="spinResBox" class="spin-res-pill" hidden></div>
+    <div class="spin-legend">9$ (90K💎) · Big Frame · Room BG · 1K–5K 🪙 · Small 🪙 · G-Coin</div>
+    <div class="spin-games-sec">
+      <b>🎰 Play More Games</b>
+      <div class="gmg two-games" id="spinGamesGrid"></div>
+    </div>
+  </div>
+</section>
+
+<!-- FULL-SCREEN GLOBAL RANKING -->
+<section id="globalRankScreen" class="screen subpage grk-page">
+  <header class="top subtop clear-top">
+    <button class="ghost" data-back>‹</button>
+    <div class="grk-sw" id="globalRankSwitch"><button data-grk="coin" class="on">Coin</button><button data-grk="diamond">Diamond</button></div>
+    <span class="sps"></span>
+  </header>
+  <div class="pad" id="globalRankBody"></div>
+</section>
+
+<!-- FULL-SCREEN DM COIN TRANSFER -->
+<section id="transferScreen" class="screen subpage">
+  <header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Transfer</b><span class="sps"></span></header>
+  <div class="pad" id="transferScreenBody"></div>
+</section>
+
+<!-- MOMENT COMMENTS INBOX & DETAIL -->
+<section id="momentInboxScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Message</b><span class="sps"></span></header><div class="pad" id="momentInboxBody"></div></section>
+<section id="momentDetailScreen" class="screen subpage md-page">
+  <header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Moment</b><span class="sps"></span></header>
+  <div class="pad" id="momentDetailBody" style="padding-bottom:76px"></div>
+  <div class="md-foot" id="mdStickBar">
+    <button class="md-share-btn" id="mdShareBtn">↗</button>
+    <input id="mdComIn" placeholder="Say something..." maxlength="240" autocomplete="off">
+    <button class="mini on" id="mdComSendBtn">Send</button>
+    <button class="md-heart-btn" id="mdLikeBtn">🤍 <span>0</span></button>
+  </div>
+</section>
+
+<!-- FULL-SCREEN LUSI SUPPORT CHAT -->
+<section id="supportScreen" class="screen sup-page">
+  <header class="sup-hd">
+    <button class="dm-bk" data-back>‹</button>
+    <div class="sup-pill">
+      <img src="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_96,c_limit/v1797595369/gxthl1hni1ix35eajknp.png" alt="Lusi">
+      <div><b>Lusi Support</b><small>How can I help?</small></div>
+    </div>
+    <span class="sps"></span>
+  </header>
+  <div class="sup-notice" id="supNoticeBar">
+    <span>🔔 Official Support · Mon–Sun 24/7 Direct Admin Chat</span>
+    <button id="supNoticeClose">✕</button>
+  </div>
+  <div class="dm-log" id="supLog"></div>
+  <div class="dm-foot">
+    <div class="dm-inrow">
+      <label class="sup-plus" title="Send Photo">+<input type="file" id="supPhotoIn" accept="image/*" hidden></label>
+      <div class="dm-inp">
+        <input id="supIn" maxlength="400" placeholder="Type a message..." autocomplete="off">
+        <button id="supEmoBtn">😊</button>
+        <button id="supMicBtn">🎙️</button>
+      </div>
+      <button class="dm-send" id="supSendBtn">➤</button>
+    </div>
+    <div class="dm-emojis" id="supEmojiBox" hidden></div>
+  </div>
+</section>
+
+<!-- FULL-SCREEN ROOM SUBPAGES -->
+<section id="roomMusicScreen" class="screen subpage">
+  <header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">music</b><label class="mini on" style="cursor:pointer">+ Add<input type="file" id="rmMusicFile" accept="audio/*" multiple hidden></label></header>
+  <div class="pad" id="rmMusicBody"></div>
+</section>
+<section id="roomBlockScreen" class="screen subpage">
+  <header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Block Settings</b><span class="sps"></span></header>
+  <div class="pd-tabs" id="rbTabs"><button data-rb="blacklist" class="on">Blacklist</button><button data-rb="kickout">Kick Out</button></div>
+  <div class="pad" id="rbList"></div>
+</section>
+<section id="roomSeatsScreen" class="screen subpage">
+  <header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Mic Seats</b><span class="sps"></span></header>
+  <div class="pad"><div class="rs-grid" id="rsSeatGrid"></div><button class="btn teal-btn" id="rsSeatsSaveBtn" style="margin-top:12px">Save</button></div>
+</section>
+<section id="roomAdminScreen" class="screen subpage">
+  <header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Room admin</b><span class="sps"></span></header>
+  <div class="pad" id="roomAdminBody"></div>
+</section>
+
+<!-- PUBLIC PROFILE, REPORT, SECURITY PIN -->
+<section id="userProfileScreen" class="screen subpage up-page"><div id="upBody"></div></section>
+<section id="reportScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Report</b><span class="sps"></span></header><div class="pad" id="reportBody"></div></section>
+<section id="securityPinScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt" id="secPinPageTitle">Security Password</b><span class="sps"></span></header><div class="pad" id="secPinBody"></div></section>
+
+<section id="inviteScreen" class="screen subpage inv-page"><header class="top subtop clear-top"><button class="ghost" data-back>‹</button><b class="stt" data-i18n="invitation">Invitation</b><span class="sps"></span></header><div class="pad" id="inviteScreenBody"></div></section>
+<section id="connectionsScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt" id="connTitle">Connections</b><span class="sps"></span></header><div class="pd-tabs" id="connTabs"><button data-cn="followers">Followers</button><button data-cn="following" class="on">Following</button><button data-cn="friends">Friends</button></div><div class="pad" id="connList"></div></section>
+<section id="searchScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><input id="sInput" class="sin" placeholder="Please Enter the User Id" inputmode="numeric" autocomplete="off"></header><div class="pad" id="sRes"></div></section>
+
+<section id="settingsScreen" class="screen subpage">
+  <header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt" data-i18n="setting">Setting</b><span class="sps"></span></header>
+  <div class="pad">
+    <div class="card slist">
+      <button class="strow" data-open="accountMgr"><span class="si">👤</span><span class="st" data-i18n="acc_mgr">Account Manager</span><i>›</i></button>
+      <button class="strow adm-only" id="admSetCoinSeller" data-open="coinSeller" hidden><span class="si">🪙</span><span class="st">Coin Seller Console</span><span class="adm-bdg">VIP</span><i>›</i></button>
+      <button class="strow adm-only" id="admSetWithdraw" data-open="admin" hidden><span class="si">🧾</span><span class="st">Withdraw Message &amp; Admin</span><span class="adm-bdg" id="admBadge" hidden>0</span><i>›</i></button>
+      <button class="strow" data-open="msgSettings"><span class="si">💬</span><span class="st" data-i18n="msg_set">Message Settings</span><i>›</i></button>
+      <button class="strow" id="openLangBtn"><span class="si">🌐</span><span class="st" data-i18n="lang_set">Language Setting</span><span class="sv" id="curLangLabel">English</span><i>›</i></button>
+      <button class="strow" id="openLineBtn"><span class="si">📶</span><span class="st" data-i18n="net_line">Network Line</span><span class="sv" id="curLineLabel">Line 1</span><i>›</i></button>
+    </div>
+    <div class="card slist">
+      <button class="strow" data-open="privSettings"><span class="si">👑</span><span class="st" data-i18n="priv_set">Privilege settings</span><i>›</i></button>
+      <button class="strow" data-open="blocked"><span class="si">🚫</span><span class="st" data-i18n="blocked_users">Blocked Users</span><i>›</i></button>
+    </div>
+    <div class="card slist">
+      <button class="strow" id="shareAppLinkBtn"><span class="si">🔗</span><span class="st">Share Lusi Link</span><i>›</i></button>
+      <button class="strow" id="installAppRow"><span class="si">📲</span><span class="st">Install / Download Lusi App</span><span class="adm-bdg">App</span><i>›</i></button>
+      <button class="strow" id="checkUpdateBtn"><span class="si">🔄</span><span class="st">Check for Update</span><span class="sv" id="aboutVerLbl">v0.11.0</span><i>›</i></button>
+      <button class="strow" id="clearCacheBtn"><span class="si">🧹</span><span class="st" data-i18n="clear_cache">Clear Cache</span><span class="sv">12.4MB</span><i>›</i></button>
+      <button class="strow" data-open="about"><span class="si">ℹ️</span><span class="st" data-i18n="about_us">About Us</span><span class="sv" id="aboutUsVer">v0.11.0</span><i>›</i></button>
+      <button class="strow" data-open="deleteAcc"><span class="si">⚠️</span><span class="st" data-i18n="del_acc">Delete Account</span><i>›</i></button>
+    </div>
+    <button class="btn logout-btn" id="signOutAskBtn" data-i18n="sign_out">Sign Out</button>
+  </div>
+</section>
+
+<section id="accountMgrScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt" data-i18n="acc_set">Account Settings</b><span class="sps"></span></header><div class="pad" id="accMgrBody"></div></section>
+<section id="msgSettingsScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt" data-i18n="msg_set">Message Settings</b><span class="sps"></span></header><div class="pad" id="msgSetBody"></div></section>
+<section id="privSettingsScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt" data-i18n="priv_set">Privilege settings</b><span class="sps"></span></header><div class="pad" id="privSetBody"></div></section>
+<section id="blockedScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt" data-i18n="blocked_users">Blocked</b><span class="sps"></span></header><div class="pad" id="blockedBody"></div></section>
+<section id="aboutScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt" data-i18n="about_us">About Us</b><span class="sps"></span></header><div class="pad" id="aboutBody"></div></section>
+<section id="legalDocScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt" id="legalDocTitle">Policy</b><span class="sps"></span></header><div class="pad"><div class="card" id="legalDocBody" style="line-height:1.6;font-size:13.5px"></div></div></section>
+<section id="deleteAccScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt" data-i18n="del_acc">Delete Account</b><span class="sps"></span></header><div class="pad" id="deleteAccBody"></div></section>
+
+<section id="storeScreen" class="screen subpage st-page">
+  <header class="top subtop st-top"><button class="ghost" data-back>‹</button><b class="stt" data-i18n="store">Store</b><button class="mini" id="openBackpackBtn">🎒</button></header>
+  <div class="st-tabs" id="storeTabs">
+    <button data-st="Frame" class="on">Frame</button>
+    <button data-st="Theme">Theme</button>
+    <button data-st="Room Frame">Room Frame</button>
+    <button data-st="ChatBubble">ChatBubble</button>
+    <button data-st="Entry">Entry</button>
+    <button data-st="Special ID">Special ID</button>
+    <button data-st="VIPFrames">VIP Frames</button>
+  </div>
+  <div class="pad" id="storeBody"></div>
+</section>
+
+<section id="vipScreen" class="screen subpage vip-page"><header class="top subtop vip-top"><button class="ghost" data-back>‹</button><b class="stt">VIP Club</b><button class="cs-q" data-pm="VIP Club grants daily coins, VIP Frame &amp; G-Coin convert">?</button></header><div class="pad" id="vipBody"></div></section>
+
+<!-- AGENCY CENTER & ALL FULL-SCREEN SUBPAGES -->
+<section id="agencyScreen" class="screen subpage ag-page"><header class="top subtop ag-top"><button class="ghost" data-back>‹</button><b class="stt">Agency Center</b><button class="cs-q" data-open="agencyPolicy">?</button></header><div class="pad" id="agencyBody"></div></section>
+<section id="agencyHostsScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Host</b><span class="sps"></span></header><div class="pad" id="agencyHostsBody"></div></section>
+<section id="agencySubsScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Agency</b><span class="sps"></span></header><div class="pad" id="agencySubsBody"></div></section>
+<section id="agencyHostIncScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Host</b><button class="cs-q dark-q" data-open="agencyPolicy">?</button></header><div class="pad" id="agencyHostIncBody"></div></section>
+<section id="agencySubIncScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Sub-agency</b><button class="cs-q dark-q" data-open="agencyPolicy">?</button></header><div class="pad" id="agencySubIncBody"></div></section>
+<section id="agencyOtherIncScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Other income</b><span class="sps"></span></header><div class="pad" id="agencyOtherIncBody"></div></section>
+<section id="agencyPolicyScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Agency Policy</b><span class="sps"></span></header><div class="pad" id="agencyPolicyBody"></div></section>
+<section id="agencyDeleteScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Delete Agency</b><span class="sps"></span></header><div class="pad" id="agencyDeleteBody"></div></section>
+
+<section id="coinSellerScreen" class="screen subpage cs-page">
+  <header class="top subtop cs-top"><button class="ghost" data-back>‹</button><b class="stt">Coin Seller</b><button class="cs-q" id="csRulesHelpBtn">?</button></header>
+  <div class="pad">
+    <div class="cs-head" id="csHead"></div>
+    <div class="cs-bal" id="csBalBox"></div>
+    <div class="cs-tabs" id="csTabs"><button data-cs="transfer" class="on">Transfer</button><button data-cs="recharge">Recharge</button><button data-cs="exchange">Exchange</button></div>
+    <div id="csBody"></div>
+  </div>
+</section>
+
+<section id="levelScreen" class="screen subpage lv-page">
+  <header class="top subtop lv-top"><button class="ghost" data-back>‹</button><div class="lv-tabs" id="lvTabs"><button data-lv="wealth" class="on">Wealth</button><button data-lv="charm">Charm</button></div><span class="sps"></span></header>
+  <div class="pad" id="lvBody"></div>
+</section>
+
+<section id="pointsScreen" class="screen subpage pts-page">
+  <header class="top subtop pt-top"><button class="ghost" data-back>‹</button><b class="stt" data-i18n="diamonds">Diamonds</b><span class="sps"></span></header>
+  <div class="pad">
+    <div class="pt-card">
+      <div class="pt-hd"><span><em data-i18n="diamond_bal">Diamond Balance</em> <button class="pt-q" data-pm="10,000 Diamonds = $1.00 USD · Min Gift Req: 55,000 💎">?</button></span><button class="pt-det-btn" id="ptDetailsBtn" data-i18n="details">Details</button></div>
+      <div class="pt-bal"><span class="hbadge dmnd-badge"><img src="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_96,c_limit/v1797078606/imqjvg4jhlcv7lwyzinc.png" alt="💎"></span><b id="ptBal">0</b></div>
+      <div class="pt-frz">Frozen Diamonds: <span id="ptFrozen">0</span> <button id="ptEye">👁️</button></div>
+    </div>
+    <div class="pt-tabs" id="ptTabs"><button data-pt="cash" class="on" data-i18n="cash_out">Cash out</button><button data-pt="exchange" data-i18n="exchange">Exchange</button><button data-pt="transfer" data-i18n="transfer">Transfer</button></div>
+    <div id="ptCashBox"></div>
+    <div id="ptExchBox" hidden><div class="pt-qcard"><div class="pt-qt">Exchange Diamonds to Coins (1 💎 = 1 🪙)</div><div class="pt-qin"><span class="hbadge sm dmnd-badge"><img src="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_64,c_limit/v1797078606/imqjvg4jhlcv7lwyzinc.png" alt="💎"></span><input id="ptExQty" type="number" inputmode="numeric" placeholder="Diamonds"></div><div class="pt-rate"><b id="ptExResult">🪙 0 Coins</b></div></div><button class="btn pt-wbtn" id="ptExBtn">Exchange Now</button></div>
+    <div id="ptTrxBox" hidden><div class="pt-acard"><b>Transfer Diamonds</b><input id="ptTrxId" inputmode="numeric" placeholder="User ID (10000+)"><input id="ptTrxQty" type="number" inputmode="numeric" placeholder="Diamonds"></div><button class="btn pt-wbtn" id="ptTrxBtn">Transfer Now</button></div>
+  </div>
+</section>
+
+<section id="pointsDetailScreen" class="screen subpage">
+  <header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Detail of Diamonds</b><span class="sps"></span></header>
+  <div class="pd-tabs" id="pdTabs"><button data-pd="all" class="on">All</button><button data-pd="cash">Cash out</button><button data-pd="transfer">Transfer</button></div>
+  <div class="pd-date" id="pdDate">📅 All Dates</div>
+  <div class="pad" id="pdList"></div>
+</section>
+
+<section id="taskScreen" class="screen subpage tk-page">
+  <header class="top subtop tk-top"><button class="ghost" data-back>‹</button><b class="stt" data-i18n="task_center">Task Center</b><span class="sps"></span></header>
+  <div class="pad">
+    <div class="tk-hero">
+      <div class="tk-hrow"><span class="tk-logo">🪙 <b>Task Rewards</b></span><span class="tk-clk" id="tkClock">🕒 00:00:00</span></div>
+      <div class="tk-earn">
+        <div><small>Today's Task Earnings</small><div class="tk-nums"><span>🪙 <b id="tkTodayCoins">0</b></span><span><img class="tk-dmnd" src="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_64,c_limit/v1797078606/imqjvg4jhlcv7lwyzinc.png" alt="💎"> <b id="tkTodayPts">0</b></span></div></div>
+        <div><small>This Week's Task Earnings</small><div class="tk-nums"><span>🪙 <b id="tkWeekCoins">0</b></span><span><img class="tk-dmnd" src="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_64,c_limit/v1797078606/imqjvg4jhlcv7lwyzinc.png" alt="💎"> <b id="tkWeekPts">0</b></span></div></div>
+      </div>
+    </div>
+    <div class="tk-tabs" id="tkTabs"><button data-tk="tasks">Tasks</button><button data-tk="host" class="on">Host Tasks</button><button data-tk="events">Events</button></div>
+    <div id="tkBody"></div>
+  </div>
+</section>
+
+<section id="policyScreen" class="screen subpage pol-page"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Host Policy</b><span class="sps"></span></header><div class="pad" id="policyBody"></div></section>
+<section id="topicsScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt" data-i18n="topic">Topic</b><span class="sps"></span></header><div class="pad" id="topicsList"></div></section>
+<section id="topicRoomScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt" id="trTitle">Topic</b><button class="mini on" id="trCreateParty">+ Party</button></header><div class="pad"><div class="tr-ban" id="trDesc"></div><div class="tr-compose"><input id="trPostIn" maxlength="160" placeholder="Share something..."><button id="trPostSend">Post</button></div><div id="trFeed"></div></div></section>
+
+<section id="dmScreen" class="screen dm-page">
+  <header class="dm-hd"><button class="dm-bk" data-back>‹</button><div class="dm-ht"><b id="dmTitle">User ˄</b><small id="dmStatus"><i>●</i> Online</small></div><button class="dm-int" id="dmIntimacyBtn">💗 <b id="dmIntVal">1</b> <small>Intimacy</small></button><button class="dm-more" id="dmMenuBtn">⋯</button></header>
+  <div class="dm-peer" id="dmPeerRow"></div>
+  <div class="dm-album" id="dmAlbumRow" hidden></div>
+  <div class="dm-inv" id="dmInviteRow" hidden></div>
+  <div class="dm-log" id="dmLog"></div>
+  <div class="dm-foot">
+    <div class="dm-quick" id="dmQuickChips"></div>
+    <div class="dm-inrow"><div class="dm-inp"><input id="dmIn" maxlength="250" placeholder="Sending to ..." autocomplete="off"><button id="dmMicBtn">🎙️</button></div><button class="dm-send" id="dmSendBtn">➤</button></div>
+    <div class="dm-tools" id="dmToolBar"><button data-dmt="emoji">😊</button><label>🖼️<input type="file" id="dmPhotoIn" accept="image/*" hidden></label><button data-dmt="quick">💬</button><button data-dmt="transfer">💳</button><button class="dm-gbtn" data-dmt="gift"><img class="ico-sm" src="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_64,c_limit/v1797595347/eebnfzjn0wm3up2y5vih.png" alt="🎁"></button></div>
+    <div class="dm-emojis" id="dmEmojiBox" hidden></div>
+  </div>
+</section>
+
+<section id="adminScreen" class="screen subpage">
+  <header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Admin Console</b><span class="sps"></span></header>
+  <div class="pad">
+    <div class="card adm-stat" id="admSummary"></div>
+    <div class="pd-tabs adm-4" id="admTabs"><button data-af="processing" class="on">Withdraw Msg</button><button data-af="users">Edit Users</button><button data-af="agencies">Agencies</button><button data-af="success">Paid</button></div>
+    <div id="admList"></div>
+  </div>
+</section>
+
+<section id="roomSettingsScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Room Settings</b><span class="sps"></span></header><div class="pad" id="roomSettingsBody"></div></section>
+
+<!-- PARTY ROOM -->
+<section id="roomScreen" class="screen">
+  <div id="roomBg"></div>
+  <div id="viralMarquee" class="viral-marquee" hidden><span id="viralMarqueeTxt"></span></div>
+  <header class="rtop">
+    <div class="rhost"><div class="rhav" id="rhAv"></div><div class="rhi"><b id="roomTitle"></b><small id="roomId"></small></div></div>
+    <div class="rbtns">
+      <button class="rg" id="shareBtn"><svg viewBox="0 0 24 24"><path d="M14 4l7 6.5-7 6.5v-4c-5 0-8 1.5-10 5 .5-6 4-10 10-10.5z"/></svg></button>
+      <button class="rg" id="miniBtn"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="3"/><rect x="11" y="11" width="6.5" height="6.5" rx="1.2"/></svg></button>
+      <button class="rg" id="leaveBtn"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+    </div>
+  </header>
+  <div class="rrow">
+    <button class="pl pl1" id="rCoinPill"><i>🪙</i><b id="rCoin">0</b><em>›</em></button>
+    <button class="pl pl2" id="rRankPill"><i>🎮</i><b id="rGameCoin">0</b><em>›</em></button>
+    <div class="rtopc" id="rTopContribs"></div>
+    <div class="ronl" id="rOnl"></div>
+  </div>
+  <div class="rlucky-slot"><div class="rlucky" id="rLucky" hidden></div></div>
+  <div id="rRedPktBanner" class="r-rpkt" hidden></div>
+  <div class="stage" id="stage"></div>
+  <div id="giftBannerLayer" class="gban-layer" aria-hidden="true"></div>
+  <div id="flyGiftLayer" class="fly-gift-layer" aria-hidden="true"></div>
+  <div id="luckyBurstLayer" class="lburst-layer" aria-hidden="true"></div>
+  <div id="gambleWinBadge" class="gwin-badge" hidden aria-hidden="true">
+    <img src="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_320,c_limit/v1797777908/snwmihwlmfm5hmifxywa.png" alt="Win">
+    <span id="gwbNum">1</span>
+  </div>
+  <div id="roomVideoFxLayer" class="rvfx-layer" hidden aria-hidden="true">
+    <div class="rvfx-card">
+      <video id="roomFxVideo" poster="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" playsinline webkit-playsinline preload="none" disableRemotePlayback></video>
+      <img id="roomFxImg" hidden alt="">
+    </div>
+    <div id="roomFxBadge" class="rvfx-badge" hidden></div>
+  </div>
+  <div class="rmid">
+    <div class="rtabs" id="rTabs"><button data-rt="all" class="on">All</button><button data-rt="room">Room</button><button data-rt="chat">Chat</button></div>
+    <div class="rlog" id="rLog"></div>
+    <div class="rside">
+      <button class="rsb dot" id="rTaskBtn"><img src="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_96,c_limit/v1797507892/w547n6n3pis033qpxfza.jpg" alt="Task"></button>
+      <button class="rsb ev" id="rSpinWidgetBtn"><img src="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_96,c_limit/v1797509223/t3scpo3q8mdzhuah1bpq.jpg" alt="Chest"></button>
+    </div>
+  </div>
+  <div id="giftComboWrap" class="gcombo-wrap" hidden>
+    <button id="giftComboBtn" class="gcombo-btn">Combo</button>
+    <div id="giftComboCoins" class="gcombo-coins">🪙 0</div>
+  </div>
+  <div id="roomEmojiBox" class="rm-emo" hidden></div>
+  <div class="roombar">
+    <div class="say"><input id="sayIn" placeholder="Say Hello" maxlength="120" enterkeyhint="send" autocomplete="off"><button id="sayBtn" aria-label="emoji or send">😊</button></div>
+    <button class="rb rb-mic frameless-rb" id="micToggle" aria-label="mic"></button>
+    <button class="rb rb-img frameless-rb" id="rGameBtn" aria-label="games"><img src="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_96,c_limit/v1797595365/efd1qswatksptyyt4qum.png" alt="Games"></button>
+    <button class="rb gift rb-img frameless-rb" id="giftBtn" aria-label="gift"><img src="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_96,c_limit/v1797595347/eebnfzjn0wm3up2y5vih.png" alt="Gift"></button>
+    <button class="rb rb-img frameless-rb" id="msgBtn" aria-label="messages"><img src="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_96,c_limit/v1797595358/emqnxgbjtdlek8ecyudh.png" alt="Msg"><em id="rmMsgDot" class="rm-msg-dot" hidden>0</em></button>
+    <button class="rb frameless-rb" id="settingsBtn"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></button>
+  </div>
+  <audio id="roomAudioPlayer" hidden></audio>
+</section>
+
+<section id="createScreen" class="screen">
+  <button class="cx" id="cClose">✕</button>
+  <div class="cbox cbox1"><label class="cphoto" id="cPhotoBox"><span class="cam">📷</span><input type="file" id="cPhoto" accept="image/*" hidden></label><input id="cTitle" class="ctitle" maxlength="30" placeholder="Add a title" autocomplete="off"></div>
+  <div class="cbox">
+    <div class="csec"><span>🏷️</span>Tags</div>
+    <div class="pills" id="cTags"><button data-ctag="Emotion" class="on">Emotion</button><button data-ctag="Chatting">Chatting</button><button data-ctag="Music">Music</button><button data-ctag="Friends">Friends</button><button data-ctag="Fitness">Fitness</button><button data-ctag="Lifestyle">Lifestyle</button><button data-ctag="Fashion">Fashion</button></div>
+    <div class="csec"><span>🎙️</span>Mic Mode</div><div class="pills two" id="cMic"><button data-cmic="free" class="on">Free mic</button><button data-cmic="apply">Apply for mic</button></div>
+    <div class="csec"><span>💺</span>Mic Seats</div><button class="crow" id="cSeats"><span id="cSeatTxt">20 Seats</span><i>›</i></button>
+  </div>
+  <div class="cbox"><div class="csec"><span>📢</span>Announcement</div><textarea id="cAnn" class="cann" maxlength="100" placeholder="Input your room Announcement..."></textarea></div>
+  <button class="btn big cgo" id="cGo">Go to Chat</button>
+</section>
+
+<!-- Modals & Bottom Sheets -->
+<div class="modal" id="profileModal">
+  <div class="card mbox" style="max-height:90vh;overflow-y:auto">
+    <h2>Edit Profile</h2><div id="pPrev" class="center"></div>
+    <label class="upl">📷 Change &amp; Crop Photo<input type="file" id="pPhoto" accept="image/*" hidden></label>
+    <label style="font-size:12px">Nickname <span id="pNameFeeNote" style="color:#ff7a00"></span><input id="pName" maxlength="20" placeholder="Nickname"></label>
+    <div class="row">
+      <label style="flex:1;font-size:12px">Birthday (Locked)<input id="pBday" type="date" style="flex:1"></label>
+      <label style="width:94px;font-size:12px">Age (Locked)<input id="pAge" type="number" min="18" max="90" placeholder="18+" style="width:94px"></label>
+    </div>
+    <label style="font-size:12px">Country (IP Auto-Locked)<select id="pCountry"></select></label>
+    <div class="gender-pick" id="pGenderCards">
+      <button type="button" class="gpick-card on" data-pgend="♂"><span>👨</span><b>Male</b></button>
+      <button type="button" class="gpick-card" data-pgend="♀"><span>👩</span><b>Female</b></button>
+    </div>
+    <input type="hidden" id="pGender" value="♂">
+    <textarea id="pBio" class="mm-ta" maxlength="140" placeholder="Signature / Bio..."></textarea>
+    <div id="pSellerAlbumWrap" hidden>
+      <b style="font-size:13px;display:block;margin-bottom:6px">🖼️ Seller Album (4 Photos shown in DM)</b>
+      <div class="p-album-grid" id="pSellerAlbumGrid"></div>
+      <input type="file" id="pAlbumFile" accept="image/*" hidden>
+    </div>
+    <div class="row"><button class="btn ghostbtn" id="pCancel">Cancel</button><button class="btn teal-btn" id="pSave">Save</button></div>
+  </div>
+</div>
+
+<!-- DAILY G-COIN SIGN IN MODAL -->
+<div class="modal" id="dailySignModal" data-soft="1">
+  <div class="dsign-card" id="dailySignBody"></div>
+</div>
+
+<!-- INTIMACY LEVEL MODAL & USER OPTIONS -->
+<div class="modal" id="intimacyModal" data-soft="1"><div class="card mbox int-card" id="intimacyBody"></div></div>
+<div class="modal bottom" id="userOptSheet" data-soft="1"><div class="sheetB" id="userOptBody"></div></div>
+
+<!-- PWA / APK DOWNLOAD & INSTALL MODAL + RECONNECTING TIPS -->
+<div class="modal" id="pwaDownloadModal" data-soft="1"><div class="card mbox center" id="pwaDownloadBody"></div></div>
+<div class="modal" id="reconnectModal" data-soft="1">
+  <div class="card mbox center" style="max-width:320px">
+    <h3>Tips</h3>
+    <p style="font-size:13.5px;color:#4b5563;line-height:1.5">Network reconnecting, please check your network status and try again later.</p>
+    <div class="row"><button class="btn ghostbtn" data-close="reconnectModal">Cancel</button><button class="btn teal-btn" id="reconnConfirmBtn">Confirm</button></div>
+  </div>
+</div>
+
+<!-- AGENCY EDIT NAME MODAL & DATE CALENDAR MODAL -->
+<div class="modal" id="agEditNameModal" data-soft="1">
+  <div class="card mbox center" style="max-width:330px">
+    <h3>Edit Nickname</h3>
+    <small>You can change your agency name once per month for free</small>
+    <input id="agNameEditIn" maxlength="24" placeholder="Agency Name">
+    <div class="row"><button class="btn ghostbtn" data-close="agEditNameModal">Cancel</button><button class="btn teal-btn" id="agNameEditConfirmBtn">Confirm</button></div>
+  </div>
+</div>
+<div class="modal bottom" id="calendarModal" data-soft="1"><div class="sheetB" id="calendarBody"></div></div>
+
+<div class="modal" id="roomTypeModal" data-soft="1"><div class="card mbox" style="max-width:340px" id="roomTypeBody"></div></div>
+<div class="modal bottom" id="roomMicModeSheet" data-soft="1"><div class="sheetB" id="roomMicModeBody"></div></div>
+<div class="modal bottom" id="roomMsgSheet" data-soft="1"><div class="sheetB rm-msg-sheet"><div class="sheetHd"><b>Message</b><button class="xbtn" data-close="roomMsgSheet">✕</button></div><div id="roomMsgList" class="rm-msg-list"></div></div></div>
+<div class="modal" id="luckyClaimModal" data-soft="1"><div class="lucky-red-card" id="luckyClaimBody"></div></div>
+
+<div class="modal" id="adminContactModal" data-soft="1">
+  <div class="card mbox" style="max-width:340px">
+    <h3>Contact Admin</h3>
+    <div class="ca-row">
+      <div class="ca-left"><img src="https://res.cloudinary.com/ticeqh1h/image/upload/v1797507858/f6iiiyq4p1jmtpd1brpq.png" alt="WA"><div><b>WhatsApp</b><small>251977006155</small></div></div>
+      <a class="ca-btn" href="https://wa.me/251977006155?s=t" target="_blank" rel="noopener">Contact</a>
+    </div>
+    <div class="ca-row">
+      <div class="ca-left"><img src="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_128,c_limit/v1797078606/i7czh5zwyc10z37rnomn.png" alt="TG"><div><b>Telegram</b><small>@maxvip78</small></div></div>
+      <a class="ca-btn" href="https://t.me/maxvip78" target="_blank" rel="noopener">Contact</a>
+    </div>
+    <button class="btn teal-btn" id="openSupportFromAdmin">💬 Chat Lusi Support</button>
+    <button class="btn ghostbtn" data-close="adminContactModal">Got it</button>
+  </div>
+</div>
+
+<div class="modal" id="luckyViralModal" data-soft="1">
+  <div class="card mbox" style="max-width:340px">
+    <h3>🎁 Launch Lucky Viral Box</h3>
+    <div class="center"><img src="https://res.cloudinary.com/ticeqh1h/image/upload/v1797507861/vnn9sezdga4svaisirmh.png" style="width:68px;height:68px;object-fit:contain;margin:0 auto" alt=""></div>
+    <label style="font-size:12px">Coins Pool:<select id="lvCoinsSel"><option value="1000">1,000 Coins</option><option value="5000">5,000 Coins</option><option value="10000">10,000 Coins</option><option value="50000">50,000 Coins</option></select></label>
+    <label style="font-size:12px">Timer:<select id="lvMinsSel"><option value="3">3 Minutes</option><option value="5" selected>5 Minutes</option><option value="10">10 Minutes</option></select></label>
+    <div class="row"><button class="btn ghostbtn" data-close="luckyViralModal">Cancel</button><button class="btn" id="lvLaunchBtn">Launch Box</button></div>
+  </div>
+</div>
+
+<div class="modal bottom" id="agInviteModal" data-soft="1">
+  <div class="sheetB">
+    <div class="sheetHd"><b id="agInvModalTitle">Invite Host</b><button class="xbtn" data-close="agInviteModal">✕</button></div>
+    <div class="cs-checkrow"><input id="agInvUidIn" inputmode="numeric" placeholder="Input User ID (10000+)"><button class="cs-checkbtn" id="agInvCheckBtn">Check</button></div>
+    <div id="agInvCheckRes"></div>
+    <button class="btn teal-btn" id="agInvSendBtn" hidden>Send Agreement</button>
+    <div class="inv-code-box"><span class="grow">🔗 Invite Link (Code: <b id="agInvCodeLbl"></b>)</span><button class="mini on" id="agInvCopyLinkBtn">Copy Link</button></div>
+  </div>
+</div>
+
+<div class="modal bottom" id="agTagModal" data-soft="1">
+  <div class="sheetB">
+    <div class="sheetHd"><b>Agency Tag Setting</b><button class="xbtn" data-close="agTagModal">✕</button></div>
+    <small style="color:#b45309">All your hosts will display your Agency Tag on their homepage.</small>
+    <div id="agTagPreview" style="margin:2px 0"></div>
+    <input id="agTagIn" class="sin" maxlength="20" placeholder="Please enter content (max 20 chars)">
+    <small id="agTagRem">Remaining modifications this month: 2</small>
+    <div class="strow" style="border:0;padding:4px 0"><span class="st">Show Agency Tag</span><label class="tgl"><input type="checkbox" id="agTagShowChk" checked><i></i></label></div>
+    <button class="btn teal-btn" id="agTagSaveBtn">Save</button>
+  </div>
+</div>
+
+<div class="modal" id="hostInviteModal">
+  <div class="card mbox center">
+    <h2 id="hostInvTitle">📜 Host Agreement</h2>
+    <div id="hostInviteBody" style="font-size:14px;line-height:1.5"></div>
+    <div class="row"><button class="btn ghostbtn" id="hostInvRejectBtn">Reject</button><button class="btn" id="hostInvAgreeBtn">Agree &amp; Join</button></div>
+  </div>
+</div>
+
+<div class="modal bottom" id="binancePayModal" data-soft="1"><div class="sheetB" id="binancePayBody"></div></div>
+
+<!-- DIRECTIONAL FACE AUTH MODAL -->
+<div class="modal" id="faceAuthModal">
+  <div class="card mbox center">
+    <div class="fa-steps">
+      <span class="fa-step on" id="faStep1"><i>1</i>Selfie</span>
+      <span class="fa-line"></span>
+      <span class="fa-step" id="faStep2"><i>2</i>Face Turn</span>
+      <span class="fa-line"></span>
+      <span class="fa-step" id="faStep3"><i>3</i>6-Pin Lock</span>
+    </div>
+    <div class="face-ring" id="faceRingEl"><video id="faceVideo" autoplay playsinline muted></video></div>
+    <div id="faceAlertBox" class="fa-alert">🤖 Look straight at camera &amp; hold steady</div>
+    <div class="fa-rules">
+      <div><span>👁️</span><small>Avoid covering</small></div>
+      <div><span>☀️</span><small>Keep light</small></div>
+      <div><span>🔞</span><small>18+ Only</small></div>
+    </div>
+    <div id="faceProgress" style="font-size:13px;font-weight:600;color:#00a896">Step 1/4</div>
+    <div class="row">
+      <button class="btn ghostbtn" id="faceUploadAgainBtn">Retry</button>
+      <button class="btn teal-btn" id="faceNextBtn">Start auth</button>
+    </div>
+    <button class="mini" id="faceCancelBtn" style="margin:2px auto 0">Cancel</button>
+  </div>
+</div>
+
+<!-- G-COIN EXCHANGE SHEET -->
+<div class="modal bottom" id="gcoinExModal" data-soft="1"><div class="sheetB" id="gcoinExBody"></div></div>
+
+<div class="modal" id="retrieveAccModal" data-soft="1">
+  <div class="card mbox center">
+    <h2>Retrieve Account</h2>
+    <div style="font-size:52px;margin:4px 0">🪪</div>
+    <p style="font-size:14px">Recover Account via Email or User ID</p>
+    <input id="retEmailIn" type="email" placeholder="Enter registered Email or ID">
+    <div class="row"><button class="btn ghostbtn" data-close="retrieveAccModal">Next Time</button><button class="btn" id="retVerifyBtn">Verify Now</button></div>
+  </div>
+</div>
+
+<div class="modal" id="momentImgModal" data-soft="1">
+  <div class="card mbox">
+    <img id="mmFullImg" src="" alt="Moment" style="width:100%;max-height:68vh;object-fit:contain;border-radius:14px">
+    <div class="row"><a id="mmSaveLink" class="btn small" download="lusi_moment.jpg" style="flex:1;text-align:center;text-decoration:none">⬇️ Save Photo</a><button class="btn small teal-btn" id="mmShareBtn" style="flex:1">📤 Share</button><button class="xbtn" data-close="momentImgModal">✕</button></div>
+  </div>
+</div>
+
+<div class="modal" id="cropModal"><div class="card mbox"><h2>Crop Photo</h2><div class="crop-wrap"><canvas id="cropCanvas" width="260" height="260"></canvas></div><label style="font-size:13px">Zoom <input id="cropZoom" type="range" min="1" max="3" step="0.05" value="1.2" style="width:100%"></label><div class="row"><button class="btn ghostbtn" id="cropCancel">Cancel</button><button class="btn" id="cropSave">Use Photo ✓</button></div></div></div>
+
+<div class="modal" id="gamePlayModal">
+  <div class="card mbox gp-box">
+    <div class="gp-top">
+      <div class="gp-tleft"><b id="gpTitle">Game</b><button class="gp-coinpill" id="gpCoinPill" data-open-recharge="1"><span id="gpCoins">🪙 0</span><i>+</i></button></div>
+      <div class="gp-tright"><button class="gp-menu-btn" id="gpMenuBtn">☰</button><button class="xbtn" id="gpCloseBtn">✕</button></div>
+      <div class="gp-dropdown" id="gpDropdown" hidden>
+        <button id="gpDropSound">🔊 Sound: ON</button>
+        <button id="gpDropRule">❓ Rules</button>
+        <button id="gpDropRank">🏆 Ranking</button>
+        <button id="gpDropExit">🚪 Exit</button>
+      </div>
+    </div>
+    <div id="gpLoading" hidden>
+      <div class="gp-load-screen" id="gpLoadScreen"><img id="gpLoadIcon" class="gp-load-icon" src="" alt="Game"><div class="gp-load-foot"><div class="gp-load-bar"><i id="gpLoadFill"></i></div><b id="gpLoadPct">load base config... 1%</b></div></div>
+    </div>
+    <div id="gpStage"></div>
+  </div>
+</div>
+
+<div class="modal" id="gameRuleModal" data-soft="1"><div class="card mbox gp-box" id="gameRuleBody" style="max-height:82vh;overflow-y:auto"></div></div>
+<div class="modal bottom" id="storeBuyModal" data-soft="1"><div class="sheetB" id="storeBuyBody"></div></div>
+<div class="modal bottom" id="roomGamesSheet" data-soft="1"><div class="sheetB rg-sheet"><div class="sheetHd"><b>🎰 Room Games</b><button class="xbtn" data-close="roomGamesSheet">✕</button></div><div class="rg-ban"><span>🎡 Spin Wheel &amp; Slots</span><button class="mini on" id="rgRankBtn">Rank ›</button></div><div id="roomGamesGrid" class="gmg two-games"></div></div></div>
+<div class="modal bottom" id="roomToolsSheet" data-soft="1"><div class="sheetB rt-sheet"><div class="sheetHd"><b>Basic Tools</b><button class="xbtn" data-close="roomToolsSheet">✕</button></div><div class="rt-grid" id="roomToolsGrid"></div></div></div>
+<div class="modal bottom" id="roomRankSheet" data-soft="1"><div class="sheetB rk-sheet" id="roomRankBox"><div class="sheetHd"><b>🏆 Room Ranking</b><button class="xbtn" data-close="roomRankSheet">✕</button></div><div id="roomRankBody"></div></div></div>
+<div class="modal bottom" id="viewersSheet" data-soft="1"><div class="sheetB vw-sheet"><div class="sheetHd"><b id="vwTitle">Viewers</b><button class="xbtn" data-close="viewersSheet">✕</button></div><div id="viewersBody"></div></div></div>
+<div class="modal bottom" id="redPacketModal" data-soft="1"><div class="sheetB rp-sheet"><div class="sheetHd"><span><button class="cs-q" data-pm="Send Red Packets to room audience!">?</button> <b>Red Packet</b></span><button class="xbtn" data-close="redPacketModal">✕</button></div><div id="redPacketBody"></div></div></div>
+<div class="modal bottom" id="effectModal" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>Effect Settings</b><button class="xbtn" data-close="effectModal">✕</button></div><div id="effectBody"></div></div></div>
+<div class="modal" id="roomPassModal"><div class="card mbox"><h2>🔒 Room Password</h2><input id="rpJoinIn" type="password" inputmode="numeric" maxlength="4" placeholder="Enter 4-digit Password"><div class="row"><button class="btn ghostbtn" data-close="roomPassModal">Cancel</button><button class="btn" id="rpJoinGo">Join</button></div></div></div>
+<div class="modal bottom" id="langSheet" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>Language Setting</b><button class="xbtn" data-close="langSheet">✕</button></div><div id="langList" class="cur-list"></div></div></div>
+<div class="modal bottom" id="lineSheet" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>Network Line</b><button class="xbtn" data-close="lineSheet">✕</button></div><button class="cur-row" data-pick-line="Line 1"><b class="grow">Line 1</b><span class="st-pill st-ok">Good</span></button><button class="cur-row" data-pick-line="Line 2"><b class="grow">Line 2</b><span class="st-pill st-ok">Good</span></button></div></div>
+<div class="modal bottom" id="agencyApplyModal" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>💼 Agency Application</b><button class="xbtn" data-close="agencyApplyModal">✕</button></div><div class="mbox" style="max-width:none"><input id="agAppName" maxlength="24" placeholder="Agency Name"><input id="agAppContact" placeholder="Phone / WhatsApp / Telegram"><textarea id="agAppNote" class="mm-ta" placeholder="Why do you want to open an Agency?"></textarea><button class="btn" id="agAppSubmit">Submit Application</button></div></div></div>
+<div class="modal bottom" id="cpModal" data-soft="1"><div class="sheetB cp-sheet" id="cpBody"></div></div>
+<div class="modal bottom" id="backpackModal" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>🎒 My Backpack</b><button class="xbtn" data-close="backpackModal">✕</button></div><div id="backpackBody"></div></div></div>
+<div class="modal bottom" id="shareModal" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>Share to</b><button class="xbtn" data-close="shareModal">✕</button></div><div id="shareBody"></div></div></div>
+<div class="modal bottom" id="seatSheet" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>Mic Seats</b><button class="xbtn" data-close="seatSheet">✕</button></div><div class="lgrid" id="seatGrid"></div></div></div>
+<div class="modal bottom" id="layoutSheet" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>Mic Seats</b><button class="xbtn" data-close="layoutSheet">✕</button></div><div class="lgrid" id="layoutGrid"></div></div></div>
+
+<div class="modal bottom" id="giftSheet" data-soft="1">
+  <div class="sheetB gift-sheet">
+    <div class="grecips" id="giftRecips"></div>
+    <div class="gtabs-row">
+      <div class="gtabs" id="giftTabs"><button data-gt="Hot" class="on">Hot</button><button data-gt="Lucky">Lucky</button><button data-gt="Luxury">Luxury</button></div>
+      <button class="gbag" id="giftBagBtn" data-open-backpack="1">🎒</button>
+    </div>
+    <div class="ggrid-horiz" id="giftGrid"></div>
+    <div class="gfoot">
+      <button class="gcoin-btn" id="giftCoins" data-open-recharge="1">🪙 0 ›</button>
+      <div class="gqty-wrap">
+        <div id="qtyPopover" class="qty-popover" hidden>
+          <button data-qpick="500">500</button><button data-qpick="200">200</button><button data-qpick="100">100</button><button data-qpick="77">77</button><button data-qpick="33">33</button><button data-qpick="10">10</button><button data-qpick="1" class="on">1</button>
+        </div>
+        <button id="giftQtyBtn" class="qty-pill-btn"><span id="giftQtyVal">1</span> ▲</button>
+        <input type="hidden" id="giftQty" value="1">
+        <button class="btn small g-send-btn" id="giftSend">Send</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal bottom" id="msgSheet" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>Messages</b><button class="xbtn" data-close="msgSheet">✕</button></div><div class="msglist" id="msgList"></div></div></div>
+<div class="modal bottom uc-modal" id="userCardSheet" data-soft="1"><div class="sheetB ucard-sheet" id="userCardBody"></div></div>
+<div class="modal bottom" id="rechargeModal" data-soft="1"><div class="sheetB rc-sheet" id="rechargeBody"></div></div>
+<div class="modal bottom" id="currencySheet" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>Currency Type</b><button class="xbtn" data-close="currencySheet">✕</button></div><div class="cur-list" id="currencyList"></div></div></div>
+<div class="modal bottom" id="payMethodSheet" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>Payment method</b><button class="xbtn" data-close="payMethodSheet">✕</button></div><div class="pm-rec"><b>Recommended Method</b><small>Lower fees and reviewed within 24 hours</small><div id="payMethodList"></div></div></div></div>
+<div class="modal" id="withdrawStatusModal" data-soft="1"><div class="card mbox" id="wsBody"></div></div>
+<div class="modal bottom" id="dmTransferModal" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>Send to <span id="dtPeerName"></span></b><button class="xbtn" data-close="dmTransferModal">✕</button></div><div class="mbox" style="max-width:none"><select id="dtType"><option value="coins">🪙 Coins</option><option value="points">💎 Diamonds</option></select><input id="dtAmt" type="number" inputmode="numeric" placeholder="Amount"><button class="btn" id="dtSend">Send</button></div></div></div>
+<div class="modal bottom" id="newChatModal" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>New Chat</b><button class="xbtn" data-close="newChatModal">✕</button></div><div class="mbox" style="max-width:none"><input id="ncId" inputmode="numeric" placeholder="Enter User ID (10000+)"><button class="btn" id="ncGo">Start Chat</button></div></div></div>
+
+<div class="modal full-auth-modal" id="authSheet" data-soft="1">
+  <div class="sheetB full-auth-sheet">
+    <div class="sheetHd"><button class="ghost" data-close="authSheet">‹</button><b id="authTitle"></b><span class="sps"></span></div>
+    <p id="authWelcome" class="auth-sub" hidden>Hi, Welcome to Lusi!</p>
+    <input id="aName" maxlength="20" placeholder="Name" autocomplete="off">
+    <input id="aEmail" type="email" placeholder="Email (e.g. user@gmail.com)" autocomplete="email">
+    <div class="row" id="aMetaRow"><select id="aGender"><option value="♂">♂ Male</option><option value="♀">♀ Female</option></select><input id="aAge" type="number" min="18" max="90" placeholder="Age (18+)"></div>
+    <input id="aId" inputmode="numeric" placeholder="Enter User ID or Email" autocomplete="off">
+    <input id="aPw" type="password" placeholder="Enter Password" autocomplete="off">
+    <input id="aInvite" inputmode="numeric" placeholder="Invitation Code (Optional)" autocomplete="off">
+    <button class="btn" id="aGo"></button>
+  </div>
+</div>
+
+<!-- REUSABLE IN-APP FULL KEYBOARD (LETTERS CAPS/LOWER + NUMBERS + BACKSPACE) -->
+<div id="customKbDrawer" class="ckb-drawer" hidden>
+  <div class="ckb-hd"><span id="ckbTargetLabel">Keyboard</span><button id="ckbDoneBtn" class="ckb-done">Done ✓</button></div>
+  <div id="ckbKeysGrid" class="ckb-rows"></div>
+</div>
+
+<div class="modal" id="appUpdateModal" style="z-index:90">
+  <div class="card mbox center">
+    <div style="font-size:42px">🚀</div>
+    <h2 id="updTitle">New Update Available!</h2>
+    <p id="updNotes" style="font-size:13.5px;line-height:1.5"></p>
+    <small id="updCountdown" style="color:#16a34a;font-weight:600"></small>
+    <button class="btn" id="updNowBtn">Update Now</button>
+  </div>
+</div>
+
+<div id="offlineOverlay" class="offline-ov" hidden>
+  <div class="card mbox center">
+    <div style="font-size:44px">📡</div>
+    <h3>You are Offline</h3>
+    <p class="hint">Mobile data / Wi-Fi is turned off. Reconnect to come back Online and join Lusi Voice parties.</p>
+  </div>
+</div>
+
+<div id="forceAppGate" class="offline-ov" hidden style="z-index:98;background:rgba(15,10,5,.92)">
+  <div class="card mbox center" style="max-width:340px">
+    <img src="https://res.cloudinary.com/ticeqh1h/image/upload/w_192,h_192,c_fill/1794724944223.jpg" style="width:76px;height:76px;border-radius:18px;margin:0 auto" alt="Lusi">
+    <h2>📲 Install Lusi Voice App</h2>
+    <p class="hint" style="padding:4px 0">To join Voice Parties and use Lusi Voice, please install &amp; open the App!</p>
+    <div id="gateDlProg" hidden style="width:100%"><div class="gp-load-bar"><i id="gateDlFill"></i></div><small id="gateDlTxt">Starting download...</small></div>
+    <button class="btn teal-btn" id="gateInstallBtn">⬇️ Download &amp; Install App Now</button>    
+  </div>
+</div>
+
+<audio id="gameBgmPlayer" loop preload="auto" hidden></audio>
+<audio id="gameSpinPlayer" preload="auto" hidden></audio>
+<video id="gambleSoundPlayer" src="https://res.cloudinary.com/ticeqh1h/video/upload/v1797507891/pvvxrcr40mve5ux24mjr.mp4" preload="auto" playsinline hidden></video>
+
+<div id="miniBub" hidden></div>
+<div id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/13.3.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.3.0/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore-compat.js"></script>
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('./sw.js?v=0.11.0').catch(() => {});
+  }
+  window.__hideSplash = () => {
+    const s = document.getElementById('splash');
+    if (!s || s.dataset.gone) return;
+    s.dataset.gone = '1';
+    s.classList.add('hide');
+    setTimeout(() => s.remove(), 350);
+  };
+  setTimeout(() => {
+    if (!document.querySelector('.screen.active') && localStorage.getItem('lv_has_uid') !== '1') {
+      document.getElementById('nameScreen')?.classList.add('active');
+    }
+    window.__hideSplash();
+  }, 3500);
+  const goFull = () => { const el = document.documentElement; if (!document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(() => {}); document.removeEventListener('pointerdown', goFull); };
+  document.addEventListener('pointerdown', goFull);
+</script>
+<script src="app.js?v=0.11.0"></script>
+</body>
+</html>

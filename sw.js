@@ -1,4 +1,4 @@
-const CACHE_NAME = 'lusi-voice-v0.10.4';
+const CACHE_NAME = 'lusi-voice-v0.11.0';
 self.addEventListener('install', () => {
   self.skipWaiting();
 });
