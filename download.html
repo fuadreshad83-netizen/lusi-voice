@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ff7a00">
+<title>Download Lusi Voice App</title>
+<link rel="icon" href="https://res.cloudinary.com/ticeqh1h/image/upload/f_png,w_192,h_192,c_fill/1794724944223.png">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{
+    min-height:100dvh;
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    background:linear-gradient(165deg,#ff9e1b 0%,#ff6f00 45%,#1a1006 100%);
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+  }
+  .card{
+    width:100%;
+    max-width:410px;
+    background:rgba(255,255,255,.97);
+    color:#1c1f24;
+    border-radius:26px;
+    padding:26px 22px;
+    text-align:center;
+    box-shadow:0 18px 46px rgba(0,0,0,.38);
+  }
+  .logo{
+    width:92px;
+    height:92px;
+    border-radius:22px;
+    object-fit:cover;
+    box-shadow:0 8px 22px rgba(255,122,0,.35);
+    margin:0 auto 12px;
+    display:block;
+  }
+  h1{font-size:23px;font-weight:800;color:#1c1f24}
+  .ver{
+    display:inline-block;
+    margin-top:6px;
+    padding:3px 12px;
+    border-radius:999px;
+    background:#fff4e6;
+    color:#ff6f00;
+    font-size:12px;
+    font-weight:700;
+  }
+  .sub{margin-top:10px;font-size:13.5px;color:#4b5563;line-height:1.5}
+  .status{
+    margin:14px 0 8px;
+    padding:10px 12px;
+    border-radius:14px;
+    background:#ecfdf5;
+    border:1px solid #a7f3d0;
+    color:#047857;
+    font-size:13px;
+    font-weight:600;
+    display:none;
+  }
+  .btn{
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    width:100%;
+    margin-top:14px;
+    padding:14px 18px;
+    border-radius:999px;
+    border:0;
+    background:linear-gradient(90deg,#ff9e1b,#ff6f00);
+    color:#fff;
+    font:inherit;
+    font-size:16px;
+    font-weight:700;
+    text-decoration:none;
+    box-shadow:0 8px 20px rgba(255,122,0,.34);
+    cursor:pointer;
+  }
+  .btn:active{transform:scale(.98)}
+  .steps{
+    margin-top:16px;
+    text-align:left;
+    background:#f7f8fb;
+    border:1px solid #eef0f5;
+    border-radius:16px;
+    padding:12px 14px;
+    font-size:12.5px;
+    color:#374151;
+    line-height:1.6;
+  }
+  .steps b{color:#1c1f24;display:block;margin-bottom:4px}
+  .warn{
+    margin-top:12px;
+    padding:10px 12px;
+    border-radius:14px;
+    background:#fffbeb;
+    border:1px solid #fde68a;
+    color:#92400e;
+    font-size:12.5px;
+    line-height:1.45;
+    display:none;
+  }
+  .web-link{
+    display:inline-block;
+    margin-top:14px;
+    color:#6b7280;
+    font-size:13px;
+    text-decoration:underline;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <img class="logo" src="https://res.cloudinary.com/ticeqh1h/image/upload/f_png,w_192,h_192,c_fill/1794724944223.png" alt="Lusi Voice">
+    <h1>Lusi Voice</h1>
+    <span class="ver" id="verBadge">Official Android App (APK)</span>
+    <p class="sub">Live Voice Chat Rooms, Gifts, Games &amp; Rewards.<br>አፑን በቀጥታ ስልክዎ ላይ ይጫኑ (Auto-Update Ready!)</p>
+
+    <div id="dlStatus" class="status">⬇️ Downloading Lusi_Voice.apk...</div>
+    <div id="inAppWarn" class="warn">⚠️ በTelegram/TikTok ውስጥ ከከፈቱት ዳውንሎዱ ከቆመ፣ ከላይ በቀኝ <b>⋮</b> ነክተው <b>"Open in Chrome"</b> ይምረጡ።</div>
+
+    <a id="dlBtn" class="btn" href="https://github.com/fuadreshad83-netizen/lusi-voice/releases/latest/download/Lusi_Voice.apk" download="Lusi_Voice.apk">
+      📲 Download Lusi_Voice.apk
+    </a>
+
+    <div class="steps">
+      <b>እንዴት እንደሚጫን (How to Install):</b>
+      1. ዳውንሎድ ሲጨርስ የወረደውን <b>Lusi_Voice.apk</b> ይንኩ።<br>
+      2. "Install unknown apps" ካለ <b>Settings ➜ Allow from this source</b> ያብሩ።<br>
+      3. <b>Install</b> ይንኩ — በLusi ሎጎ ስልክዎ ላይ ይቀመጣል!
+    </div>
+
+    <a id="webFallback" class="web-link" href="/">Open Web Version instead ›</a>
+  </div>
+
+<script>
+(function () {
+  var DEFAULT_APK = 'https://github.com/fuadreshad83-netizen/lusi-voice/releases/latest/download/Lusi_Voice.apk';
+  var ua = navigator.userAgent || '';
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua);
+  var isInApp = /Telegram|FBAN|FBAV|Instagram|BytedanceWebview|musical_ly|WhatsApp/i.test(ua);
+
+  try {
+    var qp = new URLSearchParams(location.search);
+    var ref = (qp.get('ref') || qp.get('inv') || qp.get('invite') || '').replace(/\D/g, '');
+    if (ref && Number(ref) >= 10000) {
+      localStorage.setItem('lv_ref_code', ref);
+      document.getElementById('webFallback').href = '/?ref=' + encodeURIComponent(ref);
+    }
+  } catch (e) {}
+
+  if (isInApp) {
+    document.getElementById('inAppWarn').style.display = 'block';
+  }
+
+  function triggerDownload(url) {
+    var btn = document.getElementById('dlBtn');
+    btn.href = url;
+    if (isIOS) {
+      document.getElementById('verBadge').textContent = 'iPhone / Safari Web App';
+      btn.textContent = '🌐 Open Lusi Voice Web App';
+      btn.removeAttribute('download');
+      btn.href = document.getElementById('webFallback').href;
+      return;
+    }
+    if (isAndroid) {
+      document.getElementById('dlStatus').style.display = 'block';
+      setTimeout(function () {
+        window.location.href = url;
+      }, 500);
+    }
+  }
+
+  fetch('/version.json?t=' + Date.now(), { cache: 'no-store' })
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (d) {
+      if (d && (d.apkVer || d.ver)) {
+        document.getElementById('verBadge').textContent = 'v' + (d.apkVer || d.ver) + ' · Android APK';
+      }
+      triggerDownload((d && d.apkUrl) ? d.apkUrl : DEFAULT_APK);
+    })
+    .catch(function () {
+      triggerDownload(DEFAULT_APK);
+    });
+})();
+</script>
+</body>
+</html>
