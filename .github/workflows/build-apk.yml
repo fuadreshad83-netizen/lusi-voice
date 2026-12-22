@@ -51,8 +51,18 @@ jobs:
 
       - name: Configure Lusi Voice Icon, Permissions & WebView
         run: |
-          curl -fsSL "https://res.cloudinary.com/ticeqh1h/image/upload/f_png,w_512,h_512,c_fill/1794724944223.png" -o /tmp/lusi_icon.png || curl -fsSL "https://res.cloudinary.com/ticeqh1h/image/upload/f_png,w_512,h_512,c_fill/1794724944223.jpg" -o /tmp/lusi_icon.png
-          python3 -m pip install --quiet pillow
+          rm -f /tmp/lusi_icon.png
+          if curl -fsSL "https://res.cloudinary.com/ticeqh1h/image/upload/f_png,w_512,h_512,c_fill/1794724944223.png" -o /tmp/lusi_icon.png; then
+            echo "Downloaded 1794724944223.png"
+          elif curl -fsSL "https://res.cloudinary.com/ticeqh1h/image/upload/f_png,w_512,h_512,c_fill/v1796282798/bbsb76pjptisti1hxyir.jpg" -o /tmp/lusi_icon.png; then
+            echo "Downloaded bbsb76pjptisti1hxyir.jpg"
+          elif curl -fsSL "https://res.cloudinary.com/ticeqh1h/image/upload/f_png,w_512,h_512,c_fill/v1797595369/gxthl1hni1ix35eajknp.png" -o /tmp/lusi_icon.png; then
+            echo "Downloaded support icon"
+          else
+            echo "Using fallback orange icon"
+          fi
+
+          python3 -c "import PIL" 2>/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil)
           python3 - <<'PY'
           from PIL import Image
           import os, shutil
@@ -61,7 +71,11 @@ jobs:
           if os.path.exists(anydpi):
               shutil.rmtree(anydpi)
 
-          img = Image.open("/tmp/lusi_icon.png").convert("RGBA")
+          if os.path.exists("/tmp/lusi_icon.png"):
+              img = Image.open("/tmp/lusi_icon.png").convert("RGBA")
+          else:
+              img = Image.new("RGBA", (512, 512), (255, 122, 0, 255))
+
           sizes = {
               "mipmap-mdpi": 48,
               "mipmap-hdpi": 72,
@@ -119,11 +133,12 @@ jobs:
                       <meta-data
                           android:name="android.support.FILE_PROVIDER_PATHS"
                           android:resource="@xml/file_paths" />
-                  </meta-data>
+                  </provider>
               </application>
           </manifest>
           EOF
 
+          mkdir -p android/app/src/main/java/com/lusivoice/app
           cat <<'EOF' > android/app/src/main/java/com/lusivoice/app/MainActivity.java
           package com.lusivoice.app;
 
@@ -179,9 +194,11 @@ jobs:
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
           cd ..
+          rm -f lusi.keystore aligned.apk Lusi_Voice.apk
+          UNSIGNED_APK=$(find android/app/build/outputs/apk/release -name "*.apk" | head -n 1)
           SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
           BUILD_TOOLS=$(ls -d "$SDK_DIR/build-tools"/* | sort -V | tail -n 1)
-          "$BUILD_TOOLS/zipalign" -v -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+          "$BUILD_TOOLS/zipalign" -v -p 4 "$UNSIGNED_APK" aligned.apk
           keytool -genkeypair -v -keystore lusi.keystore -alias lusi -keyalg RSA -keysize 2048 -validity 10000 \
             -storepass lusivoice2026 -keypass lusivoice2026 -dname "CN=Lusi Voice, O=Lusi, C=ET"
           "$BUILD_TOOLS/apksigner" sign --ks lusi.keystore --ks-pass pass:lusivoice2026 --key-pass pass:lusivoice2026 --out Lusi_Voice.apk aligned.apk
