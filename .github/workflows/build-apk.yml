@@ -1,0 +1,196 @@
+name: Build Lusi Voice APK
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Setup Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: Read app version
+        id: ver
+        run: |
+          APK_VER=$(node -e "const v=require('./version.json'); console.log(v.apkVer || v.ver || '1.0.0')")
+          echo "apk_ver=$APK_VER" >> $GITHUB_OUTPUT
+
+      - name: Prepare Capacitor Android project
+        run: |
+          mkdir -p www
+          cat <<'EOF' > www/index.html
+          <!DOCTYPE html>
+          <html>
+          <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lusi Voice</title></head>
+          <body style="margin:0;height:100vh;display:grid;place-items:center;background:#ff7a00;color:#fff;font-family:sans-serif;text-align:center">
+            <div>
+              <h2>Lusi Voice</h2>
+              <p>Please check your internet connection.</p>
+              <button onclick="location.href='https://lusi-voice.vercel.app'" style="padding:10px 22px;border:0;border-radius:20px;background:#fff;color:#ff7a00;font-weight:700">Retry</button>
+            </div>
+          </body>
+          </html>
+          EOF
+          npm install --no-save @capacitor/core@6.2.0 @capacitor/cli@6.2.0 @capacitor/android@6.2.0
+          npx cap add android
+
+      - name: Configure Lusi Voice Icon, Permissions & WebView
+        run: |
+          curl -fsSL "https://res.cloudinary.com/ticeqh1h/image/upload/f_png,w_512,h_512,c_fill/1794724944223.png" -o /tmp/lusi_icon.png || curl -fsSL "https://res.cloudinary.com/ticeqh1h/image/upload/f_png,w_512,h_512,c_fill/1794724944223.jpg" -o /tmp/lusi_icon.png
+          python3 -m pip install --quiet pillow
+          python3 - <<'PY'
+          from PIL import Image
+          import os, shutil
+
+          anydpi = "android/app/src/main/res/mipmap-anydpi-v26"
+          if os.path.exists(anydpi):
+              shutil.rmtree(anydpi)
+
+          img = Image.open("/tmp/lusi_icon.png").convert("RGBA")
+          sizes = {
+              "mipmap-mdpi": 48,
+              "mipmap-hdpi": 72,
+              "mipmap-xhdpi": 96,
+              "mipmap-xxhdpi": 144,
+              "mipmap-xxxhdpi": 192
+          }
+          for folder, sz in sizes.items():
+              d = os.path.join("android/app/src/main/res", folder)
+              os.makedirs(d, exist_ok=True)
+              resized = img.resize((sz, sz), Image.LANCZOS)
+              resized.save(os.path.join(d, "ic_launcher.png"))
+              resized.save(os.path.join(d, "ic_launcher_round.png"))
+          PY
+
+          cat <<'EOF' > android/app/src/main/AndroidManifest.xml
+          <?xml version="1.0" encoding="utf-8"?>
+          <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+              <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.RECORD_AUDIO" />
+              <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+              <uses-permission android:name="android.permission.CAMERA" />
+              <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
+              <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
+              <uses-permission android:name="android.permission.READ_EXTERNAL_STORAGE" android:maxSdkVersion="32" />
+              <uses-feature android:name="android.hardware.microphone" android:required="false" />
+              <uses-feature android:name="android.hardware.camera" android:required="false" />
+
+              <application
+                  android:allowBackup="true"
+                  android:icon="@mipmap/ic_launcher"
+                  android:label="@string/app_name"
+                  android:roundIcon="@mipmap/ic_launcher_round"
+                  android:supportsRtl="true"
+                  android:theme="@style/AppTheme">
+
+                  <activity
+                      android:configChanges="orientation|keyboardHidden|keyboard|screenSize|locale|smallestScreenSize|screenLayout|uiMode|navigation"
+                      android:name=".MainActivity"
+                      android:label="@string/title_activity_main"
+                      android:theme="@style/AppTheme.NoActionBarLaunch"
+                      android:launchMode="singleTask"
+                      android:exported="true">
+                      <intent-filter>
+                          <action android:name="android.intent.action.MAIN" />
+                          <category android:name="android.intent.category.LAUNCHER" />
+                      </intent-filter>
+                  </activity>
+
+                  <provider
+                      android:name="androidx.core.content.FileProvider"
+                      android:authorities="${applicationId}.fileprovider"
+                      android:exported="false"
+                      android:grantUriPermissions="true">
+                      <meta-data
+                          android:name="android.support.FILE_PROVIDER_PATHS"
+                          android:resource="@xml/file_paths" />
+                  </meta-data>
+              </application>
+          </manifest>
+          EOF
+
+          cat <<'EOF' > android/app/src/main/java/com/lusivoice/app/MainActivity.java
+          package com.lusivoice.app;
+
+          import android.Manifest;
+          import android.content.pm.PackageManager;
+          import android.os.Bundle;
+          import android.webkit.WebSettings;
+          import android.webkit.WebView;
+          import androidx.core.app.ActivityCompat;
+          import androidx.core.content.ContextCompat;
+          import com.getcapacitor.BridgeActivity;
+          import java.util.ArrayList;
+          import java.util.List;
+
+          public class MainActivity extends BridgeActivity {
+            @Override
+            public void onCreate(Bundle savedInstanceState) {
+              super.onCreate(savedInstanceState);
+              try {
+                WebView webView = getBridge().getWebView();
+                if (webView != null) {
+                  WebSettings s = webView.getSettings();
+                  s.setMediaPlaybackRequiresUserGesture(false);
+                  String ua = s.getUserAgentString();
+                  if (ua != null) {
+                    s.setUserAgentString(ua.replace("; wv", ""));
+                  }
+                }
+              } catch (Exception ignored) {}
+
+              try {
+                List<String> needed = new ArrayList<>();
+                if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO) != PackageManager.PERMISSION_GRANTED) {
+                  needed.add(Manifest.permission.RECORD_AUDIO);
+                }
+                if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
+                  needed.add(Manifest.permission.CAMERA);
+                }
+                if (!needed.isEmpty()) {
+                  ActivityCompat.requestPermissions(this, needed.toArray(new String[0]), 1001);
+                }
+              } catch (Exception ignored) {}
+            }
+          }
+          EOF
+
+          sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/" android/app/build.gradle
+          sed -i "s/versionName \"1.0\"/versionName \"${{ steps.ver.outputs.apk_ver }}\"/" android/app/build.gradle
+
+      - name: Build and Sign Release APK
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease --no-daemon
+          cd ..
+          SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
+          BUILD_TOOLS=$(ls -d "$SDK_DIR/build-tools"/* | sort -V | tail -n 1)
+          "$BUILD_TOOLS/zipalign" -v -p 4 android/app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+          keytool -genkeypair -v -keystore lusi.keystore -alias lusi -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass lusivoice2026 -keypass lusivoice2026 -dname "CN=Lusi Voice, O=Lusi, C=ET"
+          "$BUILD_TOOLS/apksigner" sign --ks lusi.keystore --ks-pass pass:lusivoice2026 --key-pass pass:lusivoice2026 --out Lusi_Voice.apk aligned.apk
+
+      - name: Publish APK to GitHub Releases
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: apk-v${{ steps.ver.outputs.apk_ver }}
+          name: Lusi Voice APK v${{ steps.ver.outputs.apk_ver }}
+          body: "Official Lusi Voice Android APK (Auto-updates from Vercel)"
+          files: Lusi_Voice.apk
+          make_latest: true
