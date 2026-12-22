@@ -1,0 +1,13 @@
+{
+  "appId": "com.lusivoice.app",
+  "appName": "Lusi Voice",
+  "webDir": "www",
+  "server": {
+    "url": "https://lusi-voice.vercel.app",
+    "cleartext": false,
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
