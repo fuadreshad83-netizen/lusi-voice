@@ -7,16 +7,33 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<title>Lusi Voice</title>
+<title>Lusi</title>
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" href="https://res.cloudinary.com/ticeqh1h/image/upload/w_192,h_192,c_fill/1794724944223.jpg">
+<link rel="apple-touch-icon" href="https://res.cloudinary.com/ticeqh1h/image/upload/f_png,w_192,h_192,c_fill/v1798006910/gr68cerui91ginihgd8s.png">
 <link rel="preload" as="image" href="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_720,c_limit/v1796282798/bbsb76pjptisti1hxyir.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
-<link rel="stylesheet" href="style.css?v=0.11.1">
+<link rel="stylesheet" href="style.css?v=0.12.0">
+<script>
+  window.__isLusiApk = function() {
+    return !!(window.Capacitor || /LusiAPK/i.test(navigator.userAgent || ''));
+  };
+  if (!window.__isLusiApk()) {
+    document.documentElement.style.background = '#000000';
+    document.addEventListener('DOMContentLoaded', function() {
+      var sp = document.getElementById('splash');
+      if (sp) sp.style.background = '#000000';
+      setTimeout(function() {
+        if (!window.__isLusiApk()) {
+          location.replace('/download.html' + location.search);
+        }
+      }, 180);
+    });
+  }
+</script>
 </head>
-<body data-ver="0.11.1">
+<body data-ver="0.12.0">
 
 <div id="splash" style="background:#fffaf4 url('https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_720,c_limit/v1796282798/bbsb76pjptisti1hxyir.jpg') center/cover no-repeat"></div>
 
@@ -32,23 +49,59 @@
       <img class="lgi-img" src="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_96,c_limit/v1796320174/pk2vrpfec9scruyy0pks.png" alt="Google">
       <span class="lglbl" data-i18n="sign_google">Sign in with Google</span>
     </button>
-    <button class="lgb" data-auth="create">
+    <button class="lgb" data-auth="mail">
       <img class="lgi-img" src="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_96,c_limit/v1796320174/wugadki5gvstsftwcdpp.png" alt="Email">
-      <span class="lglbl" data-i18n="create_acc">Sign in with Mail</span>
+      <span class="lglbl" data-i18n="sign_mail">Sign in with Mail</span>
     </button>
     <button class="lgb" data-auth="id">
       <span class="lgi">👤</span>
-      <span class="lglbl" data-i18n="login_id">Log in with account</span>
+      <span class="lglbl" data-i18n="login_id">Log in with ID</span>
     </button>
     <button class="lg-ret" id="retrieveAccBtn">Retrieve Account</button>
     <p class="lgf"><span data-i18n="terms_note">By continuing you agree to our</span> <u id="lgTermsLink">User Service Terms</u></p>
   </div>
 </section>
 
+<!-- NEW GOOGLE USER PROFILE SETUP (FULL SCREEN) -->
+<section id="googleOnboardScreen" class="screen ob-page">
+  <header class="top subtop clear-top">
+    <button class="ghost" id="obCancelBtn">‹</button>
+    <b class="stt" style="color:#1c1f24">Complete Your Profile</b>
+    <span class="sps"></span>
+  </header>
+  <div class="pad" style="max-width:420px">
+    <div class="card mbox" style="margin:0">
+      <p class="auth-sub" id="obWelcomeEmail">Welcome to Lusi!</p>
+      <div id="obPhotoPrev" class="center"></div>
+      <label class="upl">📷 Upload Profile Photo<input type="file" id="obPhoto" accept="image/*" hidden></label>
+      <label style="font-size:12.5px">Full Name / Nickname
+        <input id="obName" maxlength="20" placeholder="Enter your full name" autocomplete="off">
+      </label>
+      <label style="font-size:12.5px">Gender (Locked after saving)</label>
+      <div class="gender-pick" id="obGenderCards">
+        <button type="button" class="gpick-card on" data-ob-gend="♂"><span>👨</span><b>Male</b></button>
+        <button type="button" class="gpick-card" data-ob-gend="♀"><span>👩</span><b>Female</b></button>
+      </div>
+      <input type="hidden" id="obGender" value="♂">
+      <label style="font-size:12.5px">Birthday (18+ · Locked after saving)
+        <input id="obBday" type="date" max="2008-12-31">
+      </label>
+      <div class="row" style="justify-content:space-between;background:#f7f8fb;padding:10px 14px;border-radius:12px;border:1px solid #e4e7ee">
+        <small style="margin:0">Auto-Detected Country:</small>
+        <b id="obCountryLbl" style="font-size:13.5px">Detecting...</b>
+      </div>
+      <label style="font-size:12.5px">Invitation Code (Optional)
+        <input id="obInvite" inputmode="numeric" placeholder="Friend ID (Optional)" autocomplete="off">
+      </label>
+      <button class="btn teal-btn" id="obGoBtn">Enter Lusi ✓</button>
+    </div>
+  </div>
+</section>
+
 <section id="lobby" class="screen">
   <div id="pwaBanner" class="pwa-ban" hidden>
-    <span>📲 Install Lusi Voice App on your phone</span>
-    <button id="pwaBannerBtn">Download / Install</button>
+    <span>📲 Download Lusi App</span>
+    <button id="pwaBannerBtn">Download</button>
   </div>
 
   <div class="tab light-bg-tab" id="tab-home">
@@ -186,7 +239,7 @@
   </nav>
 </section>
 
-<!-- FULL-SCREEN MOMENT COMPOSER -->
+<!-- FULL-SCREEN MOMENT COMPOSER (UP TO 2 PHOTOS) -->
 <section id="momentComposeScreen" class="screen subpage mc-page">
   <header class="top subtop">
     <button class="ghost" data-back style="width:auto;border:0;box-shadow:none;font-size:15px;padding:0 6px">Cancel</button>
@@ -196,11 +249,12 @@
   <div class="mc-body">
     <div class="mc-photos" id="mcPhotosRow">
       <div id="mmPreview" class="mc-prev-wrap"></div>
-      <label class="mc-add-box" title="Add Photo">
+      <label class="mc-add-box" id="mmAddBox" title="Add Photo (Max 2)">
         <span>📷+</span>
-        <input type="file" id="mmPhoto" accept="image/*" hidden>
+        <input type="file" id="mmPhoto" accept="image/*" multiple hidden>
       </label>
     </div>
+    <small id="mmPhotoHint" style="color:#6b7280">0 / 2 photos selected</small>
     <textarea id="mmText" class="mc-ta" maxlength="1000" placeholder="Share your moment..."></textarea>
     <div class="mc-cnt"><span id="mmTextCount">0</span> / 1000</div>
     <div class="mc-topics-box">
@@ -232,7 +286,7 @@
       <button id="spinGoBtn" class="wheel-ptr-btn" aria-label="Spin"><img src="https://res.cloudinary.com/ticeqh1h/image/upload/v1797509225/bro41ahtaiolcx8zflbo.png" alt="Spin"></button>
     </div>
     <div id="spinResBox" class="spin-res-pill" hidden></div>
-    <div class="spin-legend">9$ (90K💎) · Big Frame · Room BG · 1K–5K 🪙 · Small 🪙 · G-Coin</div>
+    <div class="spin-legend">Big Prizes · Avatar Frame · Room BG · Coins · G-Coin</div>
     <div class="spin-games-sec">
       <b>🎰 Play More Games</b>
       <div class="gmg two-games" id="spinGamesGrid"></div>
@@ -317,10 +371,25 @@
   <div class="pad" id="roomAdminBody"></div>
 </section>
 
-<!-- PUBLIC PROFILE, REPORT, SECURITY PIN -->
+<!-- PUBLIC PROFILE, REPORT, SECURITY PIN & FULL-SCREEN SET ACCOUNT PASSWORD -->
 <section id="userProfileScreen" class="screen subpage up-page"><div id="upBody"></div></section>
 <section id="reportScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Report</b><span class="sps"></span></header><div class="pad" id="reportBody"></div></section>
 <section id="securityPinScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt" id="secPinPageTitle">Security Password</b><span class="sps"></span></header><div class="pad" id="secPinBody"></div></section>
+<section id="setAccPwScreen" class="screen subpage pw-page">
+  <header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Account Password</b><span class="sps"></span></header>
+  <div class="pad" style="max-width:440px">
+    <div class="card mbox" style="margin:6px 0">
+      <small style="color:#6b7280">Set or update your login password so you can log in quickly using your Email or User ID.</small>
+      <label style="font-size:13px">Password
+        <input id="accPwNew" type="password" placeholder="Enter Password (min 6 chars)" autocomplete="new-password">
+      </label>
+      <label style="font-size:13px">Verify Password
+        <input id="accPwVerify" type="password" placeholder="Re-enter Password to verify" autocomplete="new-password">
+      </label>
+      <button class="btn teal-btn" id="accPwSetBtn">Set</button>
+    </div>
+  </div>
+</section>
 
 <section id="inviteScreen" class="screen subpage inv-page"><header class="top subtop clear-top"><button class="ghost" data-back>‹</button><b class="stt" data-i18n="invitation">Invitation</b><span class="sps"></span></header><div class="pad" id="inviteScreenBody"></div></section>
 <section id="connectionsScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt" id="connTitle">Connections</b><span class="sps"></span></header><div class="pd-tabs" id="connTabs"><button data-cn="followers">Followers</button><button data-cn="following" class="on">Following</button><button data-cn="friends">Friends</button></div><div class="pad" id="connList"></div></section>
@@ -343,10 +412,9 @@
     </div>
     <div class="card slist">
       <button class="strow" id="shareAppLinkBtn"><span class="si">🔗</span><span class="st">Share Lusi Link</span><i>›</i></button>
-      <button class="strow" id="installAppRow"><span class="si">📲</span><span class="st">Install / Download Lusi App</span><span class="adm-bdg">App</span><i>›</i></button>
-      <button class="strow" id="checkUpdateBtn"><span class="si">🔄</span><span class="st">Check for Update</span><span class="sv" id="aboutVerLbl">v0.11.1</span><i>›</i></button>
+      <button class="strow" id="checkUpdateBtn"><span class="si">🔄</span><span class="st">Check for Update</span><span class="sv" id="aboutVerLbl">v0.12.0</span><i>›</i></button>
       <button class="strow" id="clearCacheBtn"><span class="si">🧹</span><span class="st" data-i18n="clear_cache">Clear Cache</span><span class="sv">12.4MB</span><i>›</i></button>
-      <button class="strow" data-open="about"><span class="si">ℹ️</span><span class="st" data-i18n="about_us">About Us</span><span class="sv" id="aboutUsVer">v0.11.1</span><i>›</i></button>
+      <button class="strow" data-open="about"><span class="si">ℹ️</span><span class="st" data-i18n="about_us">About Us</span><span class="sv" id="aboutUsVer">v0.12.0</span><i>›</i></button>
       <button class="strow" data-open="deleteAcc"><span class="si">⚠️</span><span class="st" data-i18n="del_acc">Delete Account</span><i>›</i></button>
     </div>
     <button class="btn logout-btn" id="signOutAskBtn" data-i18n="sign_out">Sign Out</button>
@@ -412,8 +480,8 @@
     </div>
     <div class="pt-tabs" id="ptTabs"><button data-pt="cash" class="on" data-i18n="cash_out">Cash out</button><button data-pt="exchange" data-i18n="exchange">Exchange</button><button data-pt="transfer" data-i18n="transfer">Transfer</button></div>
     <div id="ptCashBox"></div>
-    <div id="ptExchBox" hidden><div class="pt-qcard"><div class="pt-qt">Exchange Diamonds to Coins (1 💎 = 1 🪙)</div><div class="pt-qin"><span class="hbadge sm dmnd-badge"><img src="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_64,c_limit/v1797078606/imqjvg4jhlcv7lwyzinc.png" alt="💎"></span><input id="ptExQty" type="number" inputmode="numeric" placeholder="Diamonds"></div><div class="pt-rate"><b id="ptExResult">🪙 0 Coins</b></div></div><button class="btn pt-wbtn" id="ptExBtn">Exchange Now</button></div>
-    <div id="ptTrxBox" hidden><div class="pt-acard"><b>Transfer Diamonds</b><input id="ptTrxId" inputmode="numeric" placeholder="User ID (10000+)"><input id="ptTrxQty" type="number" inputmode="numeric" placeholder="Diamonds"></div><button class="btn pt-wbtn" id="ptTrxBtn">Transfer Now</button></div>
+    <div id="ptExchBox" hidden><div class="pt-qcard"><div class="pt-qt">Exchange Diamonds to Coins (Min 100,000 💎 · 1 💎 = 1 🪙)</div><div class="pt-qin"><span class="hbadge sm dmnd-badge"><img src="https://res.cloudinary.com/ticeqh1h/image/upload/f_auto,q_auto:eco,w_64,c_limit/v1797078606/imqjvg4jhlcv7lwyzinc.png" alt="💎"></span><input id="ptExQty" type="number" inputmode="numeric" placeholder="Min 100000 Diamonds"></div><div class="pt-rate"><b id="ptExResult">🪙 0 Coins</b></div></div><button class="btn pt-wbtn" id="ptExBtn">Exchange Now</button></div>
+    <div id="ptTrxBox" hidden><div class="pt-acard"><b>Transfer Diamonds</b><input id="ptTrxId" inputmode="numeric" placeholder="User ID"><input id="ptTrxQty" type="number" inputmode="numeric" placeholder="Diamonds"></div><button class="btn pt-wbtn" id="ptTrxBtn">Transfer Now</button></div>
   </div>
 </section>
 
@@ -466,9 +534,7 @@
   </div>
 </section>
 
-<section id="roomSettingsScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Room Settings</b><span class="sps"></span></header><div class="pad" id="roomSettingsBody"></div></section>
-
-<!-- PARTY ROOM -->
+<section id="roomSettingsScreen" class="screen subpage"><header class="top subtop"><button class="ghost" data-back>‹</button><b class="stt">Room Settings</b><span class="sps"></span></header><div class="pad" id="roomSettingsBody"></div></section><!-- PARTY ROOM -->
 <section id="roomScreen" class="screen">
   <div id="roomBg"></div>
   <div id="viralMarquee" class="viral-marquee" hidden><span id="viralMarqueeTxt"></span></div>
@@ -567,15 +633,13 @@
 </div>
 
 <!-- DAILY G-COIN SIGN IN MODAL -->
-<div class="modal" id="dailySignModal" data-soft="1">
-  <div class="dsign-card" id="dailySignBody"></div>
-</div>
+<div class="modal" id="dailySignModal" data-soft="1"><div class="dsign-card" id="dailySignBody"></div></div>
 
 <!-- INTIMACY LEVEL MODAL & USER OPTIONS -->
 <div class="modal" id="intimacyModal" data-soft="1"><div class="card mbox int-card" id="intimacyBody"></div></div>
 <div class="modal bottom" id="userOptSheet" data-soft="1"><div class="sheetB" id="userOptBody"></div></div>
 
-<!-- PWA / APK DOWNLOAD & INSTALL MODAL + RECONNECTING TIPS -->
+<!-- PWA / APK DOWNLOAD & RECONNECTING TIPS -->
 <div class="modal" id="pwaDownloadModal" data-soft="1"><div class="card mbox center" id="pwaDownloadBody"></div></div>
 <div class="modal" id="reconnectModal" data-soft="1">
   <div class="card mbox center" style="max-width:320px">
@@ -630,7 +694,7 @@
 <div class="modal bottom" id="agInviteModal" data-soft="1">
   <div class="sheetB">
     <div class="sheetHd"><b id="agInvModalTitle">Invite Host</b><button class="xbtn" data-close="agInviteModal">✕</button></div>
-    <div class="cs-checkrow"><input id="agInvUidIn" inputmode="numeric" placeholder="Input User ID (10000+)"><button class="cs-checkbtn" id="agInvCheckBtn">Check</button></div>
+    <div class="cs-checkrow"><input id="agInvUidIn" inputmode="numeric" placeholder="Input User ID"><button class="cs-checkbtn" id="agInvCheckBtn">Check</button></div>
     <div id="agInvCheckRes"></div>
     <button class="btn teal-btn" id="agInvSendBtn" hidden>Send Agreement</button>
     <div class="inv-code-box"><span class="grow">🔗 Invite Link (Code: <b id="agInvCodeLbl"></b>)</span><button class="mini on" id="agInvCopyLinkBtn">Copy Link</button></div>
@@ -670,7 +734,7 @@
       <span class="fa-step" id="faStep3"><i>3</i>6-Pin Lock</span>
     </div>
     <div class="face-ring" id="faceRingEl"><video id="faceVideo" autoplay playsinline muted></video></div>
-    <div id="faceAlertBox" class="fa-alert">🤖 Look straight at camera &amp; hold steady</div>
+    <div id="faceAlertBox" class="fa-alert ok">🤖 Look straight at camera &amp; hold steady</div>
     <div class="fa-rules">
       <div><span>👁️</span><small>Avoid covering</small></div>
       <div><span>☀️</span><small>Keep light</small></div>
@@ -739,7 +803,6 @@
 <div class="modal bottom" id="lineSheet" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>Network Line</b><button class="xbtn" data-close="lineSheet">✕</button></div><button class="cur-row" data-pick-line="Line 1"><b class="grow">Line 1</b><span class="st-pill st-ok">Good</span></button><button class="cur-row" data-pick-line="Line 2"><b class="grow">Line 2</b><span class="st-pill st-ok">Good</span></button></div></div>
 <div class="modal bottom" id="agencyApplyModal" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>💼 Agency Application</b><button class="xbtn" data-close="agencyApplyModal">✕</button></div><div class="mbox" style="max-width:none"><input id="agAppName" maxlength="24" placeholder="Agency Name"><input id="agAppContact" placeholder="Phone / WhatsApp / Telegram"><textarea id="agAppNote" class="mm-ta" placeholder="Why do you want to open an Agency?"></textarea><button class="btn" id="agAppSubmit">Submit Application</button></div></div></div>
 <div class="modal bottom" id="cpModal" data-soft="1"><div class="sheetB cp-sheet" id="cpBody"></div></div>
-<div class="modal bottom" id="backpackModal" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>🎒 My Backpack</b><button class="xbtn" data-close="backpackModal">✕</button></div><div id="backpackBody"></div></div></div>
 <div class="modal bottom" id="shareModal" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>Share to</b><button class="xbtn" data-close="shareModal">✕</button></div><div id="shareBody"></div></div></div>
 <div class="modal bottom" id="seatSheet" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>Mic Seats</b><button class="xbtn" data-close="seatSheet">✕</button></div><div class="lgrid" id="seatGrid"></div></div></div>
 <div class="modal bottom" id="layoutSheet" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>Mic Seats</b><button class="xbtn" data-close="layoutSheet">✕</button></div><div class="lgrid" id="layoutGrid"></div></div></div>
@@ -766,6 +829,9 @@
   </div>
 </div>
 
+<!-- BACKPACK PLACED AFTER GIFTSHEET SO IT OPENS ABOVE GIFT DRAWER -->
+<div class="modal bottom" id="backpackModal" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>🎒 My Backpack</b><button class="xbtn" data-close="backpackModal">✕</button></div><div id="backpackBody"></div></div></div>
+
 <div class="modal bottom" id="msgSheet" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>Messages</b><button class="xbtn" data-close="msgSheet">✕</button></div><div class="msglist" id="msgList"></div></div></div>
 <div class="modal bottom uc-modal" id="userCardSheet" data-soft="1"><div class="sheetB ucard-sheet" id="userCardBody"></div></div>
 <div class="modal bottom" id="rechargeModal" data-soft="1"><div class="sheetB rc-sheet" id="rechargeBody"></div></div>
@@ -773,26 +839,17 @@
 <div class="modal bottom" id="payMethodSheet" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>Payment method</b><button class="xbtn" data-close="payMethodSheet">✕</button></div><div class="pm-rec"><b>Recommended Method</b><small>Lower fees and reviewed within 24 hours</small><div id="payMethodList"></div></div></div></div>
 <div class="modal" id="withdrawStatusModal" data-soft="1"><div class="card mbox" id="wsBody"></div></div>
 <div class="modal bottom" id="dmTransferModal" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>Send to <span id="dtPeerName"></span></b><button class="xbtn" data-close="dmTransferModal">✕</button></div><div class="mbox" style="max-width:none"><select id="dtType"><option value="coins">🪙 Coins</option><option value="points">💎 Diamonds</option></select><input id="dtAmt" type="number" inputmode="numeric" placeholder="Amount"><button class="btn" id="dtSend">Send</button></div></div></div>
-<div class="modal bottom" id="newChatModal" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>New Chat</b><button class="xbtn" data-close="newChatModal">✕</button></div><div class="mbox" style="max-width:none"><input id="ncId" inputmode="numeric" placeholder="Enter User ID (10000+)"><button class="btn" id="ncGo">Start Chat</button></div></div></div>
+<div class="modal bottom" id="newChatModal" data-soft="1"><div class="sheetB"><div class="sheetHd"><b>New Chat</b><button class="xbtn" data-close="newChatModal">✕</button></div><div class="mbox" style="max-width:none"><input id="ncId" inputmode="numeric" placeholder="Enter User ID"><button class="btn" id="ncGo">Start Chat</button></div></div></div>
 
+<!-- CLEAN FULL-SCREEN AUTH SHEET (MATCHES USER SCREENSHOT 1) -->
 <div class="modal full-auth-modal" id="authSheet" data-soft="1">
-  <div class="sheetB full-auth-sheet">
-    <div class="sheetHd"><button class="ghost" data-close="authSheet">‹</button><b id="authTitle"></b><span class="sps"></span></div>
-    <p id="authWelcome" class="auth-sub" hidden>Hi, Welcome to Lusi!</p>
-    <input id="aName" maxlength="20" placeholder="Name" autocomplete="off">
-    <input id="aEmail" type="email" placeholder="Email (e.g. user@gmail.com)" autocomplete="email">
-    <div class="row" id="aMetaRow"><select id="aGender"><option value="♂">♂ Male</option><option value="♀">♀ Female</option></select><input id="aAge" type="number" min="18" max="90" placeholder="Age (18+)"></div>
-    <input id="aId" inputmode="numeric" placeholder="Enter User ID or Email" autocomplete="off">
-    <input id="aPw" type="password" placeholder="Enter Password" autocomplete="off">
-    <input id="aInvite" inputmode="numeric" placeholder="Invitation Code (Optional)" autocomplete="off">
-    <button class="btn" id="aGo"></button>
+  <div class="sheetB full-auth-sheet clean-auth">
+    <div class="sheetHd" style="margin-bottom:24px"><button class="ghost" data-close="authSheet" style="border:0;box-shadow:none;background:none;font-size:26px">‹</button><b id="authTitle" style="font-size:18px;font-weight:700">Sign in with Mail</b><span class="sps"></span></div>
+    <input id="aEmail" type="email" placeholder="Email" autocomplete="email">
+    <input id="aId" inputmode="numeric" placeholder="User ID" autocomplete="off">
+    <input id="aPw" type="password" placeholder="Password" autocomplete="current-password">
+    <button class="btn teal-btn auth-login-btn" id="aGo">Log in</button>
   </div>
-</div>
-
-<!-- REUSABLE IN-APP FULL KEYBOARD (LETTERS CAPS/LOWER + NUMBERS + BACKSPACE) -->
-<div id="customKbDrawer" class="ckb-drawer" hidden>
-  <div class="ckb-hd"><span id="ckbTargetLabel">Keyboard</span><button id="ckbDoneBtn" class="ckb-done">Done ✓</button></div>
-  <div id="ckbKeysGrid" class="ckb-rows"></div>
 </div>
 
 <div class="modal" id="appUpdateModal" style="z-index:90">
@@ -809,7 +866,7 @@
   <div class="card mbox center">
     <div style="font-size:44px">📡</div>
     <h3>You are Offline</h3>
-    <p class="hint">Mobile data / Wi-Fi is turned off. Reconnect to come back Online and join Lusi Voice parties.</p>
+    <p class="hint">Mobile data / Wi-Fi is turned off. Reconnect to come back Online and join Lusi parties.</p>
   </div>
 </div>
 
@@ -825,7 +882,7 @@
 <script src="https://www.gstatic.com/firebasejs/13.3.0/firebase-firestore-compat.js"></script>
 <script>
   if ('serviceWorker' in navigator) {
-    navigator.serviceWorker.register('./sw.js?v=0.11.1').catch(() => {});
+    navigator.serviceWorker.register('./sw.js?v=0.12.0').catch(() => {});
   }
   window.__hideSplash = () => {
     const s = document.getElementById('splash');
@@ -835,6 +892,7 @@
     setTimeout(() => s.remove(), 350);
   };
   setTimeout(() => {
+    if (window.__isLusiApk && !window.__isLusiApk()) return;
     if (!document.querySelector('.screen.active') && localStorage.getItem('lv_has_uid') !== '1') {
       document.getElementById('nameScreen')?.classList.add('active');
     }
@@ -843,6 +901,6 @@
   const goFull = () => { const el = document.documentElement; if (!window.Capacitor && !document.fullscreenElement && el.requestFullscreen) el.requestFullscreen().catch(() => {}); document.removeEventListener('pointerdown', goFull); };
   document.addEventListener('pointerdown', goFull);
 </script>
-<script src="app.js?v=0.11.1"></script>
+<script src="app.js?v=0.12.0"></script>
 </body>
 </html>
