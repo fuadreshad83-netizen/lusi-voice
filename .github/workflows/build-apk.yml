@@ -50,7 +50,7 @@ jobs:
           npx cap add android
           npx cap sync android
 
-      - name: Configure Lusi Adaptive Icon, Permissions & MainActivity
+      - name: Configure Lusi Adaptive Icon, Permissions, Gradle Fix & MainActivity
         run: |
           rm -f /tmp/lusi_icon.png
           curl -fsSL "https://res.cloudinary.com/ticeqh1h/image/upload/f_png,w_512,h_512,c_fill/v1798006910/gr68cerui91ginihgd8s.png" -o /tmp/lusi_icon.png || true
@@ -58,7 +58,7 @@ jobs:
           python3 -c "import PIL" 2>/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil)
           python3 - <<'PY'
           from PIL import Image
-          import os
+          import os, re
 
           if os.path.exists("/tmp/lusi_icon.png"):
               src = Image.open("/tmp/lusi_icon.png").convert("RGBA")
@@ -114,7 +114,26 @@ jobs:
               f.write(xml)
           with open(os.path.join(anydpi, "ic_launcher_round.xml"), "w") as f:
               f.write(xml)
+
+          sl_gradle = "node_modules/@capgo/capacitor-social-login/android/build.gradle"
+          if os.path.exists(sl_gradle):
+              with open(sl_gradle, "r") as f:
+                  gtxt = f.read()
+              gtxt = re.sub(r"androidx\.browser:browser:[^'\"\s]+", "androidx.browser:browser:1.8.0", gtxt)
+              with open(sl_gradle, "w") as f:
+                  f.write(gtxt)
           PY
+
+          cat <<'EOF' >> android/build.gradle
+
+          allprojects {
+              configurations.all {
+                  resolutionStrategy {
+                      force 'androidx.browser:browser:1.8.0'
+                  }
+              }
+          }
+          EOF
 
           cat <<'EOF' > android/app/src/main/AndroidManifest.xml
           <?xml version="1.0" encoding="utf-8"?>
