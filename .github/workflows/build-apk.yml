@@ -1,4 +1,4 @@
-name: Build Lusi Voice APK
+name: Build Lusi APK
 
 on:
   workflow_dispatch:
@@ -18,63 +18,62 @@ jobs:
         with:
           node-version: '20'
 
-      - name: Setup Java 17
+      - name: Setup Java 21
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
       - name: Read app version
         id: ver
         run: |
-          APK_VER=$(node -e "const v=require('./version.json'); console.log(v.apkVer || v.ver || '1.0.0')")
+          APK_VER=$(node -e "const v=require('./version.json'); console.log(v.apkVer || v.ver || '1.1.0')")
           echo "apk_ver=$APK_VER" >> $GITHUB_OUTPUT
 
-      - name: Prepare Capacitor Android project
+      - name: Prepare Capacitor 7 Android project
         run: |
           mkdir -p www
           cat <<'EOF' > www/index.html
           <!DOCTYPE html>
           <html>
-          <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lusi Voice</title></head>
-          <body style="margin:0;height:100vh;display:grid;place-items:center;background:#ff7a00;color:#fff;font-family:sans-serif;text-align:center">
+          <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lusi</title></head>
+          <body style="margin:0;height:100vh;display:grid;place-items:center;background:#000000;color:#ffffff;font-family:sans-serif;text-align:center">
             <div>
-              <h2>Lusi Voice</h2>
+              <h2>Lusi</h2>
               <p>Please check your internet connection.</p>
-              <button onclick="location.href='https://lusi-voice.vercel.app'" style="padding:10px 22px;border:0;border-radius:20px;background:#fff;color:#ff7a00;font-weight:700">Retry</button>
+              <button onclick="location.href='https://lusi-voice.vercel.app'" style="padding:10px 22px;border:0;border-radius:20px;background:#ff7a00;color:#fff;font-weight:700">Retry</button>
             </div>
           </body>
           </html>
           EOF
-          npm install --no-save @capacitor/core@6.2.0 @capacitor/cli@6.2.0 @capacitor/android@6.2.0
+          npm install --no-save @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capgo/capacitor-social-login@7
           npx cap add android
+          npx cap sync android
 
-      - name: Configure Lusi Voice Icon, Permissions & WebView
+      - name: Configure Lusi Adaptive Icon, Permissions & MainActivity
         run: |
           rm -f /tmp/lusi_icon.png
-          if curl -fsSL "https://res.cloudinary.com/ticeqh1h/image/upload/f_png,w_512,h_512,c_fill/1794724944223.png" -o /tmp/lusi_icon.png; then
-            echo "Downloaded 1794724944223.png"
-          elif curl -fsSL "https://res.cloudinary.com/ticeqh1h/image/upload/f_png,w_512,h_512,c_fill/v1796282798/bbsb76pjptisti1hxyir.jpg" -o /tmp/lusi_icon.png; then
-            echo "Downloaded bbsb76pjptisti1hxyir.jpg"
-          elif curl -fsSL "https://res.cloudinary.com/ticeqh1h/image/upload/f_png,w_512,h_512,c_fill/v1797595369/gxthl1hni1ix35eajknp.png" -o /tmp/lusi_icon.png; then
-            echo "Downloaded support icon"
-          else
-            echo "Using fallback orange icon"
-          fi
+          curl -fsSL "https://res.cloudinary.com/ticeqh1h/image/upload/f_png,w_512,h_512,c_fill/v1798006910/gr68cerui91ginihgd8s.png" -o /tmp/lusi_icon.png || true
 
           python3 -c "import PIL" 2>/dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq python3-pil)
           python3 - <<'PY'
           from PIL import Image
           import os, shutil
 
-          anydpi = "android/app/src/main/res/mipmap-anydpi-v26"
-          if os.path.exists(anydpi):
-              shutil.rmtree(anydpi)
-
           if os.path.exists("/tmp/lusi_icon.png"):
-              img = Image.open("/tmp/lusi_icon.png").convert("RGBA")
+              src = Image.open("/tmp/lusi_icon.png").convert("RGBA")
           else:
-              img = Image.new("RGBA", (512, 512), (255, 122, 0, 255))
+              src = Image.new("RGBA", (512, 512), (204, 88, 12, 255))
+
+          bg_color = src.getpixel((12, 12))
+
+          def make_padded(im, size, inner_ratio):
+              canvas = Image.new("RGBA", (size, size), bg_color)
+              inner = int(size * inner_ratio)
+              fg = im.resize((inner, inner), Image.LANCZOS)
+              off = (size - inner) // 2
+              canvas.paste(fg, (off, off), fg)
+              return canvas
 
           sizes = {
               "mipmap-mdpi": 48,
@@ -86,17 +85,39 @@ jobs:
           for folder, sz in sizes.items():
               d = os.path.join("android/app/src/main/res", folder)
               os.makedirs(d, exist_ok=True)
-              resized = img.resize((sz, sz), Image.LANCZOS)
-              resized.save(os.path.join(d, "ic_launcher.png"))
-              resized.save(os.path.join(d, "ic_launcher_round.png"))
+              padded = make_padded(src, sz, 0.84)
+              padded.save(os.path.join(d, "ic_launcher.png"))
+              padded.save(os.path.join(d, "ic_launcher_round.png"))
+
+          anydpi = "android/app/src/main/res/mipmap-anydpi-v26"
+          os.makedirs(anydpi, exist_ok=True)
+          fg_432 = make_padded(src, 432, 0.66)
+          bg_432 = Image.new("RGBA", (432, 432), bg_color)
+          drawable_dir = "android/app/src/main/res/drawable"
+          os.makedirs(drawable_dir, exist_ok=True)
+          fg_432.save(os.path.join(drawable_dir, "ic_launcher_foreground.png"))
+          bg_432.save(os.path.join(drawable_dir, "ic_launcher_background.png"))
+
+          xml = '''<?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@drawable/ic_launcher_background"/>
+              <foreground android:drawable="@drawable/ic_launcher_foreground"/>
+          </adaptive-icon>'''
+          with open(os.path.join(anydpi, "ic_launcher.xml"), "w") as f:
+              f.write(xml)
+          with open(os.path.join(anydpi, "ic_launcher_round.xml"), "w") as f:
+              f.write(xml)
           PY
 
           cat <<'EOF' > android/app/src/main/AndroidManifest.xml
           <?xml version="1.0" encoding="utf-8"?>
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
+              <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
               <uses-permission android:name="android.permission.RECORD_AUDIO" />
               <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS" />
+              <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+              <uses-permission android:name="android.permission.WAKE_LOCK" />
               <uses-permission android:name="android.permission.CAMERA" />
               <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
               <uses-permission android:name="android.permission.READ_MEDIA_AUDIO" />
@@ -143,17 +164,24 @@ jobs:
           package com.lusivoice.app;
 
           import android.Manifest;
+          import android.content.Intent;
           import android.content.pm.PackageManager;
+          import android.os.Build;
           import android.os.Bundle;
           import android.webkit.WebSettings;
           import android.webkit.WebView;
           import androidx.core.app.ActivityCompat;
           import androidx.core.content.ContextCompat;
           import com.getcapacitor.BridgeActivity;
+          import com.getcapacitor.Plugin;
+          import com.getcapacitor.PluginHandle;
+          import ee.forgr.capacitor.social.login.GoogleProvider;
+          import ee.forgr.capacitor.social.login.ModifiedMainActivityForSocialLoginPlugin;
+          import ee.forgr.capacitor.social.login.SocialLoginPlugin;
           import java.util.ArrayList;
           import java.util.List;
 
-          public class MainActivity extends BridgeActivity {
+          public class MainActivity extends BridgeActivity implements ModifiedMainActivityForSocialLoginPlugin {
             @Override
             public void onCreate(Bundle savedInstanceState) {
               super.onCreate(savedInstanceState);
@@ -164,7 +192,7 @@ jobs:
                   s.setMediaPlaybackRequiresUserGesture(false);
                   String ua = s.getUserAgentString();
                   if (ua != null) {
-                    s.setUserAgentString(ua.replace("; wv", ""));
+                    s.setUserAgentString(ua.replace("; wv", "") + " LusiAPK/1.1");
                   }
                 }
               } catch (Exception ignored) {}
@@ -177,11 +205,30 @@ jobs:
                 if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) != PackageManager.PERMISSION_GRANTED) {
                   needed.add(Manifest.permission.CAMERA);
                 }
+                if (Build.VERSION.SDK_INT >= 31 && ContextCompat.checkSelfPermission(this, Manifest.permission.BLUETOOTH_CONNECT) != PackageManager.PERMISSION_GRANTED) {
+                  needed.add(Manifest.permission.BLUETOOTH_CONNECT);
+                }
                 if (!needed.isEmpty()) {
                   ActivityCompat.requestPermissions(this, needed.toArray(new String[0]), 1001);
                 }
               } catch (Exception ignored) {}
             }
+
+            @Override
+            public void onActivityResult(int requestCode, int resultCode, Intent data) {
+              super.onActivityResult(requestCode, resultCode, data);
+              if (requestCode >= GoogleProvider.REQUEST_AUTHORIZE_GOOGLE_MIN && requestCode < GoogleProvider.REQUEST_AUTHORIZE_GOOGLE_MAX) {
+                PluginHandle handle = getBridge().getPlugin("SocialLogin");
+                if (handle == null) return;
+                Plugin plugin = handle.getInstance();
+                if (plugin instanceof SocialLoginPlugin) {
+                  ((SocialLoginPlugin) plugin).handleGoogleLoginIntent(requestCode, data);
+                }
+              }
+            }
+
+            @Override
+            public void IHaveModifiedTheMainActivityForTheUseWithSocialLoginPlugin() {}
           }
           EOF
 
@@ -189,25 +236,36 @@ jobs:
           sed -i "s/versionName \"1.0\"/versionName \"${{ steps.ver.outputs.apk_ver }}\"/" android/app/build.gradle
 
       - name: Build and Sign Release APK
+        env:
+          LUSI_KEYSTORE_B64: ${{ secrets.LUSI_KEYSTORE_B64 }}
         run: |
           cd android
           chmod +x gradlew
           ./gradlew assembleRelease --no-daemon
           cd ..
-          rm -f lusi.keystore aligned.apk Lusi_Voice.apk
+          rm -f lusi.keystore aligned.apk Lusi.apk
           UNSIGNED_APK=$(find android/app/build/outputs/apk/release -name "*.apk" | head -n 1)
           SDK_DIR="${ANDROID_HOME:-$ANDROID_SDK_ROOT}"
           BUILD_TOOLS=$(ls -d "$SDK_DIR/build-tools"/* | sort -V | tail -n 1)
           "$BUILD_TOOLS/zipalign" -v -p 4 "$UNSIGNED_APK" aligned.apk
-          keytool -genkeypair -v -keystore lusi.keystore -alias lusi -keyalg RSA -keysize 2048 -validity 10000 \
-            -storepass lusivoice2026 -keypass lusivoice2026 -dname "CN=Lusi Voice, O=Lusi, C=ET"
-          "$BUILD_TOOLS/apksigner" sign --ks lusi.keystore --ks-pass pass:lusivoice2026 --key-pass pass:lusivoice2026 --out Lusi_Voice.apk aligned.apk
+
+          if [ -n "$LUSI_KEYSTORE_B64" ]; then
+            echo "$LUSI_KEYSTORE_B64" | base64 -d > lusi.keystore
+            echo "Using fixed LUSI_KEYSTORE_B64 from GitHub Secrets"
+          else
+            echo "WARNING: LUSI_KEYSTORE_B64 not set, generating temporary keystore!"
+            keytool -genkeypair -v -keystore lusi.keystore -alias lusi -keyalg RSA -keysize 2048 -validity 10000 \
+              -storepass lusivoice2026 -keypass lusivoice2026 -dname "CN=Lusi, O=Lusi, C=ET"
+          fi
+
+          "$BUILD_TOOLS/apksigner" sign --ks lusi.keystore --ks-pass pass:lusivoice2026 --key-pass pass:lusivoice2026 --out Lusi.apk aligned.apk
+          "$BUILD_TOOLS/apksigner" verify --print-certs Lusi.apk
 
       - name: Publish APK to GitHub Releases
         uses: softprops/action-gh-release@v2
         with:
           tag_name: apk-v${{ steps.ver.outputs.apk_ver }}
-          name: Lusi Voice APK v${{ steps.ver.outputs.apk_ver }}
-          body: "Official Lusi Voice Android APK (Auto-updates from Vercel)"
-          files: Lusi_Voice.apk
+          name: Lusi APK v${{ steps.ver.outputs.apk_ver }}
+          body: "Official Lusi Android APK (Auto-updates from Vercel)"
+          files: Lusi.apk
           make_latest: true
