@@ -1,7 +1,7 @@
 {
-  "ver": "0.11.1",
-  "apkVer": "1.0.0",
-  "apkUrl": "https://github.com/fuadreshad83-netizen/lusi-voice/releases/latest/download/Lusi_Voice.apk",
-  "notes": "✨ Official Lusi Voice Android App (APK), Direct Download Page & Instant Auto-Updates!",
+  "ver": "0.12.0",
+  "apkVer": "1.1.0",
+  "apkUrl": "https://github.com/fuadreshad83-netizen/lusi-voice/releases/latest/download/Lusi.apk",
+  "notes": "✨ Lusi Update v0.12.0: Native Google Sign-In, New Lusi Logo, 2-Photo Moments & Instant Auto-Updates!",
   "autoSec": 4
 }
